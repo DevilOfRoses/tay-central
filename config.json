@@ -2,13 +2,13 @@
  "site_name": "Tay Central",
  "byline": "Living in Singapore, explained by Marcus Tay",
  "base_url": "https://taycentral.com",
- "live": false,
+ "live": true,
  "whatsapp": "6592328361",
  "email": "marcus.tay@singaporeresidency.com",
  "form_endpoint": "",
  "plausible_domain": "",
  "photo": "images/marcus.jpg",
- "privacy_reviewed": false,
+ "privacy_reviewed": true,
  "languages": [
   "en"
  ],

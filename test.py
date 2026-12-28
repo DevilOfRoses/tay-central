@@ -5,7 +5,11 @@ from urllib.parse import unquote,urljoin,urlparse
 HERE=os.path.dirname(os.path.abspath(__file__));SHOT=os.environ.get('SHOTS');F=[0,0];AUD=open(HERE+'/audit.js').read()
 def chk(n,ok,x=''):F[not ok]+=1;print('PASS' if ok else 'FAIL',n,'' if ok else x)
 def copy():
-    d=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,d,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__'));return d
+    d=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,d,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'))
+    conf(d,live=False,privacy_reviewed=False)  # the tests always start from the staging state, even after launch
+    for f in glob.glob(d+'/content/en/*.html'):
+        if '"status": "published"' in open(f).read():meta(d,os.path.basename(f)[:-5],status='reviewed',published=None,approved_by=None)
+    return d
 def build(d,*a):r=subprocess.run([sys.executable,'build.py',*a],cwd=d,capture_output=True,text=True);return r.returncode,r.stdout+r.stderr
 def conf(d,**k):c=json.load(open(d+'/config.json'));c.update(k);json.dump(c,open(d+'/config.json','w'))
 def art(d,s,m,b='<h2>One</h2><p>Body text.</p>',l='en'):os.makedirs(f'{d}/content/{l}',exist_ok=True);open(f'{d}/content/{l}/{s}.html','w').write('<!--\n'+json.dumps(m)+'\n-->\n'+b)
@@ -52,7 +56,7 @@ chk('live build drops noindex, opens robots, adds real dates','content=noindex' 
 chk('canonical addresses use the domain',all(f'rel="canonical" href="https://site.test/{os.path.relpath(os.path.dirname(f),d+"/dist")+"/" if os.path.dirname(f)!=d+"/dist" else ""}"' in open(f).read() for f in glob.glob(d+'/dist/**/index.html',recursive=True)))
 
 d=copy();o=build(d,'publish','all');o=build(d);chk('publish all works','21 published' in o[1],o[1])
-d=copy();conf(d,email='me@mine.test');build(d);t=open(d+'/dist/privacy/index.html').read();chk('company email notice shows only with the company email','Residency Partners account' not in t and 'Residency Partners account' in open(HERE+'/dist/privacy/index.html').read())
+d=copy();build(d);stage=open(d+'/dist/privacy/index.html').read();d=copy();conf(d,email='me@mine.test');build(d);t=open(d+'/dist/privacy/index.html').read();chk('company email notice shows only with the company email','Residency Partners account' not in t and 'Residency Partners account' in stage)
 print('--- photo and translation')
 d=copy();from PIL import Image;Image.new('RGB',(400,400),'#789').save(d+'/images/me.jpg');conf(d,photo='images/me.jpg',photo_small='',languages=['en','zh'])
 Z={**R,'title':'测试','short':'测试。','topic':'pr'};art(d,'ep-vs-pr',Z,'<h2>一</h2><p>测试 <a href="@bring-family">x</a></p>','zh');o=build(d);chk('photo is copied and Chinese page builds',o[0]==0 and os.path.exists(d+'/dist/assets/me.jpg') and os.path.exists(d+'/dist/zh/guides/ep-vs-pr/index.html'),o[1])

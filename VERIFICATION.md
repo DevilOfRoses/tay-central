@@ -4,7 +4,7 @@ Made by `build.py` from the `checks` in each article. "Confirmed" means the clai
 
 ## EP vs S Pass: what's the difference?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Where should you live in Singapore?
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Hawker centres: what it costs and how it works
 
-Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in che
 
 ## Your first 30 days in Singapore
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Can I change jobs before or during a PR application?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## How to see a doctor in Singapore as a foreigner
 
-Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in che
 
 ## What salary do you need to live in Singapore?
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Is S$6,000 enough for a family of three in Singapore?
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Is S$6,000 enough to live in Singapore?
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Opening a bank account in Singapore as a foreigner
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Can foreigners hire a helper in Singapore?
 
-Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -139,7 +139,7 @@ Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in che
 
 ## Singapore monthly budget: single, couple and family
 
-Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -150,7 +150,7 @@ Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in che
 
 ## Can foreigners rent an HDB flat?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Can I bring my spouse and children to Singapore?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -173,7 +173,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Local vs international schools in Singapore
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -185,7 +185,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## If we become PRs, does my son have to serve National Service?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -195,7 +195,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## EP vs PR: what changes?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -207,7 +207,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Singapore PR application: where should you start?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -216,7 +216,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## PR rejected before? What to review before applying again
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -228,7 +228,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Can S Pass holders apply for Singapore PR?
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -237,7 +237,7 @@ Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in che
 
 ## Applying for PR with your spouse and children
 
-Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
