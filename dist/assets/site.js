@@ -1,0 +1,108 @@
+{
+const $=i=>document.getElementById(i),CFG=window.SITE,ROOT=document.currentScript?.dataset.root||'';
+document.querySelectorAll('[data-font]').forEach(l=>l.media='all');
+const wa=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
+let st={b:{h:0,s:CFG.budget.salary,v:{}},a:{},have:[],f:{},g:{t:'',q:''}};
+// tool answers last until the tab is closed. Contact details are never stored
+const save=()=>{window.claude?.hot?.snapshot?.(()=>st);try{sessionStorage.setItem('tools',JSON.stringify({b:st.b,a:st.a,have:st.have}))}catch{}};
+// Measurement: records nothing unless an analytics provider is set in config.json
+const track=(n,p)=>{try{window.plausible?.(n,{props:p||{}})}catch{}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{from:document.title})});
+// mobile menu
+const mb=document.querySelector('.mb'),mn=$('menu');mb?.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+const shut=()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn?.classList.contains('open')){shut();mb.focus()}});
+mn?.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+// all-guides filter
+let list=()=>{};if($('g-list')){const L=[...$('g-list').children],q=$('g-q');
+list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));a.hidden=!ok;n+=ok}$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};
+$('g-top').addEventListener('change',e=>{st.g.t=e.target.value;list();save()});q.addEventListener('input',()=>{st.g.q=q.value;list();save()})}
+// search
+document.querySelectorAll('.search').forEach(s=>{const i=s.querySelector('input'),h=s.querySelector('.hits');
+const go=()=>{const w=i.value.toLowerCase().split(/\s+/).filter(Boolean);h.replaceChildren();h.hidden=!w.length;if(!w.length)return;
+const r=CFG.index.map(x=>{const t=x.t.toLowerCase(),d=(x.d+' '+x.k).toLowerCase();return[w.every(q=>t.includes(q)||d.includes(q))?w.reduce((n,q)=>n+(t.includes(q)?3:1),0):0,x]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,7);
+if(!r.length){const p=document.createElement('p');p.textContent='No guide on that yet. Try another word, such as rent, school or PR.';h.append(p)}
+for(const[,x]of r){const a=document.createElement('a');a.href=ROOT+x.u;a.textContent=x.t;h.append(a)}say.textContent=r.length?r.length+(r.length===1?' guide found':' guides found'):'No guide found'};
+const say=s.querySelector('.sr');s.addEventListener('keydown',e=>{const L=[...h.querySelectorAll('a')],n=L.indexOf(document.activeElement);if(h.hidden||!L.length||!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const k=n+(e.key==='ArrowDown'?1:-1);k<0?i.focus():L[Math.min(k,L.length-1)].focus()});
+i.addEventListener('input',go);i.addEventListener('focus',go);s.addEventListener('submit',e=>{e.preventDefault();h.querySelector('a')?.click()});
+h.addEventListener('click',()=>{h.hidden=true;i.value=''});s.addEventListener('keydown',e=>{if(e.key==='Escape'&&!h.hidden){i.focus();h.hidden=true}});s.addEventListener('focusout',e=>{if(e.relatedTarget&&!s.contains(e.relatedTarget))h.hidden=true});document.addEventListener('click',e=>{if(!s.contains(e.target))h.hidden=true})});
+let draw=()=>{},bud=()=>{},fill=()=>{};
+if($('f')){
+const NS='Not sure';
+const Q=[['pass','What pass do you hold?',{ep:'Employment Pass',sp:'S Pass',dp:"Dependant's Pass",ot:'Another pass',ns:NS}],
+['past','Have you applied for PR before?',{no:'Never',re:'Yes, rejected',pe:'Yes, still waiting',ns:NS}],
+['when','What date is on your latest rejection letter?',{in:'Within the last 12 months',out:'More than 12 months ago',ns:NS},a=>a.past==='re'],
+['work','How do you work?',{em:'Employed',se:'Self-employed',no:'Not working',ns:NS}],
+['job','How long have you been in this job?',{lt:'Less than 6 months',ge:'6 months or more'},a=>a.work==='em'],
+['fam','Who might apply?',{me:'Just me',sp:'Me and my spouse',all:'Me, my spouse and children',kid:'Me and my children',ns:NS}],
+['son','Would a son be applying?',{no:'No',yes:'Yes',ns:NS},a=>a.fam==='all'||a.fam==='kid']];
+const on=q=>!q[3]||q[3](st.a),live=()=>Q.filter(on),T=k=>Q.find(q=>q[0]===k)[2][st.a[k]];
+$('f').innerHTML=Q.map(q=>`<fieldset id="q-${q[0]}"><legend>${q[1]}</legend><div class="opts">${Object.entries(q[2]).map(([v,l])=>`<label><input type="radio" name="${q[0]}" id="${q[0]}-${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')+'<button class="btn alt" type="button" id="f-reset">Start again</button>';
+function calc(){const a=st.a,C=[],D=[],N=[];
+if(a.pass==='ep'||a.pass==='sp')C.push('ICA accepts applications from Employment Pass and S Pass holders without a sponsor.');
+else if(a.pass==='dp')C.push("A Dependant's Pass isn't its own category for a PR application. If your spouse holds an Employment Pass or S Pass, check if you could be included in their application.");
+else if(a.pass==='ot')C.push('Check ICA\u2019s categories first. They cover some spouses, children, aged parents, students and investors as well as Employment Pass and S Pass holders.');
+else C.push('Check which pass you hold, for example in the SGWorkPass or Singpass app. ICA\u2019s categories depend on it.');
+if(a.past==='pe')C.push('ICA doesn\u2019t accept a new application for the same person while one is still in process. Use the time to keep your documents current.');
+if(a.past==='ns')C.push('Find out if you were ever included in an earlier application, for example by a former employer, spouse or parent.');
+if(a.past==='re'){if(a.when==='in')C.push('ICA accepts appeals only within 12 months of the date on the rejection letter, so check that date. An appeal needs new or updated information. A new application is the other route.');
+else if(a.when==='out')C.push('ICA accepts appeals only within 12 months of the date on the rejection letter. If yours is older, the route to look at is a new application, once something important has changed.');
+else C.push('Find your rejection letter and check its date. ICA accepts appeals only within 12 months of it.');
+C.push('ICA says the outcome will stay the same if your circumstances and documents haven\u2019t changed.');D.push(['old','Your last application and rejection letter','To compare with today'],['new','Proof of anything that has changed','Such as a new job, qualification or family change'])}
+if(a.son==='yes'||a.son==='ns')C.push('Sons who become PRs under a parent\u2019s sponsorship are liable for National Service. Read this together before you apply.');
+if(a.work==='em'){D.push(['letter','Employer letter','Job, start date, basic and gross pay. Dated within 3 months of applying'],['pay','Payslips for the last 6 months','']);if(a.job==='lt')N.push('I\u2019ve been in my job for under six months. How should I show my earlier payslips?')}
+if(a.work==='se')D.push(['acra','Latest ACRA business registration certificate',''],['acc','Balance sheets and profit and loss statements','Latest 3 years']);
+if(a.work==='no'||a.work==='ns')C.push('The work documents depend on your situation. ICA lists different ones for employed and self-employed applicants.');
+D.push(['pp','Passport',''],['photo','Recent passport photo','Follow ICA\u2019s photo guidelines'],['edu','Educational certificates and transcripts',''],['birth','Your birth certificate or household register','If not registered in Singapore']);
+if(a.fam==='sp'||a.fam==='all')D.push(['mar','Marriage certificate','If not registered in Singapore'],['spd','Your spouse\u2019s own documents','Passport, education and work papers']);
+if(a.fam==='all'||a.fam==='kid')D.push(['kid','Children\u2019s birth certificates and passports','For unmarried children under 21']);
+if(a.fam==='ns')C.push('Decide who would apply before you start. You can\u2019t add someone after you begin the online form without starting again.');
+D.push(['tr','Official translations','For anything not in English']);
+if(a.past==='re')N.push('Has enough changed since my last application?');if(a.past==='pe')N.push('What should I keep updated while I wait?');
+if(a.pass!=='ep'&&a.pass!=='sp')N.push('Which ICA category, if any, might fit me?');if(a.fam&&a.fam!=='me')N.push('Who in my family should be part of the application?');
+if(a.son==='yes'||a.son==='ns')N.push('What would National Service mean for my son?');if(!N.length)N.push('What should I sort out before I decide when to apply?');
+return{C,D,N}}
+const msg=r=>'Hi Marcus, I used the PR checklist on '+CFG.name+'.\n\n'+live().map(q=>({pass:'Pass',past:'PR application before',when:'Rejection letter',work:'Work',job:'Time in this job',fam:'Applying',son:'Son applying'})[q[0]]+': '+T(q[0])).join('\n')+"\n\nI'd like to ask: "+r.N[0];
+draw=()=>{for(const q of Q){const o=on(q);$('q-'+q[0]).hidden=!o;if(!o)delete st.a[q[0]];for(const v in q[2])$(q[0]+'-'+v).checked=st.a[q[0]]===v}
+const L=live(),left=L.filter(q=>!st.a[q[0]]).length;
+if(left){$('res').innerHTML=`<h2>Your list will appear here</h2><p>${left===L.length?'Answer the questions to start. Choose \u201cNot sure\u201d if you need to.':left+(left===1?' question':' questions')+' to go.'}</p><p class="note">Nothing is saved or sent.</p>`;return}
+const r=calc(),n=r.D.filter(d=>st.have.includes(d[0])).length,m=msg(r);
+$('res').innerHTML=`<h2>What to check first</h2><ul>${r.C.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Documents to start collecting</h3><p style="margin:0">Tick what you have: <b>${n} of ${r.D.length}</b></p><div class="meter"><i style="width:${n/r.D.length*100}%"></i></div>${r.D.map(d=>`<label class="doc"><input type="checkbox" id="d-${d[0]}" ${st.have.includes(d[0])?'checked':''}><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('')}<p class="note">This is a starting list based on <a href="https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf">ICA\u2019s checklist</a>, not a decision on whether you qualify. ICA may ask for more. Checked 26 Dec 2026.</p><h3>Ask about your list</h3><p>This message includes only the answers you chose. You can edit it before you send.</p><div class="msg" id="msg"></div><div class="acts">${CFG.wa?`<a class="btn" data-ev="whatsapp_click" href="${wa(m)}">Ask Marcus on WhatsApp</a>`:''}<button class="btn alt" type="button" id="copy">Copy Message</button></div>`;$('msg').textContent=m};
+$('f').addEventListener('change',e=>{st.a[e.target.name]=e.target.value;draw();save()});$('f').addEventListener('submit',e=>e.preventDefault());
+$('f-reset').addEventListener('click',()=>{st.a={};st.have=[];draw();save()});
+$('res').addEventListener('change',e=>{const k=e.target.id.slice(2);st.have=e.target.checked?[...st.have,k]:st.have.filter(x=>x!==k);draw();$('d-'+k).focus();save()});
+$('res').addEventListener('click',async e=>{if(e.target.id!=='copy')return;try{await navigator.clipboard.writeText($('msg').textContent);e.target.textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));e.target.textContent='Selected, now copy it'}});
+}
+if($('b-sal')){const B=CFG.budget,H=B.households,M=n=>'S$'+Math.round(Math.abs(n)).toLocaleString('en-SG');
+const tax=m=>{const c=Math.max(0,m*12-B.earned_income_relief);let t=0,p=0;for(const[u,r]of B.tax_bands){const top=u??1e15;if(c>p)t+=(Math.min(c,top)-p)*r;p=top}return t/12};
+const vals=()=>st.b.v[st.b.h]||H[st.b.h].amounts;
+const sum=()=>{const x=tax(st.b.s),l=st.b.s-x-vals().reduce((a,c)=>a+c,0);$('b-tax').textContent=M(x);$('bt').textContent=M(l)+(l>=0?' left each month':' short each month');$('bn').textContent='The example assumes '+H[st.b.h].home+'. Tax resident, one income, no CPF.';$('b-people').textContent=H[st.b.h].people+'.';$('b-home').textContent='The rent example is for '+H[st.b.h].home+'.'};
+bud=()=>{$('bh').innerHTML=H.map((h,i)=>`<label><input type="radio" name="bh" id="bh-${i}" ${i===st.b.h?'checked':''}><span>${h.label}</span></label>`).join('');$('b-sal').value=st.b.s;
+$('bl').innerHTML=B.lines.map((n,i)=>`<div class="row"><label for="bl-${i}">${n}</label><input id="bl-${i}" type="number" min="0" step="10" inputmode="numeric" value="${vals()[i]}"></div>`).join('')+'<div class="row"><span>Income tax to set aside (estimate)</span><b id="b-tax"></b></div>';sum()};
+const val=e=>Math.min(1e6,Math.max(0,+e.target.value||0));
+$('bh').addEventListener('change',e=>{st.b.h=+e.target.id.slice(3);bud();$('bh-'+st.b.h).focus();save()});
+$('b-sal').addEventListener('input',e=>{st.b.s=val(e);sum();save()});
+$('bl').addEventListener('input',e=>{const v=[...vals()];v[+e.target.id.slice(3)]=val(e);st.b.v[st.b.h]=v;sum();save()});
+$('b-reset').addEventListener('click',()=>{st.b={h:st.b.h,s:B.salary,v:{}};bud();save()})}
+if($('enq')){const F=$('enq'),ids=['name','method','detail','topic','message'],out=$('enq-out');
+fill=()=>{for(const k of ids)if(st.f[k]!=null)$('e-'+k).value=st.f[k];hint()};
+const hint=()=>{const m=$('e-method').value==='Email',d=$('e-detail');$('l-detail').textContent=m?'Email address':'Phone number, with country code';d.type=m?'email':'tel';d.autocomplete=m?'email':'tel';d.inputMode=m?'email':'tel'};
+F.addEventListener('input',e=>{const k=e.target.id.slice(2);if(ids.includes(k)){st.f[k]=e.target.value;save()}hint();for(const x of k==='method'?['detail']:[k])if($('x-'+x)&&!$('x-'+x).hidden)err(x,'')});
+const err=(k,m)=>{const x=$('x-'+k);x.textContent=m;x.hidden=!m;m?$('e-'+k).setAttribute('aria-invalid','true'):$('e-'+k).removeAttribute('aria-invalid');return !m};
+F.addEventListener('submit',async e=>{e.preventDefault();out.hidden=true;const v=k=>$('e-'+k).value.trim(),mail=v('method')==='Email';
+const ok=[err('name',v('name')?'':'Please enter your name.'),err('detail',(mail?/^\S+@\S+\.\S+$/:/^\+?[\d\s-]{8,18}$/).test(v('detail'))?'':mail?'Please enter a valid email address.':'Please enter a valid phone number.'),err('topic',v('topic')?'':'Please choose a topic.'),err('consent',$('e-consent').checked?'':'Please tick this so I can reply to you.')];
+if(ok.includes(false)){F.querySelector('[aria-invalid=true]').focus();return}
+const say=(t,good)=>{out.textContent=t;out.className='out'+(good?' ok':'');out.hidden=false;out.focus()};
+if(!CFG.form){const text='Name: '+v('name')+'\nContact me by: '+v('method')+'\nContact details: '+v('detail')+'\nTopic: '+v('topic')+(v('message')?'\n\n'+v('message'):'')+'\n\nI agree that Marcus Tay may contact me about this enquiry.';
+const box=$('enq-text');box.value=text;$('enq-cp').textContent='Copy Enquiry';$('enq-cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('enq-cp').textContent='Copied'}catch{box.focus();box.select();$('enq-cp').textContent='Selected, now copy it'}};$('enq-copy').hidden=false;
+say('Not sent yet. Your email app should open with your enquiry typed in. Press Send there to finish.');track('enquiry_prepared',{topic:v('topic')});
+const a=document.createElement('a');a.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Enquiry from '+CFG.name+': '+v('topic'))+'&body='+encodeURIComponent(text);a.click();return}
+if($('e-site').value){say('Your enquiry was not sent. Please use WhatsApp or email.');return}
+const go=$('e-go'),label=go.textContent,stopper=new AbortController(),timer=setTimeout(()=>stopper.abort(),15000);go.disabled=true;go.textContent='Sending\u2026';
+try{const r=await fetch(CFG.form,{method:'POST',signal:stopper.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),method:v('method'),contact:v('detail'),topic:v('topic'),message:v('message'),consent:true,page:location.href})});if(!r.ok)throw 0;
+track('enquiry_accepted',{topic:v('topic')});F.reset();st.f={};hint();say('Thank you. The form service has accepted your enquiry and will pass it to me. If you don\u2019t hear back, message me on WhatsApp.',true)}
+catch{say('Your enquiry was NOT sent. What you typed is still here. Please try again, or use WhatsApp or email.')}finally{clearTimeout(timer);go.disabled=false;go.textContent=label}});}
+const boot=d=>{if(d?.a){st={...st,...d};for(const k in st.a)if(typeof st.a[k]!=='string')delete st.a[k]}draw();bud();fill();list()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data||(()=>{try{return JSON.parse(sessionStorage.getItem('tools'))}catch{}})());
+
+}

@@ -1,0 +1,245 @@
+# Verification record
+
+Made by `build.py` from the `checks` in each article. "Confirmed" means the claim was compared with the text of the page listed on the date shown. Where a note says "search copy", the page would not load fully, so its text was read through a search engine. Open those pages yourself before publishing. "Market data" and "estimate" are not official figures.
+
+## EP vs S Pass: what's the difference?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| S Pass S$3,300, then S$3,600 to S$5,100 at 45; financial services from S$4,000 | confirmed | https://www.mom.gov.sg/passes-and-permits/s-pass/eligibility | Page updated 1 Sep 2026 |
+| EP S$5,600, then S$6,000 to S$11,500; financial services from S$6,600 | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility | Search copy |
+| Quota, levy, insurance and pass length | confirmed | https://www.mom.gov.sg/passes-and-permits/s-pass/key-facts | EP key facts page also checked |
+| S$6,000 to bring spouse and children on either pass | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | - |
+
+## Where should you live in Singapore?
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Median 4-room rents by town, third quarter of 2026 | market data | https://dollarsandsense.sg/hdb-rental-guide-cheapest-and-most-expensive-estates-to-rent-an-hdb-flat-in-2026/ | Article credits HDB rental statistics |
+| HDB quota for whole flats and six-month minimum | confirmed | https://www.hdb.gov.sg/business-partners/estate-agents-and-salespersons/guide-for-estate-agents-renting-a-flat/regulations | Checked 26 Dec 2026 |
+| How to compare areas | estimate | - | Practical suggestions |
+
+## Hawker centres: what it costs and how it works
+
+Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Average prices of cooked food and drinks, October 2026 | confirmed | https://tablebuilder.singstat.gov.sg/table/TS/M213761 | Read from the SingStat Table Builder data |
+| Diners must return trays and crockery at hawker centres, coffee shops and food courts, with enforcement | confirmed | https://www.nea.gov.sg/media/news/advisories/index/stepped-up-enforcement-against-table-littering-from-1-june-2023 | Page read 28 Dec 2026 |
+| Monthly food examples | estimate | - | Worked out from the average prices |
+
+## Your first 30 days in Singapore
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Fingerprints within 2 weeks for EP, 1 week for S Pass, if required; card in 5 working days | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass | S Pass page also checked |
+| Report address or mobile change within 5 days | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/notify-mom-of-changes | - |
+| Singpass for FIN holders aged 15 and above | confirmed | https://www.tech.gov.sg/products-and-services/for-citizens/digital-services/singpass/ | - |
+| Medical insurance required for S Pass, not EP | confirmed | https://www.mom.gov.sg/faq/employment-pass/are-employers-required-to-buy-medical-insurance-for-employment-pass-holders | - |
+| First-week tips | estimate | - | Practical suggestions |
+
+## Can I change jobs before or during a PR application?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| New employer applies for a new pass; no need to cancel first | confirmed | https://www.mom.gov.sg/faq/employment-pass/what-if-i-want-to-change-jobs-while-i-am-on-an-ep | S Pass FAQ also checked |
+| Update job details on a pending PR application | confirmed | https://ask.gov.sg/ica/questions/clyp2nbbw005qcbf7bakvjtds | - |
+
+## How to see a doctor in Singapore as a foreigner
+
+Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| NHG Polyclinics general clinic fees: S$19.60 citizen adult, S$45.80 PR, S$88.40 non-resident | confirmed | https://www.nhghealth.com.sg/nhg-polyclinics/patients-public/polyclinic-visit/fees-payments-deposits | The page gives no start date for these fees |
+| 995 is for emergencies; examples of non-emergencies | confirmed | https://scdf.gov.sg/home/about-us/information-on-ems/scdf-emergency-medical-services | Page read 28 Dec 2026 |
+| 1777 ends on 1 January 2027 | confirmed | https://www.moh.gov.sg/newsroom/1777-non-emergency-ambulance-hotline-to-cease--from-1-january-2027/ | Page read 28 Dec 2026 |
+| GPs for mild to moderate symptoms | confirmed | https://www.moh.gov.sg/seeking-healthcare/getting-medical-help/ | Search copy |
+| Employers must insure S Pass holders, not Employment Pass holders | confirmed | https://www.mom.gov.sg/faq/employment-pass/are-employers-required-to-buy-medical-insurance-for-employment-pass-holders | Checked 26 Dec 2026 |
+| Some medicines are banned or need approval; under three months' supply of others is allowed; apply two weeks ahead | confirmed | https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/ | Search copy |
+| Emergency ambulance free, S$274 for a non-emergency case, NurseFirst 6262 6262 | confirmed | https://scdf.gov.sg/home/about-us/information-on-ems/scdf-emergency-medical-services | Page read 28 Dec 2026 |
+
+## What salary do you need to live in Singapore?
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Tax at each salary | confirmed | https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates | Same calculation as the budget calculator |
+| School fee of S$1,049.17 used in the family example | confirmed | https://www.moe.gov.sg/financial-matters/fees | Checked 26 Dec 2026 |
+| Rents | market data | https://www.propkaki.com/singapore-property-research/singapore-rental-market | Not an official source |
+| Other costs | estimate | - | Labelled as examples |
+| EP minimum S$6,000 for new applications from 1 Jan 2027 and S$6,000 for family passes | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | Checked 26 Dec 2026 |
+
+## Is S$6,000 enough for a family of three in Singapore?
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Tax on S$6,000 | confirmed | https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates | Same calculation as the budget calculator |
+| School fee of S$1,049.17 for a non-ASEAN primary pupil | confirmed | https://www.moe.gov.sg/financial-matters/fees | Checked 26 Dec 2026 |
+| Dependant's Pass needs a fixed salary of S$6,000 | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | Checked 26 Dec 2026 |
+| 3-room rent of S$2,600 in Woodlands | market data | https://dollarsandsense.sg/hdb-rental-guide-cheapest-and-most-expensive-estates-to-rent-an-hdb-flat-in-2026/ | Article credits HDB rental statistics |
+| Other costs | estimate | - | Labelled as examples |
+
+## Is S$6,000 enough to live in Singapore?
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| EP minimum S$6,000 for new applications from 1 Jan 2027, up to S$11,500 at 45 and above; renewals of passes expiring from 1 Jan 2028 (not financial services) | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility | Search copy |
+| Resident income tax rates | confirmed | https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates | Same bands as budget.json |
+| Flat and condo rents | market data | https://www.propkaki.com/singapore-property-research/singapore-rental-market | Not an official source |
+| Room rents | market data | https://themoneybees.co/blog/rent-singapore | Not an official source |
+| Food, transport, utilities, insurance, other | estimate | - | Working estimates, labelled as examples |
+| Rents in Queenstown and Woodlands | market data | https://dollarsandsense.sg/hdb-rental-guide-cheapest-and-most-expensive-estates-to-rent-an-hdb-flat-in-2026/ | From HDB figures |
+| Chicken rice at S$4.25 | confirmed | https://tablebuilder.singstat.gov.sg/table/TS/M213761 | October 2026 |
+
+## Opening a bank account in Singapore as a foreigner
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| DBS: documents, in-principle approval accepted, app application, 3 to 5 working days without Singpass, My Account has no initial deposit, minimum balance or service fee | confirmed | https://www.dbs.com.sg/personal/deposits/for-foreigners/new-to-singapore | Bank's own page |
+| UOB: Singpass or branch route, in-principle approval at a branch, passport valid 6 months, address proof within 3 months | confirmed | https://www.uob.com.sg/personal/highlights/life-moments/foreigner-open-bank-account-in-singapore.html | Bank's own page |
+| Singpass for FIN holders aged 15 and above | confirmed | https://www.tech.gov.sg/products-and-services/for-citizens/digital-services/singpass/ | Checked 26 Dec 2026 |
+
+## Can foreigners hire a helper in Singapore?
+
+Status: reviewed. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Employment Pass and S Pass holders can hire a helper | confirmed | https://ask.gov.sg/mom/questions/cmegauu83018mmo8eypbe31my | Page read 28 Dec 2026 |
+| Employer rules: 21 or older, not bankrupt, orientation for first-time employers | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/employer-requirements | Page updated 11 Mar 2026 |
+| Income is considered but MOM does not reveal the amount | confirmed | https://www.mom.gov.sg/faq/work-permit-for-fdw/what-is-the-minimum-income-needed-to-employ-an-fdw | Search copy |
+| Levy S$300 first helper, S$450 for others, S$60 concession | confirmed | https://www.mom.gov.sg/fdw-levy | Page updated 10 Dec 2026 |
+| Concession depends on citizen, and some PR, family members | confirmed | https://www.mom.gov.sg/levy-concession | Page updated 7 Jul 2026 |
+| S$5,000 security bond, not for Malaysian helpers | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/security-bond | Page updated 2 Feb 2026 |
+| Medical and accident insurance of at least S$60,000 a year each | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/insurance-requirements | Page updated 18 Sep 2026 |
+| Medical check every six months | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/key-facts | - |
+| Weekly rest day, with one a month that cannot be paid away | confirmed | https://www.mom.gov.sg/fdw-accommodation-guidelines | Page updated 16 Jan 2026 |
+| Salary, agency and insurance prices | market data | https://www.singsaver.com.sg/credit-card/test-maid-insurance | Updated Aug 2025 |
+| Food and daily needs of S$300 | estimate | - | DBS used the same figure in a 2024 article |
+| Household work at the registered address only | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/employers-guide/employment-rules | Page updated 23 Sep 2026 |
+| Employer pays 25% of insured claims above S$15,000 | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/insurance-requirements | Page updated 18 Sep 2026 |
+| Sleeping arrangements | confirmed | https://www.mom.gov.sg/fdw-accommodation-guidelines | Page updated 16 Jan 2026 |
+
+## Singapore monthly budget: single, couple and family
+
+Status: reviewed. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Resident tax bands and earned income relief of S$1,000 below age 55 | confirmed | https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates | - |
+| Maximum fee S$1,049.17 for a non-ASEAN primary pupil, 2027 | confirmed | https://www.moe.gov.sg/financial-matters/fees | Read from the fees checker |
+| Rents | market data | https://www.propkaki.com/singapore-property-research/singapore-rental-market | Not an official source |
+| Other lines | estimate | - | Labelled as examples |
+
+## Can foreigners rent an HDB flat?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Accepted passes with at least 6 months left; tourists not allowed | confirmed | https://www.hdb.gov.sg/renting-a-flat/renting-from-open-market/eligibility | Search copy |
+| Six-month minimum; 8% and 11% quota; rooms exempt | confirmed | https://www.hdb.gov.sg/business-partners/estate-agents-and-salespersons/guide-for-estate-agents-renting-a-flat/regulations | - |
+| Only citizen owners can rent out a whole flat | confirmed | https://www.hdb.gov.sg/managing-my-home/home-ownership/renting-out-a-flat-or-bedrooms/renting-out-a-flat/eligibility | - |
+| Stamp duty 0.4% for leases of 4 years or less, due in 14 days | confirmed | https://www.iras.gov.sg/taxes/stamp-duty/for-property/renting-a-property | - |
+| PR households need 3 years as PRs to buy resale | confirmed | https://www.hdb.gov.sg/-/media/managing-my-home/selling-a-flat/process-for-selling-a-flat/option-to-purchase/OTP-Important-Notes.pdf | - |
+| Rental scam and agreement advice | estimate | - | Practical suggestions |
+
+## Can I bring my spouse and children to Singapore?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Fixed salary of S$6,000; household income not counted; EP or S Pass | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | - |
+| Parents need S$12,000; other Long-Term Visit Pass relatives | confirmed | https://www.mom.gov.sg/passes-and-permits/long-term-visit-pass/eligibility | - |
+| Working on a Dependant's Pass needs a work pass; Letter of Consent for some business owners | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/working-in-singapore | Page updated 25 Mar 2026 |
+
+## Local vs international schools in Singapore
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| 2026 maximum fees by nationality | confirmed | https://www.moe.gov.sg/education-in-sg/our-schools/types-of-schools | - |
+| 2027 fee for a non-ASEAN primary pupil | confirmed | https://www.moe.gov.sg/financial-matters/fees | Other 2027 rows not individually read; the article says so |
+| AEIS and S-AEIS levels; no guaranteed place | confirmed | https://www.moe.gov.sg/international-students/admission | - |
+| S-AEIS 2027: early January, tests around end Feb to early Mar | confirmed | https://www.moe.gov.sg/international-students | MOE calls the test dates tentative |
+| International school fee range | market data | https://globalindianschool.org/sg/?p=27351 | One school's guide, not official |
+
+## If we become PRs, does my son have to serve National Service?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Register at 16½, enlist from 18, no university deferment; main applicants under the PTS scheme exempted | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
+| Two years full-time | confirmed | https://www.cmpb.gov.sg/parents-guide/your-sons-ns-commitments/ | - |
+| Effect of giving up PR, including on family members | confirmed | https://www.ica.gov.sg/docs/default-source/renunciation-of-permanent-residence/mindef-acknowledgement-form.pdf | - |
+
+## EP vs PR: what changes?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| CPF from the first day as a PR; graduated rates for 2 years | confirmed | https://www.cpf.gov.sg/service/article/i-have-just-obtained-my-singapore-permanent-resident-status-do-i-need-to-contribute-cpf | - |
+| Re-Entry Permit: 180 days to apply; status lost if late or refused | confirmed | https://ask.gov.sg/ica/questions/clxwrieji0041q3ht72of97p6 | ICA FAQ on rules from 1 Dec 2025 also checked |
+| PR households: 3 years before buying resale | confirmed | https://www.hdb.gov.sg/-/media/managing-my-home/selling-a-flat/process-for-selling-a-flat/option-to-purchase/OTP-Important-Notes.pdf | - |
+| School fee example | confirmed | https://www.moe.gov.sg/education-in-sg/our-schools/types-of-schools | - |
+| National Service for sponsored sons | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
+
+## Singapore PR application: where should you start?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Categories, fees, processing time and factors | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | Page updated 25 Nov 2026 |
+| Employer letter within 3 months; 6 months of payslips | confirmed | https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf | - |
+
+## PR rejected before? What to review before applying again
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Appeal within 12 months of the rejection letter date | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyl00ggdsotfd0n92sl | - |
+| Who submits, no fee, no appeal while pending | confirmed | https://www.ica.gov.sg/information-and-e-services/appeals/appeals-for-singapore-citizenship-permanent-residence-long-term-visit-pass | Page updated 25 Nov 2026 |
+| No limit on applications; apply after a substantial change; no waiting period stated | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyk00fydsotk1sggcm3 | - |
+| No new application while one is in process | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyl00gadsotzc2ruv82 | - |
+| ICA does not share reasons; volunteering and donations not mentioned | confirmed | https://ask.gov.sg/ica/questions/clxwhkiys00iudsotr7z4gndr | Earlier wording saying donations do not count was removed as unsupported |
+
+## Can S Pass holders apply for Singapore PR?
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| S Pass holders can apply without a sponsor | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | - |
+| Documents | confirmed | https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf | - |
+
+## Applying for PR with your spouse and children
+
+Status: reviewed. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| S$100 per applicant; aged parents of citizens only | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | - |
+| Sponsored sons liable for National Service | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |

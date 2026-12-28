@@ -1,0 +1,57 @@
+{
+ "daily": {
+  "name": "Everyday Life",
+  "nav": "Everyday Life",
+  "folder": "everyday-life",
+  "description": "Where to live, what to eat, seeing a doctor, banking and help at home.",
+  "search_description": "Everyday life in Singapore for newcomers: choosing a neighbourhood, hawker food, seeing a doctor, opening a bank account and hiring a helper.",
+  "enquiry_topic": "Everyday life",
+  "ask_heading": "Still settling in?",
+  "ask_prompt": "Tell me when you arrived, or when you're coming, and what's confusing you.",
+  "tool": ""
+ },
+ "working": {
+  "name": "Working in Singapore",
+  "nav": "Working",
+  "folder": "working-in-singapore",
+  "description": "Work passes, changing jobs and your first month.",
+  "search_description": "Working in Singapore as a foreigner: how the Employment Pass and S Pass differ, changing jobs safely, and what to do in your first 30 days.",
+  "enquiry_topic": "Working in Singapore",
+  "ask_heading": "Not sure what your next step is?",
+  "ask_prompt": "Tell me your pass type and what's changing.",
+  "tool": ""
+ },
+ "living": {
+  "name": "Living Costs & Housing",
+  "nav": "Living Costs & Housing",
+  "folder": "living-costs-housing",
+  "description": "What life costs, and how renting works.",
+  "search_description": "What life in Singapore costs: salary needed, example budgets for one person, couples and families, and how renting an HDB flat works.",
+  "enquiry_topic": "Living costs and housing",
+  "ask_heading": "Want me to look at your numbers?",
+  "ask_prompt": "Send me your salary, who's coming with you and the rent you've been quoted.",
+  "tool": "budget"
+ },
+ "family": {
+  "name": "Family & Education",
+  "nav": "Family & Education",
+  "folder": "family-education",
+  "description": "Bringing family over, schools and National Service.",
+  "search_description": "Moving to Singapore with family: passes for your spouse and children, local and international schools, and National Service for sons.",
+  "enquiry_topic": "Family and education",
+  "ask_heading": "Planning for your family?",
+  "ask_prompt": "Tell me who would come and what worries you most.",
+  "tool": ""
+ },
+ "pr": {
+  "name": "PR & Citizenship",
+  "nav": "PR & Citizenship",
+  "folder": "pr-citizenship",
+  "description": "What changes, how to apply, and what to do after a rejection.",
+  "search_description": "Singapore PR explained: what changes, documents to prepare, applying with family or on an S Pass, and what to review after a rejection.",
+  "enquiry_topic": "PR application",
+  "ask_heading": "Want to talk through your own case?",
+  "ask_prompt": "Tell me when you last applied, if you have, and what's different now.",
+  "tool": "checklist"
+ }
+}

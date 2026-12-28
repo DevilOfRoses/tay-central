@@ -1,0 +1,10 @@
+()=>{const o=[];const lum=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+const P=s=>{const m=s.match(/[\d.]+/g).map(Number);return m};const bg=e=>{while(e){const c=P(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0)return c.slice(0,3);e=e.parentElement}return[255,255,255]};
+const vis=e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&getComputedStyle(e).visibility!=='hidden'};
+for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())){const cs=getComputedStyle(e),a=lum(P(cs.color).slice(0,3)),b=lum(bg(e)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&+cs.fontWeight>=700);if(r<(big?3:4.5))o.push('contrast '+r.toFixed(2)+' '+e.textContent.slice(0,30))}}
+for(const e of document.querySelectorAll('input,select,textarea'))if(!e.labels?.length&&!e.getAttribute('aria-label'))o.push('unlabelled '+e.id);
+let l=0;for(const h of document.querySelectorAll('h1,h2,h3,h4')){if(!vis(h))continue;const n=+h.tagName[1];if(n>l+1)o.push('heading jump '+l+'>'+n+' '+h.textContent.slice(0,30));l=n}
+for(const e of document.querySelectorAll('header a,header button,.btn,.opts label,.hits a,footer a,.rows a,summary'))if(vis(e)){const r=e.getBoundingClientRect();if(r.height<24)o.push('small target '+Math.round(r.height)+' '+e.textContent.slice(0,30))}
+for(const e of document.querySelectorAll('body *')){const r=e.getBoundingClientRect();if(vis(e)&&r.right>innerWidth+1&&!e.closest('.scroll,nav.main,.skip'))o.push('overflow '+e.tagName+' '+e.className)}
+for(const n of document.querySelectorAll('nav.main'))if(vis(n)&&n.scrollWidth>n.clientWidth+1)o.push('nav cut off '+n.scrollWidth+'>'+n.clientWidth);
+return [...new Set(o)]}

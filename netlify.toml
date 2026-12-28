@@ -1,0 +1,4 @@
+# Netlify serves the finished pages in dist/. They are built and tested before each save, so Netlify runs no build.
+[build]
+  command = ""
+  publish = "dist"

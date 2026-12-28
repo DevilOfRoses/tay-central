@@ -1,0 +1,82 @@
+<!--
+{
+ "title": "Singapore monthly budget: single, couple and family",
+ "description": "A line-by-line monthly budget for Singapore that you can edit.",
+ "topic": "living",
+ "short": "As a starting point, allow about {{budget_round:0}} a month for one person in a rented room, {{budget_round:1}} for a couple in a whole flat, and {{budget_round:2}} for a couple with a child in a local school.",
+ "keywords": "expenses rent food transport cost calculator",
+ "published": null,
+ "reviewed": "2026-12-27",
+ "sources": [
+  [
+   "https://www.propkaki.com/singapore-property-research/singapore-rental-market",
+   "Propkaki: rental medians (market data)"
+  ],
+  [
+   "https://themoneybees.co/blog/rent-singapore",
+   "MoneyBees: room rents (market data)"
+  ],
+  [
+   "https://www.moe.gov.sg/education-in-sg/our-schools/types-of-schools",
+   "MOE: types of schools and fees"
+  ],
+  [
+   "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
+   "IRAS: income tax rates"
+  ],
+  [
+   "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/earned-income-relief",
+   "IRAS: earned income relief"
+  ]
+ ],
+ "status": "reviewed",
+ "order": 50,
+ "featured": 0,
+ "read_next": {
+  "guide": "rent-hdb-foreigner",
+  "why": "Rent is the biggest line. Check what you can rent."
+ },
+ "related": [
+  "is-6000-enough",
+  "local-vs-international-school"
+ ],
+ "whatsapp": "Hi Marcus, I found {site}. I tried your budget calculator and have a question about living in Singapore.",
+ "drafted": "2026-12-26",
+ "reviewed_by": "Claude, against the pages listed in checks",
+ "approved_by": null,
+ "checks": [
+  {
+   "claim": "Resident tax bands and earned income relief of S$1,000 below age 55",
+   "result": "confirmed",
+   "source": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
+   "note": ""
+  },
+  {
+   "claim": "Maximum fee S$1,049.17 for a non-ASEAN primary pupil, 2027",
+   "result": "confirmed",
+   "source": "https://www.moe.gov.sg/financial-matters/fees",
+   "note": "Read from the fees checker"
+  },
+  {
+   "claim": "Rents",
+   "result": "market data",
+   "source": "https://www.propkaki.com/singapore-property-research/singapore-rental-market",
+   "note": "Not an official source"
+  },
+  {
+   "claim": "Other lines",
+   "result": "estimate",
+   "source": "",
+   "note": "Labelled as examples"
+  }
+ ]
+}
+-->
+<div class="bud"><h2>Work out your own</h2><div class="opts" id="bh"></div><div class="row"><label for="b-sal"><b>Monthly salary (S$)</b></label><input id="b-sal" type="number" min="0" max="100000" step="100" inputmode="numeric"></div><div id="bl"></div><div class="left" id="bt"></div><p id="bn"></p><button class="btn alt" type="button" id="b-reset">Reset to the example</button></div>
+<h2>What the calculator assumes</h2><table><thead><tr><th>Item</th><th>Assumption</th></tr></thead><tbody><tr><th>Tax residency</th><td>You are a tax resident, usually at least 183 days in the year. Non-residents can pay more.</td></tr><tr><th>Tax</th><td>12 months of the same salary, under age 55, earned income relief of S$1,000 and no bonus or other relief.</td></tr><tr><th>Household</th><td id="b-people">Changes with the option you choose. One income in every case.</td></tr><tr><th>Home</th><td id="b-home">Changes with the option you choose.</td></tr><tr><th>CPF</th><td>None, because work pass holders don't contribute. As a PR, your own CPF contribution would lower your take-home pay. The calculator doesn't cover that.</td></tr></tbody></table>
+<h2>Where these figures come from</h2><ul><li><b>Rent</b> uses recent market medians: about S$2,800 for a whole 3-room HDB flat and S$3,300 for a 4-room. Rooms vary widely, often S$900 to S$1,700.</li><li><b>School</b> uses MOE's maximum monthly fee for a non-ASEAN child in a government primary school.</li><li><b>Tax</b> uses IRAS resident rates.</li><li><b>Food, transport, insurance and everything else</b> are my own working estimates. Replace them with yours.</li></ul>
+<h2>The cash you need before your first payday</h2><p>The monthly figure isn't your biggest problem at the start. This is:</p><table><thead><tr><th>Renting a S$2,800 flat for two years</th><th>Allow</th></tr></thead><tbody><tr><th>Deposit, two months</th><td>S$5,600</td></tr><tr><th>First month's rent</th><td>S$2,800</td></tr><tr><th>Stamp duty</th><td>S$269</td></tr><tr><th>Total before you buy a single pillow</th><td><b>S$8,669</b></td></tr></tbody></table><p class="note">One month's deposit for each year of the lease is common practice, not a law. Agent fees, furniture and utilities deposits are extra. A room usually needs much less.</p>
+<h2>Food: where the estimate can move</h2><p>S$650 for one person is about S$21 a day. Chicken rice averages S$4.25, so eating mostly at hawker centres costs far less than that. A few restaurant dinners and drinks each week can double it. <a href="@hawker-food">See average hawker prices</a>.</p>
+<h2>What isn't included</h2><ul><li>Your rental deposit, moving costs and furniture.</li><li>Flights home and money you send to family.</li><li>A car, a helper or an international school. Any of these changes the picture completely.</li></ul>
+<h2>Check yourself after two months</h2><p>Keep the numbers you typed in, then compare them with what you really spent. Most people guess rent correctly and food badly. If you're over, change one big thing instead of ten small ones.</p>
+<h2>How to bring the total down</h2><ul><li><b>Start with rent.</b> Living further from town or sharing a flat usually saves more than cutting back on food.</li><li><b>Check what your employer covers.</b> Ask about medical insurance, relocation and housing before you sign.</li><li><b>Count school fees early.</b> They depend on your child's nationality and residency status. <a href="@local-vs-international-school">Compare them here</a>.</li></ul>

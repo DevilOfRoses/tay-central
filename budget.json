@@ -1,0 +1,11 @@
+{
+ "salary": 6000,
+ "earned_income_relief": 1000,
+ "tax_bands": [[20000,0],[30000,0.02],[40000,0.035],[80000,0.07],[120000,0.115],[160000,0.15],[200000,0.18],[240000,0.19],[280000,0.195],[320000,0.2],[500000,0.22],[1000000,0.23],[null,0.24]],
+ "lines": ["Rent","Food","Transport","Utilities, phone and internet","Insurance and medical","School","Everything else"],
+ "households": [
+  {"label":"Just me","column":"One person","people":"1 adult, one income","home":"a room in a shared HDB flat","bar":"One person, rented room","amounts":[1300,650,130,120,100,0,500]},
+  {"label":"Couple","column":"Couple","people":"2 adults, one income","home":"a whole 3-room HDB flat","bar":"Couple, 3-room HDB flat","amounts":[2800,1200,260,300,200,0,700]},
+  {"label":"Couple and one child","column":"Couple, one child","people":"2 adults and 1 child, one income","home":"a 4-room HDB flat, with a non-ASEAN child in a government primary school","bar":"Couple and child, 4-room HDB flat","amounts":[3300,1500,300,350,300,1050,700]}
+ ]
+}

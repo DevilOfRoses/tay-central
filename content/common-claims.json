@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Wait six months before you reapply for PR.",
+  "answer": "I couldn't find that rule in ICA's published answers. It says to apply again once something important has changed.",
+  "guide": "pr-rejected",
+  "link": "PR rejected before?"
+ },
+ {
+  "claim": "Call 1777 for a non-emergency ambulance.",
+  "answer": "The government set that line to close on 1 January 2027. Many guides still list it.",
+  "guide": "seeing-a-doctor",
+  "link": "Who to call instead"
+ },
+ {
+  "claim": "The helper levy is S$60 a month.",
+  "answer": "That's the lower rate, and it mostly depends on having a citizen in the family. Otherwise it's S$300 for your first helper.",
+  "guide": "hire-a-helper",
+  "link": "What a helper costs"
+ }
+]
