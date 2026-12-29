@@ -24,7 +24,8 @@
   "known": "Well known and long established",
   "payment": "Recent customers mention PayNow and a buzzer. Bring cash as well.",
   "portion": "The S$5 plate suits two people who are also having another dish.",
-  "certainty": "Good. The Michelin Guide and a directory agree on the opening days."
+  "certainty": "Good. The Michelin Guide and a directory agree on the opening days.",
+  "dish_photo": "carrot-cake"
  },
  "come-daily": {
   "name": "Come Daily Fried Hokkien Prawn Mee",
@@ -51,7 +52,8 @@
   "known": "Well known and long established",
   "payment": "A recent customer reports cash only.",
   "portion": "The S$8 plate suits two to share. S$5 is for one.",
-  "certainty": "Good. A dated review and a directory agree."
+  "certainty": "Good. A dated review and a directory agree.",
+  "dish_photo": "hokkien-mee"
  },
  "hometaste": {
   "name": "Hometaste Hakka Lei Cha",
@@ -74,7 +76,8 @@
   "known": "Specialist stall",
   "payment": "Not confirmed. Bring cash.",
   "portion": "One bowl is a full meal, so this one is less suited to sharing.",
-  "certainty": "Good for hours, which come from the stall. Prices differ by source."
+  "certainty": "Good for hours, which come from the stall. Prices differ by source.",
+  "dish_photo": "lei-cha"
  },
  "herng": {
   "name": "HERNG Hao Chi Hokkien Mee",

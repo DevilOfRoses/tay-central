@@ -1,19 +1,276 @@
 {
- "toa-payoh-west-hall": {
-  "file": "",
-  "need": "The cooked-food hall at Toa Payoh West, level 2, wide view in the morning",
-  "alt": "",
-  "caption": "",
-  "by": "",
-  "taken": "",
-  "permission": false
+ "west-outside": {
+  "file": "images/photos/west-outside.jpg",
+  "alt": "A curved white roof on red columns with a large 127 painted on the wall, beside a block of flats.",
+  "caption": "Toa Payoh West Market and Food Centre. Look for the 127 and the red columns.",
+  "by": "Kbseah",
+  "source": "https://commons.wikimedia.org/wiki/File:Toa_Payoh_West_Market_and_Food_Court,_exterior.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2025-09-02",
+  "permission": true,
+  "crop": [
+   0,
+   0.05,
+   1,
+   0.94
+  ],
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "west-hall": {
+  "file": "images/photos/west-hall.jpg",
+  "alt": "Round tables with fixed stools in an open hall, in front of a wall mosaic of watermelon, bananas and grapes.",
+  "caption": "Inside Toa Payoh West, with two stalls shut. The tables have fixed stools.",
+  "by": "Kbseah",
+  "source": "https://commons.wikimedia.org/wiki/File:Toa_Payoh_West_Market_and_Food_Court,_wall_mosaic.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2025-09-02",
+  "permission": true,
+  "crop": [
+   0.12,
+   0.28,
+   0.94,
+   1
+  ],
+  "sizes": [
+   480,
+   800,
+   1026
+  ],
+  "fallback": 800
+ },
+ "hokkien-mee": {
+  "file": "images/photos/hokkien-mee.jpg",
+  "alt": "A white plate of yellow and white noodles with prawns, squid, pork and egg, with a small green lime and dark chilli at the side.",
+  "caption": "Fried Hokkien prawn mee. Squeeze the lime over and mix in the chilli a little at a time.",
+  "by": "Jpatokal",
+  "source": "https://commons.wikimedia.org/wiki/File:Singapore_style_Hokkien_mee.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2022-07-24",
+  "permission": true,
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "carrot-cake": {
+  "file": "images/photos/carrot-cake.jpg",
+  "alt": "A flat, browned egg omelette with white cubes of radish cake, spring onion and a spoonful of dark red chilli.",
+  "caption": "White carrot cake: egg, radish cake and spring onion, with chilli on the side.",
+  "by": "ProjectManhattan",
+  "source": "https://commons.wikimedia.org/wiki/File:Chinese_carrot_cake.jpg",
+  "licence": "CC0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "taken": "2013-11-02",
+  "permission": true,
+  "crop": [
+   0.17,
+   0,
+   1,
+   1
+  ],
+  "sizes": [
+   480,
+   800,
+   1157
+  ],
+  "fallback": 800
+ },
+ "lei-cha": {
+  "file": "images/photos/lei-cha.jpg",
+  "alt": "A bowl of chopped greens, tofu, peanuts, beans and dried fish, next to a bowl of bright green soup.",
+  "caption": "Lei cha: rice under chopped vegetables, tofu and peanuts, with the green tea soup served separately. This one has dried fish on top.",
+  "by": "ProjectManhattan",
+  "source": "https://commons.wikimedia.org/wiki/File:Thunder_tea.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "taken": "2014-01-02",
+  "permission": true,
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "kaya-breakfast": {
+  "file": "images/photos/kaya-breakfast.jpg",
+  "alt": "Stacked toast on a plate, two glass mugs of coffee and two bowls of soft-boiled eggs on a marble table.",
+  "caption": "The breakfast set: toast, soft-boiled eggs and kopi. The mug on the left is iced.",
+  "by": "Zheng Zhou",
+  "source": "https://commons.wikimedia.org/wiki/File:Singaporean_breakfast_set_(kaya_toast,_eggs,_and_kopi).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2026-10-05",
+  "permission": true,
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "bus-street": {
+  "file": "images/photos/bus-street.jpg",
+  "alt": "A red and purple double-decker bus on a tree-lined road, with blocks of flats behind.",
+  "caption": "A street in Toa Payoh.",
+  "by": "ZKang123",
+  "source": "https://commons.wikimedia.org/wiki/File:A_street_in_Toa_Payoh.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2020-07-15",
+  "permission": true,
+  "crop": [
+   0,
+   0.17,
+   1,
+   0.92
+  ],
+  "sizes": [
+   480,
+   800,
+   1068
+  ],
+  "fallback": 800
+ },
+ "dragon-playground": {
+  "file": "images/photos/dragon-playground.jpg",
+  "alt": "An orange tiled dragon playground on sand in front of a long block of flats marked 28.",
+  "caption": "The dragon playground at Block 28, Lorong 6 Toa Payoh.",
+  "by": "Jimmy Tan",
+  "source": "https://commons.wikimedia.org/wiki/File:Dragon_playground_in_front_of_Block_28_Toa_Payoh_Lorong_6.jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "taken": "2013-09-29",
+  "permission": true,
+  "crop": [
+   0,
+   0.13,
+   1,
+   1
+  ],
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "town-centre": {
+  "file": "images/photos/town-centre.jpg",
+  "alt": "A wide covered plaza with shops on two levels and people sitting on the steps.",
+  "caption": "Toa Payoh town centre.",
+  "by": "LN9267",
+  "source": "https://commons.wikimedia.org/wiki/File:Toa_Payoh_14-05-2024(2).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2024-05-14",
+  "permission": true,
+  "crop": [
+   0,
+   0.1,
+   0.9,
+   0.85
+  ],
+  "sizes": [
+   480,
+   800,
+   1070
+  ],
+  "fallback": 800
+ },
+ "queenstown": {
+  "file": "images/photos/queenstown.jpg",
+  "alt": "Tall white blocks of flats joined by a high bridge, seen above trees and a low red-roofed building.",
+  "caption": "Flats at Dawson, Queenstown.",
+  "by": "Wzhkevin",
+  "source": "https://commons.wikimedia.org/wiki/File:SkyOasis_@_Dawson_public_housing_project.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2022-08-20",
+  "permission": true,
+  "crop": [
+   0,
+   0.3,
+   1,
+   0.8
+  ],
+  "sizes": [
+   480,
+   711
+  ],
+  "fallback": 711
+ },
+ "woodlands": {
+  "file": "images/photos/woodlands.jpg",
+  "alt": "Red and white blocks of flats and two taller towers beyond a hillside of flowers.",
+  "caption": "Flats at Marsiling, Woodlands, seen from Woodlands Town Park East.",
+  "by": "Wzhkevin",
+  "source": "https://commons.wikimedia.org/wiki/File:Woodlands_Town_Park_East,_Singapore,_looking_north_towards_Marsiling_Rise.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "taken": "2021-10-25",
+  "permission": true,
+  "crop": [
+   0,
+   0.13,
+   1,
+   1
+  ],
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "void-deck": {
+  "file": "images/photos/void-deck.jpg",
+  "alt": "An empty, open space under a block of flats, with rows of square pillars painted cream and dark red.",
+  "caption": "The open ground floor under an HDB block is called a void deck. It's shared space for everyone in the block.",
+  "by": "ProjectManhattan",
+  "source": "https://commons.wikimedia.org/wiki/File:Void_deck_at_an_HDB_flat.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "taken": "2014-02-13",
+  "permission": true,
+  "sizes": [
+   480,
+   800,
+   1192
+  ],
+  "fallback": 800
  },
  "lorong-8-front": {
   "file": "",
-  "need": "The front of Block 210 Lorong 8 with the stall signs",
+  "need": "The front of Block 210 Lorong 8 with its stall signs. The free photos I found are from 2021, before the renovation",
   "alt": "",
   "caption": "",
-  "by": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "four-seasons-cendol": {
+  "file": "",
+  "need": "A bowl of cendol at Four Seasons, close up, with the green jelly and sugar showing",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
   "taken": "",
   "permission": false
  }

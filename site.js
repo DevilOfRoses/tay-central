@@ -36,6 +36,11 @@ const sg=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});docu
 const tocs=[...document.querySelectorAll('.toc')].map(t=>[...t.querySelectorAll('a')].map(a=>[a,$(a.hash.slice(1))]));let tick=0;
 const mark=()=>{tick=0;for(const L of tocs){if(!L.length||!L[0][0].offsetParent)continue;let on=null;for(const[a,h]of L)if(h&&h.getBoundingClientRect().top<140)on=a;for(const[a]of L)a.classList.toggle('on',a===on)}};
 if(tocs.length)addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});
+// tick lists: remembered in this tab only
+document.querySelectorAll('.ticks').forEach(u=>{const B=[...u.querySelectorAll('input')],s=u.querySelector('[role=status]'),show=()=>{s.textContent=B.filter(b=>b.checked).length+' of '+B.length+' done.'};let on=[];try{on=JSON.parse(sessionStorage.getItem('ticks-'+u.dataset.list))||[]}catch{}
+B.forEach(b=>b.checked=on.includes(b.id));show();u.addEventListener('change',()=>{show();used('moving checklist');try{sessionStorage.setItem('ticks-'+u.dataset.list,JSON.stringify(B.filter(b=>b.checked).map(b=>b.id)))}catch{}})});
+// video: the file is requested only after a press. Without JavaScript the link opens the file itself
+document.addEventListener('click',e=>{const a=e.target.closest('a.play');if(!a||e.ctrlKey||e.metaKey||e.button)return;e.preventDefault();const v=document.createElement('video'),c=document.createElement('track');v.controls=v.playsInline=true;v.width=a.dataset.w;v.height=a.dataset.h;v.poster=a.querySelector('img').src;c.kind='captions';c.src=a.dataset.cap;c.srclang='en';c.label='English';c.default=true;v.src=a.href;v.append(c);a.replaceWith(v);v.focus();v.play().catch(()=>{})});
 // all-guides filter
 let list=()=>{};if($('g-list')){const L=[...$('g-list').children],q=$('g-q');
 list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));if(ok&&a.hidden)play(a,'in-now');a.hidden=!ok;n+=ok}$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};

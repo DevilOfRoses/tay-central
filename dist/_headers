@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -14,4 +14,106 @@
 /assets/fira-sans-600.woff2
   Cache-Control: public, max-age=31536000, immutable
 /assets/gelasio.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/assets/bus-street-1068.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/bus-street-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/bus-street-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/bus-street-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/carrot-cake-1157.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/carrot-cake-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/carrot-cake-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/carrot-cake-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dragon-playground-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dragon-playground-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dragon-playground-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dragon-playground-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hokkien-mee-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hokkien-mee-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hokkien-mee-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hokkien-mee-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/kaya-breakfast-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/kaya-breakfast-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/kaya-breakfast-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/kaya-breakfast-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/lei-cha-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/lei-cha-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/lei-cha-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/lei-cha-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/marcus-small.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/marcus-small.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/marcus.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/marcus.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/queenstown-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/queenstown-711.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/queenstown-711.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/town-centre-1070.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/town-centre-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/town-centre-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/town-centre-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/void-deck-1192.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/void-deck-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/void-deck-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/void-deck-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-hall-1026.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-hall-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-hall-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-hall-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-outside-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-outside-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-outside-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/west-outside-800.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/woodlands-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/woodlands-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/woodlands-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/woodlands-800.webp
   Cache-Control: public, max-age=31536000, immutable

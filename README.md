@@ -76,7 +76,7 @@ This folder lives in a public GitHub repository, so never save private files, cl
 - Never write that Marcus visited or tasted something unless he has said so.
 - Food guides use an `action` (a link to a useful next page) instead of the WhatsApp button.
 - Closing dates live in `content/centres.json`. `{{closures:toa-payoh-west}}` shows the ones still to come. Past ones drop off by themselves.
-- Photos live in `content/photos.json`. `{{photo:its-key}}` shows a placeholder in the preview and nothing on the website until `file`, `alt`, `by`, `taken` and `"permission": true` are filled in.
+- Photos: see "Photos, drawings and video" below.
 - See `NEIGHBOURHOOD-GUIDE.md` before starting a new area.
 
 ## Buttons, search and visitor statistics
@@ -87,3 +87,20 @@ This folder lives in a public GitHub repository, so never save private files, cl
 - `python3 seo_check.py` checks the finished pages for search problems. Run it after every build.
 - `updated` in an article's details is the date you last added or changed something real in it. Leave it out for wording fixes. It sets the "Updated" date on the page and in the sitemap.
 - `netlify_host` sends the spare netlify.app address to the real domain.
+
+## Photos, drawings and video
+
+**Photos.** Put one good JPG in `images/photos/`, fill in its entry in `content/photos.json`, then run `python3 make_photos.py` and `python3 build.py`.
+- Required: `file`, `alt`, `by`, `taken`, `licence` and `"permission": true`. For someone else's photo, also `source` and `licence_url`. The build stops if any is missing, or if the licence isn't on its list.
+- Your own photos: `"licence": "Own photo"`. Ask people's permission first if they can be recognised.
+- `{{photo:key}}` shows one with its caption and credit. `{{photo-first:key}}` is for a photo at the very top of a page. An entry with no `file` shows a "Photo needed" box in the preview and nothing on the website.
+- `"image": "key"` in a guide's details adds a thumbnail in lists. `image` in `content/journeys.json` sets the homepage photos. `dish_photo` in `content/stalls.json` adds one beside a stall, labelled as not that stall's plate. If you photograph the real dish, use `{{photo:key}}` instead.
+- The Photo credits page is made from the same file.
+
+**Drawings and charts.** All are HTML or SVG, so the words can be read aloud, translated and searched.
+- `<ol class="line">`: steps on a line. `class="big"` marks a key stop and `class="wait"` a dashed wait.
+- `{{budget_bars}}`: the example budgets with bars, from `budget.json`. `{{cups}}`: the coffee guide.
+- `{{towns:queenstown,woodlands}}`: two towns with rents read from the neighbourhood guide.
+- `{{ticklist:key}}`: a tick list from `content/checklists.json`.
+
+**Video.** `{{video:key}}` with an entry in `content/videos.json`: `title`, `file` (MP4), `poster`, `captions` (VTT), `transcript` (a list of paragraphs), `length`, `width`, `height`. All are required. Nothing loads until the visitor presses play. Keep files under about 15 MB.

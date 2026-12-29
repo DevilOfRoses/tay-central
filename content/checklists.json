@@ -1,0 +1,35 @@
+{
+ "family-move": {
+  "title": "Moving with family",
+  "groups": [
+   [
+    "Before you book flights",
+    [
+     "My fixed monthly salary meets the minimum, without bonuses",
+     "I know which pass each person needs",
+     "Marriage and birth certificates are ready, with official translations",
+     "We've looked at school places and have a backup",
+     "The budget is redone with a whole flat instead of a room"
+    ]
+   ],
+   [
+    "Before they fly",
+    [
+     "Each person's approval letter is in, and we've read the expiry date",
+     "We've checked that our medicines are allowed into Singapore",
+     "We have somewhere to stay for the first weeks",
+     "I've asked HR if my family is covered by insurance, and from which date"
+    ]
+   ],
+   [
+    "In the first month",
+    [
+     "MOM has our new address within five days",
+     "We've saved the nearest GP, 24-hour clinic and hospital",
+     "My spouse has one regular activity in the week",
+     "Money for income tax goes into a separate pot"
+    ]
+   ]
+  ]
+ }
+}

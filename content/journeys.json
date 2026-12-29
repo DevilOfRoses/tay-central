@@ -55,7 +55,8 @@
   ],
   "ask_heading": "Planning the move?",
   "ask_prompt": "Tell me the job, when it starts and who's coming with you. We can work out what to sort out first.",
-  "cta": "Discuss your move"
+  "cta": "Discuss your move",
+  "image": "bus-street"
  },
  "live": {
   "name": "Living in Singapore",
@@ -112,7 +113,8 @@
   ],
   "ask_heading": "Stuck on something here?",
   "ask_prompt": "Tell me what you're trying to sort out. If an official page already answers it, I'll point you there.",
-  "cta": "Ask about life here"
+  "cta": "Ask about life here",
+  "image": "kaya-breakfast"
  },
  "pr": {
   "name": "PR & citizenship",
@@ -181,6 +183,7 @@
   ],
   "ask_heading": "Want to talk through your own case?",
   "ask_prompt": "Tell me your pass, how long you've been here and whether you've applied before.",
-  "cta": "Discuss your PR plans"
+  "cta": "Discuss your PR plans",
+  "image": "dragon-playground"
  }
 }

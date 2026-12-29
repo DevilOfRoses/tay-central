@@ -44,7 +44,7 @@ def budget_ok(B):
         return []
     except KeyError as e:return [f'{e} is missing']
     except AssertionError as e:return [str(e)]
-BUD=data('budget.json');TP=data('content/topics.json');JO=data('content/journeys.json');CPF=data('content/cpf.json');PH=data('content/photos.json');CE=data('content/centres.json')
+BUD=data('budget.json');TP=data('content/topics.json');JO=data('content/journeys.json');CPF=data('content/cpf.json');PH=data('content/photos.json');CE=data('content/centres.json');VI=data('content/videos.json');CL=data('content/checklists.json')
 oops=['config.json: '+x for x in settings()]+['budget.json: '+x for x in budget_ok(BUD)]+[f'content/topics.json: "{k}" needs "{f}"' for k,v in TP.items() for f in('name','nav','folder','description','ask_heading','ask_prompt','cta','question') if not v.get(f)]+[f'content/topics.json: "{k}" needs a "journey" from content/journeys.json' for k,v in TP.items() if v.get('journey') not in JO]+[f'content/journeys.json: "{k}" needs "{f}"' for k,v in JO.items() for f in('name','nav','line','home','stages','question','ask_heading','ask_prompt','cta') if not v.get(f)]
 if oops:stop('\n  '+'\n  '.join(oops))
 SITE=C['site_name']
@@ -53,7 +53,7 @@ TOP={k:(v['name'],v['folder'],v['description']) for k,v in TP.items()}
 ASK={k:(v['ask_heading'],v['ask_prompt']) for k,v in TP.items()}
 NAV=[(k,v['nav']) for k,v in JO.items()]+[('guides','All guides'),('tools','Tools'),('help','How I can help')]
 MORE=[(k,v['name']) for k,v in TP.items() if k not in JO]+[('about','About Marcus'),('contact','Contact')]
-FIXED={'home','guides','about','contact','help','privacy','checklist','tools'}|set(TOP)|set(JO)
+FIXED={'home','guides','about','contact','help','privacy','checklist','tools','credits'}|set(TOP)|set(JO)
 
 # ---------- articles ----------
 def read(lang):
@@ -151,7 +151,7 @@ def stall(k):
     s=STALLS.get(k) or stop(f'no stall called "{k}" in content/stalls.json')
     row=lambda a,b:f'<div><dt>{a}</dt><dd>{b}</dd></div>'
     src='; '.join(f'<a href="{E(u)}">{E(n)}</a>' for u,n in s['sources'])
-    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p><p>{E(s["about"])}</p><dl>'+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+row('Price',E(s['price']))+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:])} Sources: {src}.</p></section>'
+    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p>'+(f'<figure class="dishpic">{picture(s["dish_photo"],"(max-width:600px) 92vw, 260px")}<figcaption>The dish, not this stall\'s plate. <span class="cr">{credit(s["dish_photo"])}</span></figcaption></figure>' if has(s.get('dish_photo','')) else '')+f'<p>{E(s["about"])}</p><dl>'+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+row('Price',E(s['price']))+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:])} Sources: {src}.</p></section>'
 STALLS=data('content/stalls.json')
 for k,s in STALLS.items():
     lack=[f for f in('name','centre','unit','dish','about','price','hours','tip','payment','portion','known','certainty','diet','map','sources','checked') if not s.get(f)]
@@ -170,22 +170,77 @@ def closures(ks):
         li+=f'<li data-none{" hidden" if live else ""}><b>{E(c["name"])}</b>: I have no later closing dates. Check before you go.</li>'
     s=' '.join(f'<a href="{E(u)}">{E(n)}</a>, checked {D(d)}.' for u,(n,d) in src.items())
     return f'<div data-k="care" data-l="Check before you go"><ul class="shut">{li}</ul><p>Stalls also take their own days off without much notice.</p></div><p class="note">Source: {s}</p>'
-PREV=False
-def photo(k):
-    """A supplied photo with its credit. Until there is one, the preview shows what is needed and the website shows nothing."""
-    x=PH.get(k)
-    if x is None:stop(f'no photo called "{k}" in content/photos.json')
-    if not x.get('file'):return f'<figure class="pic"><div class="need">Photo needed<span>{E(x["need"])}</span></div></figure>' if PREV else ''
-    lack=[f for f in('alt','by','taken') if not x.get(f)]+([] if x.get('permission') is True else ['permission (true)'])
+PREV=False;USED=set()
+LICENCES=('Own photo','CC0','CC BY 2.0','CC BY 3.0','CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0','CC BY-SA 4.0')
+for k,x in PH.items():
+    if not x.get('file'):continue
+    lack=[f for f in('alt','by','taken','licence') if not x.get(f)]+([] if x.get('permission') is True else ['permission (true)'])+([f for f in('source','licence_url') if not x.get(f)] if x.get('licence')!='Own photo' else [])
     if lack:stop(f'content/photos.json: "{k}" needs {", ".join(lack)}')
+    if x['licence'] not in LICENCES:stop(f'content/photos.json: "{k}" has the licence "{x["licence"]}". Use one of: {", ".join(LICENCES)}')
     if not isdate(x['taken']) or x['taken']>TODAY:stop(f'content/photos.json: "{k}" needs a real "taken" date')
     if not os.path.isfile(x['file']):stop(f'content/photos.json: "{x["file"]}" was not found')
-    return f'<figure class="pic"><img src="%%IMG:{E(x["file"])}%%" alt="{E(x["alt"])}" loading="lazy" width="1200" height="800"><figcaption>{E(x.get("caption") or "")} Photo: {E(x["by"])}, {D(x["taken"])}.</figcaption></figure>'
+    if not x.get('sizes') or not all(os.path.isfile(f'images/web/{k}-{w}.webp') for w in x['sizes']):stop(f'content/photos.json: "{k}" has no web sizes yet. Run: python3 make_photos.py')
+has=lambda k:bool(PH.get(k,{}).get('file'))
+WHEN=lambda x:D(x['taken'])[-8:] if int(x['taken'][:4])>2000 else x['taken'][:4]
+def credit(k):
+    x=PH[k]
+    if x['licence']=='Own photo':return f'Photo: {E(x["by"])}, {WHEN(x)}.'
+    return f'Photo: <a href="{E(x["source"])}">{E(x["by"])}</a>, {WHEN(x)}, <a href="{E(x["licence_url"])}">{x["licence"]}</a>.'
+def picture(k,sizes,alt=None,first=False,cls=''):
+    """One photo in several sizes: WebP, with a JPG for old browsers. alt="" when the text beside it already says the same."""
+    x=PH[k];USED.add(k);a=x['alt'] if alt is None else alt;w=x['fallback'];h=round(w/1.5);load='fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
+    if PREV:return f'<picture{cls}><img src="%%IMG:images/web/{k}-{w if a else 480}.webp%%" alt="{E(a)}" width="{w}" height="{h}" {load}></picture>'
+    ss=', '.join(f'%%IMG:images/web/{k}-{n}.webp%% {n}w' for n in x['sizes'])
+    return f'<picture{cls}><source type="image/webp" srcset="{ss}" sizes="{sizes}"><img src="%%IMG:images/web/{k}-{w}.jpg%%" alt="{E(a)}" width="{w}" height="{h}" {load}></picture>'
+COL='(max-width:760px) 92vw, 680px'
+def photo(k,first=False,note=''):
+    """A photo with its caption and credit. Until there is one, the preview shows what is needed and the website shows nothing."""
+    x=PH.get(k)
+    if x is None:stop(f'no photo called "{k}" in content/photos.json')
+    if not has(k):return f'<figure class="pic"><div class="need">Photo needed<span>{E(x["need"])}</span></div></figure>' if PREV else ''
+    return f'<figure class="pic">{picture(k,COL,first=first)}<figcaption>{E(x.get("caption") or "")} {note}<span class="cr">{credit(k)}</span></figcaption></figure>'
+def pair(ks,rents=True):
+    """Two towns side by side, with the rent read from the neighbourhood guide's own table."""
+    out='';tb=dict(re.findall(r'<tr><th>([^<]+)</th><td>[^<]*</td><td>(S\$[\d,]+)</td></tr>',A['choosing-a-neighbourhood']['body'])) if 'choosing-a-neighbourhood' in A else {}
+    for k in ks:
+        n=k.capitalize();v=tb.get(n) or stop(f'no rent for {n} in the neighbourhood guide')
+        out+=f'<div>{picture(k,"(max-width:600px) 44vw, 330px") if has(k) else ""}<dl><dt>{n}</dt><dd>{v}</dd></dl></div>'
+    return f'<div class="towns">{out}</div>'
+def video(k):
+    """A short video. Nothing loads until the visitor presses play. Without all its parts it does not appear anywhere."""
+    x=VI.get(k)
+    if x is None:stop(f'no video called "{k}" in content/videos.json')
+    lack=[f for f in('title','file','poster','captions','transcript','length','width','height') if not x.get(f)]
+    if lack:stop(f'content/videos.json: "{k}" needs {", ".join(lack)}')
+    for f in('file','poster','captions'):
+        if not os.path.isfile(x[f]):stop(f'content/videos.json: "{x[f]}" was not found')
+    m=os.path.basename;V=lambda f:f'%%IMG:{x[f]}%%'
+    return f'<figure class="vid"><a class="play" href="{V("file")}" data-cap="{V("captions")}" data-w="{x["width"]}" data-h="{x["height"]}"><img src="{V("poster")}" alt="" width="{x["width"]}" height="{x["height"]}" loading="lazy"><span class="go-play">Play video<span class="sr">: {E(x["title"])}</span> <i>{E(x["length"])}</i></span></a><figcaption>{E(x["title"])}</figcaption><details><summary>Read the transcript</summary>{"".join(f"<p>{E(y)}</p>" for y in x["transcript"])}</details></figure>'
+def ticklist(k):
+    x=CL.get(k) or stop(f'no checklist called "{k}" in content/checklists.json');n=0;out=''
+    for i,(g,it) in enumerate(x['groups']):
+        out+=f'<fieldset><legend>{E(g)}</legend>'+''.join(f'<label class="doc"><input type="checkbox" id="{k}-{i}-{j}"><span>{E(y)}</span></label>' for j,y in enumerate(it))+'</fieldset>';n+=len(it)
+    return f'<div class="ticks" data-list="{k}">{out}<p class="note"><span role="status"></span> Your ticks stay in this browser until you close the tab.</p></div>'
+def bbars():
+    """Budget lines as a table with one bar in each cell, all on the same scale. The figures come from budget.json."""
+    H=BUD['households'];top=max(max(h['amounts']) for h in H);cell=lambda n:f'<td>{M(n) if n else "None"}'+(f'<i class="bar" style="width:{n/top*104:.0f}px"></i>' if n else '')+'</td>'
+    return '<table class="bb" data-k="example" data-c="Example budgets on S$6,000, not official figures. Bars share one scale"><thead><tr><th>Each month</th>'+''.join(f'<th>{h["column"]}</th>' for h in H)+'</tr></thead><tbody>'+''.join(f'<tr><th>{l}</th>'+''.join(cell(h['amounts'][i]) for h in H)+'</tr>' for i,l in enumerate(BUD['lines']))+'<tr><th>Income tax to set aside</th>'+cell(TX)*3+'</tr><tr><th>Total</th>'+''.join(f'<td><b>{M(x)}</b></td>' for x in TOT)+'</tr></tbody></table>'
+def cups():
+    """Six coffee orders drawn as glasses. The words carry the meaning; the drawings are not to scale."""
+    C_,K,W='#5b3420','#2a1710','#f1dfb8'
+    def cup(lay,ice=0,sugar=0):
+        y=70;o=''
+        for h,c in lay:y-=h;o+=f'<rect x="15" y="{y}" width="38" height="{h+.5}" fill="{c}"/>'
+        o+=''.join(f'<rect x="{a}" y="{b}" width="11" height="11" rx="2" fill="#fff" fill-opacity=".55" transform="rotate({q} {a+5} {b+5})"/>' for a,b,q in((20,24,12),(35,27,-14),(27,38,30))) if ice else ''
+        o+=''.join(f'<rect x="{a}" y="62" width="6" height="6" fill="#fff"/>' for a in((22,31,40)[:sugar]))
+        return f'<svg viewBox="0 0 78 80" width="78" height="80" aria-hidden="true" focusable="false">{o}<path d="M13 12h42l-2 58q0 4-4 4H19q-4 0-4-4z" fill="none" stroke="#6f7f7a" stroke-width="2.5"/><path d="M54 26h8q8 0 8 10v6q0 10-9 10h-8" fill="none" stroke="#6f7f7a" stroke-width="2.5"/></svg>'
+    L=[('Kopi','Coffee with sweet condensed milk',cup([(12,W),(38,'#7a4a2c')])),('Kopi C','Coffee with evaporated milk and sugar',cup([(50,'#a0714a')],0,2)),('Kopi O','Black coffee with sugar',cup([(50,K)],0,3)),('Kopi O kosong','Black coffee, no sugar',cup([(50,K)])),('Kopi siew dai','Kopi, less sweet',cup([(5,W),(45,'#6b3f26')])),('Kopi peng','Kopi with ice',cup([(12,W),(38,'#7a4a2c')],1))]
+    return '<ul class="cups">'+''.join(f'<li>{s}<b>{n}</b><span>{d}</span></li>' for n,d,s in L)+'</ul>'
 net=lambda s,i:s-int(min(s,CPF['ordinary_wage_ceiling'])*CPF['years'][i]['employee']+1e-9)
 def cpftable():
     return '<table data-k="example" data-c="Worked out from CPF Board rates. Take-home pay each month"><thead><tr><th>Salary</th>'+''.join(f'<th>{y["name"]}</th>' for y in CPF['years'])+'</tr></thead><tbody>'+''.join(f'<tr><th>{M(s)}</th>'+''.join(f'<td>{M(net(s,i))}</td>' for i in range(3))+'</tr>' for s in(5000,6000,8000,10000,12000))+'</tbody></table>'
 def fill(t):
-    t=re.sub(r'\{\{photo:([a-z0-9-]+)\}\}',lambda m:photo(m[1]),t);t=re.sub(r'\{\{closures:([a-z0-9,-]+)\}\}',lambda m:closures(m[1]),t)
+    t=re.sub(r'\{\{photo:([a-z0-9-]+)\}\}',lambda m:photo(m[1]),t);t=re.sub(r'\{\{photo-first:([a-z0-9-]+)\}\}',lambda m:photo(m[1],True),t);t=re.sub(r'\{\{video:([a-z0-9-]+)\}\}',lambda m:video(m[1]),t);t=re.sub(r'\{\{towns:([a-z,]+)\}\}',lambda m:pair(m[1].split(','))+bylines(m[1].split(',')),t);t=re.sub(r'\{\{ticklist:([a-z0-9-]+)\}\}',lambda m:ticklist(m[1]),t);t=t.replace('{{budget_bars}}',bbars()).replace('{{cups}}',cups());t=re.sub(r'\{\{closures:([a-z0-9,-]+)\}\}',lambda m:closures(m[1]),t)
     t=re.sub(r'\{\{cpf_net:(\d+):(\d)\}\}',lambda m:M(net(int(m[1]),int(m[2]))),t).replace('{{cpf_table}}',cpftable()).replace('{{cpf_rates}}',''.join(f'<tr><th>{y["name"]}</th><td>{y["employee"]*100:.0f}%</td><td>{y["employer"]*100:.0f}%</td></tr>' for y in CPF['years']))
     t=re.sub(r'\{\{stall:([a-z-]+)\}\}',lambda m:stall(m[1]),t)
     t=t.replace('{{salary_table}}',stable()).replace('{{family_table}}',famtable())
@@ -203,7 +258,7 @@ def path(k,lang='en'):
     if k in TOP:return TOP[k][1]+'/'
     if k in JO:return JO[k]['folder']+'/'
     if k in A:return f'{pre}guides/{k}/'
-    return {'guides':'guides/','about':'about/','help':'how-marcus-can-help/','contact':'contact/','privacy':'privacy/','checklist':'pr-document-checklist/','tools':'tools/'}[k]
+    return {'guides':'guides/','about':'about/','help':'how-marcus-can-help/','contact':'contact/','privacy':'privacy/','checklist':'pr-document-checklist/','tools':'tools/','credits':'photo-credits/'}[k]
 def wa(msg,label='Ask Marcus on WhatsApp',cls='go',place='page'):
     cls='plain-link' if cls=='text' else 'btn '+cls
     if not C['whatsapp']:return f'<a class="{cls}" href="@contact">Ask Marcus a question</a>'
@@ -228,9 +283,16 @@ PICS={'%%PHOTO%%':C['photo'],'%%FACE%%':C['photo_small'] or C['photo']}
 def pics(h,src):
     for tag,f in PICS.items():h=h.replace(tag,src(f) if f else '')
     return re.sub(r'%%IMG:([^%]+)%%',lambda m:src(m[1]),h)
-PHOTO='<img src="%%PHOTO%%" alt="Marcus Tay" width="420" height="525">' if C['photo'] else ('' if C['live'] else '<div class="slot">Photo of Marcus to be added</div>')
-FACE='<div class="face"><img src="%%FACE%%" alt="Marcus Tay" loading="lazy" width="112" height="112"></div>' if C['photo'] else ''
-def rows(ks,pub,h='h3'):return '<div class="rows">'+''.join(f'<a class="r" href="@{k}"><{h}>{E(A[k]["title"])}</{h}><p>{E(A[k]["description"])}</p></a>' for k in ks if k in pub)+'</div>'
+PHOTO='<picture><source type="image/webp" srcset="%%IMG:images/web/marcus.webp%%"><img src="%%PHOTO%%" alt="Marcus Tay" width="420" height="525" loading="lazy"></picture>' if C['photo']=='images/marcus.jpg' else '<img src="%%PHOTO%%" alt="Marcus Tay" width="420" height="525">' if C['photo'] else ('' if C['live'] else '<div class="slot">Photo of Marcus to be added</div>')
+FACE='<div class="face"><picture><source type="image/webp" srcset="%%IMG:images/web/marcus-small.webp%%"><img src="%%FACE%%" alt="Marcus Tay" loading="lazy" width="112" height="112"></picture></div>' if C['photo_small']=='images/marcus-small.jpg' else '<div class="face"><img src="%%FACE%%" alt="Marcus Tay" loading="lazy" width="112" height="112"></div>' if C['photo'] else ''
+def rows(ks,pub,h='h3'):
+    def one(k):
+        im=A[k].get('image');im=picture(im,'132px','',cls=' class="th"') if im and has(im) else ''
+        return f'<a class="r{" has" if im else ""}" href="@{k}">{im}<{h}>{E(A[k]["title"])}</{h}><p>{E(A[k]["description"])}</p></a>'
+    return '<div class="rows">'+''.join(one(k) for k in ks if k in pub)+'</div>'
+def bylines(ks):
+    ks=[k for k in ks if has(k)];n=list(dict.fromkeys(PH[k]['by'] for k in ks))
+    return f'<p class="cr-line">Photos: {E(", ".join(n))}. <a href="@credits">Credits and licences</a></p>' if n else ''
 def after(s,pub):
     """Read next and related guides: the article's own choices first, then the same topic, then the rest."""
     m=A[s];rn=m.get('read_next') or {};pool=[x for x in pub if x!=s]
@@ -353,15 +415,15 @@ def pages(pub):
     hascalc='singapore-monthly-budget' in pub;two=''
     if second:
         q=re.findall(r'<tr><th>([^<]+)</th><td>[^<]*</td><td>(S\$[\d,]+)</td></tr>',A[second]['body']);q=[x for x in q if x[0] in('Queenstown','Woodlands')]
-        nums='<dl class="pair">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in q)+'</dl><p class="note">Median monthly rent for a whole 4-room HDB flat, third quarter of 2026. Market figures.</p>' if len(q)==2 else ''
+        nums=pair(('queenstown','woodlands'))+'<p class="note">Median monthly rent for a whole 4-room HDB flat, third quarter of 2026. Market figures. The photos show each town, not a flat at that rent.</p>'+bylines(['queenstown','woodlands']) if len(q)==2 else ''
         two=f'<div class="second"><h3><a href="@{second}">{E(A[second]["title"])}</a></h3><p>{fill(A[second]["short"])}</p>{nums}</div>'
     facts=''.join(f'<tr><th scope="row">\u201c{E(c["claim"])}\u201d</th><td>{E(c["answer"])} <a href="@{c["guide"]}">{E(c["link"])}</a></td></tr>' for c in data('content/common-claims.json') if c['guide'] in pub);nc=sum(len(A[s]['checks']) for s in pub if A[s]['status']!='draft')
-    ways=''.join(f'<div class="way"><h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li><a href="@{g}">{E(A[g]["title"])}</a></li>' for g in v['home'] if g in pub)+'</ul></div>' for k,v in JO.items())
+    ways=''.join(f'<div class="way">{picture(v["image"],"(max-width:820px) 92vw, 350px","") if has(v.get("image","")) else ""}<h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li><a href="@{g}">{E(A[g]["title"])}</a></li>' for g in v['home'] if g in pub)+'</ul></div>' for k,v in JO.items())
     pick=rows(rest,pub)[:-6]+('<a class="r" href="@singapore-monthly-budget"><h3>Monthly budget calculator</h3><p>Put in your own rent, food and school costs and see what is left after tax.</p></a>' if hascalc else '')+'<a class="r" href="@checklist"><h3>PR document checklist</h3><p>Answer up to seven questions and get a list of papers to collect.</p></a></div>'
     count=lambda k:sum(A[s]['topic']==k for s in pub)
     more=''.join(f'<li><a href="@{k}">{E(v["name"])}</a><span>{count(k)} guide{"" if count(k)==1 else "s"}</span></li>' for k,v in TP.items() if count(k))
     P['home']=(f'Living and Working in Singapore for Foreigners | {SITE}','Plan a move to Singapore, settle in, or prepare for PR. Guides and tools on salary, rent, passes, schools and food, linked to the official sources.',f"""<div class="band hero"><div class="in"><div><h1>Know the costs and rules before your next move in Singapore</h1><p class="short">For foreigners who are moving here, living here or thinking about PR. Official rules link to the agency that sets them, and my own estimates are marked.</p><div class="acts"><a class="btn" href="@guides">Explore Singapore guides</a>{wa(PLANS,TALK,"alt","homepage top")}</div></div>{hdb(N)}</div></div>
-<div class="band ways"><div class="in">{ways}</div></div>
+<div class="band ways"><div class="in">{ways}{bylines([v.get("image","") for v in JO.values()])}</div></div>
 <div class="band lead"><div class="in"><div><h2><a href="@{lead}">{E(A[lead]["title"])}</a></h2><p class="short">{fill(A[lead]["short"])}</p><p><a href="@{lead}">Read what is left at each salary</a></p></div>
 <div class="sums"><div class="ask"><label for="h-sal">Monthly salary (S$)</label><input id="h-sal" type="number" min="0" max="100000" step="500" inputmode="numeric" value="{S0}" autocomplete="off"></div>{money()}<p class="key"><span class="k1">Costs and tax</span><span class="k2">Over budget</span><span class="k3">Your salary</span></p><p class="note">Example budgets on one income, no CPF.{' <a href="@singapore-monthly-budget">Change the rent, food and school costs</a>' if hascalc else ''}</p></div></div></div>
 <div class="band"><div class="in"><h2>Useful at any stage</h2><div class="duo">{two}<div>{pick}<p class="more-l"><a href="@tools">See all the tools</a></p></div></div></div></div>
@@ -369,21 +431,22 @@ def pages(pub):
 <div class="band"><div class="in browse"><div><h2>Browse by topic</h2><p><a href="@guides">See all {N} guides</a></p></div><ul>{more}</ul></div></div>""")
     for k,(n,_,d) in TOP.items():
         if k in JO:
-            P[k]=(n,TP[k].get('search_description') or d,f'<div class="band page"><div class="in">{crumb(E(n))}<h1 class="plate big">{E(n)}</h1><p class="short">{d}</p>{stages(k,pub)}{askbox(k,"topic page")}</div></div>');continue
+            P[k]=(n,TP[k].get('search_description') or d,f'<div class="band page"><div class="in">{crumb(E(n))}<h1 class="plate big">{E(n)}</h1><p class="short">{d}</p>{stages(k,pub)}{askbox(k,"topic page")}{bylines([A[g].get("image","") for q in JO[k]["stages"] for g in q["guides"] if g in pub])}</div></div>');continue
         j=TP[k]['journey'];extra='''<h2 class="sp">How stalls get in</h2><p>Each one needs a unit number, a dish, a price and opening days that I could trace to the stall itself, a recent review or a listing. Every entry shows its sources, how sure I am and the date it was checked. Where sources disagree, the guide says so or leaves the stall out.</p><p>Nobody pays to be included. If a guide doesn't say I visited, take it that the details come from published sources.</p>''' if k=='food' else ''
         tool='<section><h2>Budget calculator</h2><p>Put in your own salary and costs.</p><p><a href="@singapore-monthly-budget">Open the calculator</a></p></section>' if TP[k].get('tool')=='budget' and hascalc else ''
         if k=='food' and 'choosing-a-neighbourhood' in pub:tool='<section><h2>Choosing where to live?</h2><p>Compare rents in 13 HDB towns.</p><p><a href="@choosing-a-neighbourhood">Explore neighbourhoods</a></p></section>'
         ks=[s for s in pub if A[s]['topic']==k]
-        P[k]=(n,TP[k].get('search_description') or d,f'<div class="band page"><div class="in"><div class="crumbs"><a href="@home">Home</a> / <a href="@{j}">{E(JO[j]["name"])}</a> / {E(n)}</div><div class="art"><div><h1 class="plate big">{E(n)}</h1><p class="short">{d}</p>{rows(ks,pub,'h2') if ks else "<p>Guides on this topic are being checked and will be added soon.</p>"}{extra}</div><aside>{tool}<section><h2>{ASK[k][0]}</h2><p>{ASK[k][1]}</p>{wa(msgof(k),ctaof(k),"text" if LIGHT(k) else "go","topic page")}</section></aside></div></div></div>')
+        P[k]=(n,TP[k].get('search_description') or d,f'<div class="band page"><div class="in"><div class="crumbs"><a href="@home">Home</a> / <a href="@{j}">{E(JO[j]["name"])}</a> / {E(n)}</div><div class="art"><div><h1 class="plate big">{E(n)}</h1><p class="short">{d}</p>{rows(ks,pub,'h2') if ks else "<p>Guides on this topic are being checked and will be added soon.</p>"}{extra}{bylines([A[s].get("image","") for s in ks])}</div><aside>{tool}<section><h2>{ASK[k][0]}</h2><p>{ASK[k][1]}</p>{wa(msgof(k),ctaof(k),"text" if LIGHT(k) else "go","topic page")}</section></aside></div></div></div>')
     for k,v in JO.items():
         if k in TOP:continue
         tl=''.join(f'<li><a href="@{x}">{E(TP[x]["name"])}</a><span>{E(TP[x]["description"])}</span></li>' for x in v['topics'])
-        P[k]=(v['name'],v['search_description'],f'<div class="band page"><div class="in">{crumb(E(v["name"]))}<h1 class="plate big">{E(v["name"])}</h1><p class="short">{E(v["short"])}</p>{stages(k,pub)}<section class="stage"><div><h2>Look by topic</h2></div><ul class="tl2">{tl}</ul></section>{askbox(k,"journey page")}</div></div>')
+        P[k]=(v['name'],v['search_description'],f'<div class="band page"><div class="in">{crumb(E(v["name"]))}<h1 class="plate big">{E(v["name"])}</h1><p class="short">{E(v["short"])}</p>{stages(k,pub)}<section class="stage"><div><h2>Look by topic</h2></div><ul class="tl2">{tl}</ul></section>{askbox(k,"journey page")}{bylines([A[g].get("image","") for q in v["stages"] for g in q["guides"] if g in pub])}</div></div>')
     for s in pub:P[s]=(A[s]['title'],A[s]['description'],article(s,pub))
     item=lambda s:f'<a class="r" data-t="{A[s]["topic"]}" data-w="{E((A[s]["title"]+" "+A[s]["description"]+" "+A[s]["keywords"]).lower())}" href="@{s}"><h2>{E(A[s]["title"])}</h2><p>{E(A[s]["description"])}</p><p class="meta"><span>{E(TOP[A[s]["topic"]][0])}</span>'+(f'<span>Checked {D(A[s]["reviewed"])}</span>' if A[s]['status']!='draft' else '<span>Draft</span>')+'</p></a>'
     P['guides']=('All guides',f'Every guide on {SITE}, by topic: working in Singapore, living costs, housing, food, family, schools and PR.',f'<div class="band page"><div class="in">{crumb("All guides")}<h1>All guides</h1><p class="short">Choose a topic, or type a word such as rent, helper or appeal.</p><div class="fbar"><div class="opts" id="g-top"><label><input type="radio" name="gt" id="gt-all" value="" checked><span>All</span></label>'+''.join(f'<label><input type="radio" name="gt" id="gt-{k}" value="{k}"><span>{E(x[0])}</span></label>' for k,x in TOP.items())+'</div><div class="fld"><label for="g-q">Find a word</label><input id="g-q" type="search" autocomplete="off"></div></div><p id="g-n" class="note" role="status"></p><div class="rows wide" id="g-list">'+''.join(map(item,pub))+'</div></div></div>')
     P['checklist']=('PR document checklist','Answer a few questions and get a starting list of documents for a Singapore PR application.',f'<div class="band page"><div class="in"><div class="crumbs"><a href="@home">Home</a> / <a href="@pr">{E(TOP["pr"][0])}</a> / PR document checklist</div><h1>PR document checklist</h1><p class="short">Answer up to seven questions to get a list of papers to collect. It can\'t tell you if you qualify or how ICA will decide.</p><div class="two tl"><form id="f"><noscript><p class="flag">This checklist needs JavaScript. You can read the <a href="@singapore-pr-application">PR document guide</a> instead.</p></noscript></form><div class="res" id="res" aria-live="polite"></div></div></div></div>')
     P['tools']=('Tools','Free Singapore tools for foreigners: a monthly budget calculator, a PR document checklist, and tables of salaries and rents by town.',tools(pub))
+    P['credits']=('Photo credits','Who took the photos on '+SITE+', where they came from and the licence each one is shared under.','%%CREDITS%%')
     P['about']=('About Marcus',f'Who runs {SITE}, the work I do with SRP, and how guides are checked.',f'''<div class="band page"><div class="in">{crumb("About Marcus")}<div class="me">{PHOTO}<div><h1>Hi, I'm Marcus</h1><p class="short">I'm a husband and father living in Singapore. I run this site and answer questions about living, working and staying here.</p><p>I haven't had one straight career. I've worked in airport ground operations, delivered food and parcels, and run daily operations and customer service for a small online business. In 2026 I joined an immigration consultancy, where I now speak with foreigners about their plans here.</p><p>{SITE} is my own website. You can read the answers here first, without having to speak to anyone.</p><p>Many HDB towns have a road called Central, such as Toa Payoh Central or Ang Mo Kio Central. This site borrows the idea: one place in the middle with the things you need.</p>
 <h2 class="sp">What you can ask me</h2><ul><li>Whether your salary is likely to cover life here</li><li>What to sort out before your family joins you</li><li>What changes if you become a PR, and what to check after a rejection</li></ul><p>You can message me in English or Chinese. I also speak Cantonese.</p>
 <h2 class="sp">My work with SRP</h2><p>The guides are free. I'm also a self-employed Associate Director with Singapore Residency Partners Pte. Ltd. (SRP), an immigration consultancy. If you become an SRP client through me, I may earn a commission. <a href="@help">What that help covers</a>.</p><p>If I can introduce you to someone else who can help, I'll ask before I share your details and tell you if I'd be paid.</p>
@@ -399,10 +462,10 @@ def pages(pub):
 <h2>What to ask before you sign</h2><p>SRP's website doesn't publish its prices or refund terms, so ask for these in writing. They're good questions for any consultancy.</p><ul class="tick"><li>What is the total fee, and does it include GST?</li><li>How many family members does it cover?</li><li>What happens if I'm rejected? Is an appeal or a new application included?</li><li>Is any of the fee refunded, and when?</li><li>Who will handle my case, and how do I reach them?</li></ul><p>ICA's own fees are separate. It costs S$100 for each person to apply, and that isn't refunded.</p>
 <h2>What nobody can do for you</h2><div data-k="care" data-l="Important"><p>No consultant can guarantee an approval, speed up ICA or find out why you were rejected. ICA makes the decision. If anyone promises you a result, walk away.</p></div><p>ICA doesn't endorse any consultancy, SRP included, and <a href="https://www.ica.gov.sg/about-ica/news-and-publications/public-advisories/application-for-long-term-immigration-facilities-through-commercial-entities-or-consultants">advises caution</a> if you use one.</p>
 <h2>Rather do it yourself?</h2><p>That works too. Start with <a href="@singapore-pr-application">how to prepare a PR application</a>, make a list with the <a href="@checklist">document checklist</a>, and apply on <a href="https://www.ica.gov.sg/reside/PR/apply">ICA's website</a>.</p>
-<div class="wbox"><div><h2>Ready to ask?</h2><p>A short message opens for you to edit. Prefer email? <a href="@contact">Send an enquiry</a>.</p></div>{wa(PLANS,TALK,place="help page end")}</div></div></div></div></div>""")
+<div class="wbox"><div><h2>Ready to ask?</h2><p>A short message opens for you to edit. Prefer email? <a href="@contact">Send an enquiry</a>.</p></div>{wa(PLANS,TALK,place="help page end")}</div></div><aside class="mecard">{PHOTO}<p><b>Marcus Tay</b></p><p>You can message me in English or Chinese. I also speak Cantonese.</p><p><a href="@about">More about me</a></p></aside></div></div></div>""")
     P['help']=(P['help'][0],P['help'][1],wide(P['help'][2]))
     opt=lambda l:''.join(f'<option>{E(x)}</option>' for x in l);api=bool(C['form_endpoint'])
-    P['contact']=('Contact Marcus','Ask Marcus Tay about living, working or applying for PR in Singapore. Message him on WhatsApp or send an email enquiry.',f'''<div class="band page"><div class="in">{crumb("Contact")}<h1>Discuss your plans with me</h1><p class="short">Tell me what you're trying to decide. It can be about rent, a job offer or schools, not only PR.</p>{f'<div class="wbox"><div><h2>WhatsApp is the quickest way</h2><p>A short message opens in WhatsApp. Change it to your own question before you send.</p></div>{wa(PLANS,TALK,place="contact page")}</div>' if C["whatsapp"] else ""}
+    P['contact']=('Contact Marcus','Ask Marcus Tay about living, working or applying for PR in Singapore. Message him on WhatsApp or send an email enquiry.',f'''<div class="band page"><div class="in">{crumb("Contact")}<h1>Discuss your plans with me</h1><p class="short">Tell me what you're trying to decide. It can be about rent, a job offer or schools, not only PR.</p>{f'<div class="wbox{" face-in" if FACE else ""}">{FACE}<div><h2>WhatsApp is the quickest way</h2><p>A short message opens in WhatsApp. Change it to your own question before you send.</p></div>{wa(PLANS,TALK,place="contact page")}</div>' if C["whatsapp"] else ""}
 <div class="art"><form id="enq" novalidate><h2>{"Prefer email?" if C["whatsapp"] else "Send an enquiry"}</h2><p>{"Fill this in and I'll reply using the contact method you choose." if api else f'This form prepares an email to <a data-ev="email_click" href="mailto:{C["email"]}">{C["email"]}</a>. <b>You need to press Send in your own email app.</b>'}</p>
 <div class="fld"><label for="e-name">Name</label><input id="e-name" autocomplete="name" maxlength="80" required aria-describedby="x-name"><p class="er" id="x-name" hidden></p></div>
 <div class="fld"><label for="e-method">How should I reply?</label><select id="e-method">{opt(["Email","WhatsApp","Phone call"])}</select></div>
@@ -418,15 +481,18 @@ def pages(pub):
     P['privacy']=('Privacy notice',f'What {SITE} does with your information when you read a guide, use a tool, send an enquiry or message Marcus on WhatsApp.',f'''<div class="band page"><div class="in prose">{crumb("Privacy notice")}<h1>Privacy notice</h1>{"" if C["privacy_reviewed"] else DRAFT("Draft. Marcus to read before the site goes live.")}<h2>WhatsApp</h2><p>If you message me on WhatsApp, I receive your number, your profile name and what you write. WhatsApp's own privacy policy also applies.</p><h2>Contact form</h2><p>{flow}</p><h2>Budget and checklist tools</h2><p>Your answers stay in your browser until you close the tab. They aren't sent to me unless you choose to send a message.</p><h2>How I use your details</h2><p>I use them to reply to your enquiry. I won't pass them to SRP or anyone else for another service unless you agree first.</p>{"<p>My email address is a Singapore Residency Partners account. Emails you send me are stored on the company's system, and the company may be able to read them.</p>" if C["email"].endswith("@singaporeresidency.com") else ""}<h2>Measurement</h2><p>{meas}</p><h2>Outside services</h2><p>Netlify hosts this site and receives your IP address when you open a page.{' So does Plausible, for the statistics described above.' if STATS else ''} Fonts come from this site, not from Google.</p><h2>Your choices</h2><p>You can ask to see, correct or delete what I hold about you, or tell me to stop contacting you. Email {C["email"]}.</p></div></div>''')
     return P
 top=lambda k:TP[A[k]['topic']]['journey'] if k in A else 'tools' if k=='checklist' else TP[k]['journey'] if k in TOP else k
+def credits():
+    li=''.join(f'<li>{picture(k,"132px","",cls=chr(32)+"class=th")}<div><b>{E(PH[k]["alt"])}</b><span>By {E(PH[k]["by"])}, {D(PH[k]["taken"])}. <a href="{E(PH[k]["source"])}">Original on Wikimedia Commons<span class="sr">: photo by {E(PH[k]["by"])}, {E(k.replace("-"," "))}</span></a>. Licence: <a href="{E(PH[k]["licence_url"])}">{PH[k]["licence"]}</a>.</span></div></li>' for k in PH if k in USED and has(k) and PH[k]['licence']!='Own photo')
+    return f'<div class="band page"><div class="in prose">{crumb("Photo credits")}<h1>Photo credits</h1><p class="short">These photographers share their work for others to use. None of them is connected with this site or endorses it.</p><p>I cropped and resized the photos and changed nothing else. My versions of the CC BY-SA photos are shared under the same licence as the original. The portraits of me are mine, and so are the drawings and charts.</p><ul class="crs">{li}</ul></div></div>'
 def shell(k,main,msg=HELLO):
     mob='' if k in('contact','help') or LIGHT(k) else f'<div class="mob float off">{wa(msg,ctaof(k),place="phone button")}</div><noscript><style>.mob.off{{visibility:visible;transform:none}}</style></noscript>'
     cur=top(k)
     nav=''.join(f'<a href="@{x}"{" aria-current=page" if x==cur else ""} data-nav="{x}">{E(l)}</a>' for x,l in NAV)+'<div class="more">'+''.join(f'<a href="@{x}">{E(l)}</a>' for x,l in MORE)+'</div>'
     logo=f'<a class="logo" href="@home"><b class="plate">{E(SITE)}</b><small>{E(C["byline"])}</small></a>'
     dr='' if C['live'] else '<div class="draft">Private preview. Not live yet.</div>'
-    return f'''<a class="skip" href="#main">Skip to content</a>{dr}<header class="site"><div class="in"><div class="top">{logo}{SEARCH("s-top")}<a class="mb" href="#site-links">Menu</a></div><nav class="main" id="menu" aria-label="Main">{nav}</nav></div></header><main id="main" tabindex="-1">{main}</main><footer class="band" id="site-links"><div class="in"><div>{logo}<p>Owned and run by Marcus Tay, who is also a self-employed Associate Director with Singapore Residency Partners Pte. Ltd.</p></div><nav aria-label="Topics"><h2>Topics</h2>{"".join(f'<a href="@{x}">{E(v["name"])}</a>' for x,v in TP.items())}</nav><nav aria-label="Site"><h2>This site</h2>{"".join(f'<a href="@{x}">{E(l)}</a>' for x,l in NAV if x not in TOP)}<a href="@about">About Marcus</a><a href="@contact">Contact</a><a href="@privacy">Privacy</a></nav></div></footer>{mob}'''
+    return f'''<a class="skip" href="#main">Skip to content</a>{dr}<header class="site"><div class="in"><div class="top">{logo}{SEARCH("s-top")}<a class="mb" href="#site-links">Menu</a></div><nav class="main" id="menu" aria-label="Main">{nav}</nav></div></header><main id="main" tabindex="-1">{main}</main><footer class="band" id="site-links"><div class="in"><div>{logo}<p>Owned and run by Marcus Tay, who is also a self-employed Associate Director with Singapore Residency Partners Pte. Ltd.</p></div><nav aria-label="Topics"><h2>Topics</h2>{"".join(f'<a href="@{x}">{E(v["name"])}</a>' for x,v in TP.items())}</nav><nav aria-label="Site"><h2>This site</h2>{"".join(f'<a href="@{x}">{E(l)}</a>' for x,l in NAV if x not in TOP)}<a href="@about">About Marcus</a><a href="@contact">Contact</a><a href="@privacy">Privacy</a><a href="@credits">Photo credits</a></nav></div></footer>{mob}'''
 FONTS=('fira-sans-400','fira-sans-600','gelasio')
-PRE=lambda up:''.join(f'<link rel="preload" href="{up}assets/{n}.woff2" as="font" type="font/woff2" crossorigin>' for n in('fira-sans-600','gelasio'))
+PRE=lambda up:''.join(f'<link rel="preload" href="{up}assets/{n}.woff2" as="font" type="font/woff2" crossorigin>' for n in('fira-sans-600','gelasio','fira-sans-400'))
 css=open('site.css').read();js=open('site.js').read()
 def site(pub,U):
     idx=[dict(t=A[s]['title'],d=A[s]['description'],k=A[s]['keywords'],u=U(s)) for s in pub]+[dict(t='PR document checklist',d='Starting list of documents for a PR application',k='pr papers list',u=U('checklist'))]
@@ -453,10 +519,14 @@ VER=hashlib.sha256((css+SJ+DJ).encode()).hexdigest()[:8]  # changes when the fil
 END=lambda up:f'<script src="{up}assets/data.js?v={VER}" defer></script><script src="{up}assets/site.js?v={VER}" data-root="{up}" defer></script></body></html>'
 open('dist/assets/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#0a5250"/><path d="M7 8h18v5h-6.2v12h-5.6V13H7z" fill="#fff"/></svg>')
 if os.path.exists('og.png'):shutil.copy('og.png','dist/assets/og.png')
-for f in (set(PICS.values())|{x.get('file','') for x in PH.values()})-{''}:shutil.copy(f,'dist/assets/'+os.path.basename(f))
+for f in set(PICS.values())-{''}:shutil.copy(f,'dist/assets/'+os.path.basename(f))
 B=C['base_url'].rstrip('/')+'/';locs=[]
 def write(k,lang,t,d,main):
     pth=path(k,lang);up='../'*pth.count('/')
+    def asset(f):
+        n=os.path.basename(f)
+        if not os.path.exists('dist/assets/'+n):shutil.copy(f,'dist/assets/'+n)
+        return f'{up}assets/{n}'
     L=lambda x:(up+path(x,lang if x in ALLA[lang] and lang!='en' and ALLA[lang][x]['status'] in ok else 'en')) or './'
     a=ALLA[lang].get(k);ttl=t if k=='home' or len(t)+len(SITE)>60 else f'{t} | {SITE}';ld=[]
     if a:
@@ -472,8 +542,9 @@ def write(k,lang,t,d,main):
     alt=''.join(f'<link rel="alternate" hreflang="{l}" href="{B+path(k,l)}">' for l in vers) if len(vers)>1 else ''
     head=f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{E(ttl)}</title><meta name="description" content="{E(d)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{up}assets/icon.svg"><link rel="canonical" href="{B+pth}">{alt}{f'<meta name="google-site-verification" content="{E(C["search_console"])}">' if C["search_console"] else ""}{"" if C["live"] else "<meta name=robots content=noindex>"}<meta property="og:type" content="{"article" if a else "website"}"><meta property="og:site_name" content="{C["site_name"]}"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{B+pth}"><meta property="og:image" content="{B}assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(SITE)}"><meta name="twitter:card" content="summary_large_image">{PRE(up)}<link rel="stylesheet" href="{up}assets/site.css?v={VER}">'+''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False).replace('<','\\u003c')+'</script>' for x in ld)
     os.makedirs('dist/'+pth,exist_ok=True)
-    open('dist/'+pth+'index.html','w',encoding='utf-8').write(head+'</head><body>'+pics(link(shell(k,main,msgof(k)),L,allow),lambda f:f'{up}assets/{os.path.basename(f)}')+END(up));locs.append((pth,a))
-for k,(t,d,m) in pages(pub).items():write(k,'en',t,d,m)
+    open('dist/'+pth+'index.html','w',encoding='utf-8').write(head+'</head><body>'+pics(link(shell(k,main,msgof(k)),L,allow),asset)+END(up));locs.append((pth,a))
+USED.clear();PG=pages(pub);PG['credits']=(*PG['credits'][:2],credits())
+for k,(t,d,m) in PG.items():write(k,'en',t,d,m)
 for l in LANGS:
     if l!='en':
         for s,a in ALLA[l].items():
@@ -486,11 +557,11 @@ open('dist/robots.txt','w').write(f'User-agent: *\nAllow: /\n'+(f'Sitemap: {B}si
 if C['live'] and C['netlify_host']:open('dist/_redirects','w').write(''.join(f'{s}://{C["netlify_host"]}/* {C["base_url"]}/:splat 301!\n' for s in('https','http')))
 org=lambda u:'/'.join(u.split('/')[:3]);PS=' '+C['plausible_script'] if STATS else '';PC=' https://plausible.io/api/event' if STATS else ''
 open('dist/_headers','w').write(f'''/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'{PS}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'{PC}{" "+org(C["form_endpoint"]) if C["form_endpoint"] else ""}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'{PS}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'{PC}{" "+org(C["form_endpoint"]) if C["form_endpoint"] else ""}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-{"" if C["live"] else "  X-Robots-Tag: noindex" + chr(10)}'''+''.join(f'/assets/{n}\n  Cache-Control: public, max-age=31536000, immutable\n' for n in('site.css','site.js','data.js',*(x+'.woff2' for x in FONTS))))
+{"" if C["live"] else "  X-Robots-Tag: noindex" + chr(10)}'''+''.join(f'/assets/{n}\n  Cache-Control: public, max-age=31536000, immutable\n' for n in('site.css','site.js','data.js',*(x+'.woff2' for x in FONTS),*sorted(f for f in os.listdir('dist/assets') if f.endswith(('.webp','.jpg','.mp4','.vtt')) and f!='og.png'))))
 # ---------- verification record, made from the articles so it can't fall out of step ----------
 v='# Verification record\n\nMade by `build.py` from the `checks` in each article. "Confirmed" means the claim was compared with the text of the page listed on the date shown. Where a note says "search copy", the page would not load fully, so its text was read through a search engine. Open those pages yourself before publishing. "Market data" and "estimate" are not official figures.\n'
 for s,m in A.items():
@@ -498,7 +569,7 @@ for s,m in A.items():
     if m['checks']:v+='| Claim | Result | Source | Note |\n|---|---|---|---|\n'+''.join(f'| {c["claim"]} | {c["result"]} | {c["source"] or "-"} | {c.get("note") or "-"} |\n' for c in m['checks'])
 open('VERIFICATION.md','w').write(v)
 # ---------- single-file private preview ----------
-PREV=True;allp=list(A);PP=pages(allp);al=set(allp)|FIXED;H=lambda x:'#'+x
+SITEUSED=set(USED);PREV=True;allp=list(A);PP=pages(allp);PP['credits']=(*PP['credits'][:2],credits());al=set(allp)|FIXED;H=lambda x:'#'+x
 views=''.join(f'<section data-view="{k}" data-top="{top(k)}" data-msg="{E(msgof(k))}" data-cta="{E(ctaof(k))}"{" data-light" if LIGHT(k) else ""}{"" if k=="home" else " hidden"}>{m}</section>' for k,(t,d,m) in PP.items())
 RT="""const route=f=>{const id=location.hash.slice(1)||'home';if(id==='main')return;const V=[...document.querySelectorAll('[data-view]')],h=V.some(x=>x.dataset.view===id)?null:document.getElementById(id),v=V.find(x=>x.dataset.view===id)||h?.closest('[data-view]')||V[0];const mo=document.querySelector('.mob');mo.hidden=v.dataset.view==='contact'||v.dataset.view==='help'||'light' in v.dataset;if(CFG.wa){const a=mo.querySelector('a');a.href=wa(v.dataset.msg);a.firstChild.textContent=v.dataset.cta}V.forEach(x=>x.hidden=x!==v);window.dispatchEvent(new Event('viewchange'));document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v.dataset.top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h)h.scrollIntoView();else if(f!==true)scrollTo(0,0)};addEventListener('hashchange',route);route(true);"""
 desc='Private preview of an information website for foreigners living and working in Singapore. Visitors search and filter guides on work passes, living costs, renting, schools and permanent residence, edit a monthly budget, answer questions for a PR document checklist, and message the author on WhatsApp or by email. Green and white pages led by text. Also: expat guide, information hub, personal website.'
