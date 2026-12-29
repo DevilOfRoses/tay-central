@@ -38,7 +38,8 @@ After you have read a reviewed article yourself:
 
 ## Settings
 - **config.json**: domain, WhatsApp, email, form service, analytics, photo, languages.
-- **content/journeys.json**: the three journeys: menu label, homepage links, stages and contact wording.
+- **content/journeys.json**: the three journeys: menu label, stages and contact wording. `home`, `line` and `image` are for the homepage.
+- **Homepage sections**: `"home_features": ["pr", "live", "food"]` in config.json. Each one shows its first three published guides from `home` (in journeys.json, or topics.json for Local Finds). Drafts are skipped, and a section with nothing published doesn't appear.
 - **content/topics.json**: topic names, which journey each belongs to, search descriptions, and what its guides offer. `"contact": "service"` gives WhatsApp buttons and needs `ask_heading`, `ask_prompt`, `cta` and `question`. `"contact": "browse"` gives a link to another page (`browse`) and, with `"pr_line": true`, one quiet line about PR. Use `service` only for something you offer today. A single guide can override its topic with its own `"contact"`.
 - **content/common-claims.json**: the three claims on the About page.
 - **budget.json**: every budget figure and tax rate. The homepage, article table and calculator all use it.

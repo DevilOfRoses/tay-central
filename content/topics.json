@@ -49,7 +49,14 @@
    "guide": "choosing-a-neighbourhood",
    "label": "Compare neighbourhoods"
   },
-  "pr_line": false
+  "pr_line": false,
+  "line": "What to order, which stall to try and what else is nearby.",
+  "home": [
+   "hawker-food",
+   "what-to-eat-toa-payoh",
+   "food-spots-december-2026"
+  ],
+  "image": "kaya-breakfast"
  },
  "living": {
   "name": "Living costs & housing",

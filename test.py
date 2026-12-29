@@ -255,7 +255,8 @@ with sync_playwright() as p:
     chk('contact prompts ask for one thing, not a list of personal details',not [k for k,m in ((os.path.basename(f)[:-5],json.loads(open(f).read()[4:open(f).read().index('-->')])) for f in glob.glob(d+'/content/en/*.html')) if m.get('ask_prompt') and len(m['ask_prompt'])>140])
     print('--- navigation and what is offered')
     NV=['PR & citizenship','Living here','Local Finds','Tools','Moving here','How I can help'];pg.set_viewport_size({'width':1280,'height':900});pg.goto(U);chk('main menu in the agreed order, All guides beside search and in the footer',pg.locator('#menu>a').all_inner_texts()==NV and pg.locator('.sec a').is_visible() and pg.locator('footer a',has_text='All guides').count()==1)
-    chk('homepage journeys: PR, living, moving, each with its own photo',[x.lower() for x in pg.locator('.ways a.plate').all_inner_texts()]==['pr & citizenship','living in singapore','moving to singapore'] and [x.split('/')[-1].split('-')[0] for x in pg.eval_on_selector_all('.way img','e=>e.map(x=>x.getAttribute("src"))')]==['dragon','kaya','bus'])
+    chk('homepage sections: PR, living, Local Finds, each with its own photo',[x.lower() for x in pg.locator('.ways a.plate').all_inner_texts()]==['pr & citizenship','living in singapore','local finds'] and [x.split('/')[-1].split('-')[0] for x in pg.eval_on_selector_all('.way img','e=>e.map(x=>x.getAttribute("src"))')]==['dragon','bus','kaya'] and 'hawker-food' in pg.locator('.way-food').inner_html() and 'hawker-food' not in pg.locator('.way-live').inner_html() and pg.locator('.ways a[href*="moving-to"]').count()==0)
+    pv_=open(d+'/preview.html').read().split('class="band ways"')[1].split('class="band lead"')[0];chk('no draft is featured on the homepage, in the website or the preview',not any(x in pv_ for x in D3) and pv_.count('class="way way-')==3)
     cur={'guides/ep-vs-pr/':'PR & citizenship','guides/seeing-a-doctor/':'Living here','guides/what-to-eat-toa-payoh/':'Local Finds','local-finds/':'Local Finds','tools/':'Tools','pr-document-checklist/':'Tools','guides/bring-family/':'Moving here','how-marcus-can-help/':'How I can help','guides/':'All guides'};bad=[]
     for w in(1280,901,390):
         pg.set_viewport_size({'width':w,'height':900})
@@ -309,7 +310,7 @@ with sync_playwright() as p:
     print('--- pictures, checklist and video in the browser')
     pg.set_viewport_size({'width':390,'height':844});pg.goto(U);y_=pg.evaluate("document.querySelector('#h-sal').getBoundingClientRect().top+scrollY");hid=[a for a in pg.eval_on_selector_all('.way li.x a','e=>e.map(x=>x.href)')];vis_=pg.locator('.way li:visible').count();more=pg.eval_on_selector_all('.way li.all a','e=>e.map(x=>x.href)');rch=set()
     for a in more:pg.goto(a);rch|=set(pg.eval_on_selector_all('main a','e=>e.map(x=>x.href)'))
-    chk('phone homepage: two links a journey, salary box within two and a half screens, and every folded guide one tap away',vis_==6 and y_<2110 and len(hid)==6 and set(hid)<=rch,(vis_,y_,set(hid)-rch))
+    chk('phone homepage: two links a journey, salary box within two and a half screens, and every folded guide one tap away',vis_==6 and y_<2110 and len(hid)==5 and set(hid)<=rch,(vis_,y_,set(hid)-rch))
     pg.set_viewport_size({'width':390,'height':844});bad=[];late=[];heavy=[]
     for u in('','guides/what-to-eat-toa-payoh/','guides/hawker-food/','guides/choosing-a-neighbourhood/','photo-credits/','living-in-singapore/'):
         got=[];fn=lambda r:got.append(r.url) if r.resource_type=='image' else 0;pg.on('request',fn);pg.goto(U+u);pg.wait_for_timeout(200);first=len(got)

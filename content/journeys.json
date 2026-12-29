@@ -3,12 +3,12 @@
   "name": "PR & citizenship",
   "nav": "PR & citizenship",
   "folder": "",
-  "line": "Whether it suits you, how to apply, and what comes after.",
+  "line": "Applying, applying as a family, and what to do after a rejection.",
   "short": "",
   "search_description": "",
   "home": [
-   "ep-vs-pr",
    "singapore-pr-application",
+   "applying-with-family",
    "pr-rejected"
   ],
   "topics": [
@@ -74,13 +74,13 @@
   "name": "Living in Singapore",
   "nav": "Living here",
   "folder": "living-in-singapore",
-  "line": "Food, healthcare, help at home and what it all costs.",
+  "line": "Costs, commutes, healthcare and family life.",
   "short": "For people who already live here. Pick what you need this week.",
   "search_description": "Living in Singapore as a foreigner: hawker food and neighbourhoods, seeing a doctor, hiring a helper, monthly costs, schools and changing jobs.",
   "home": [
-   "hawker-food",
+   "singapore-monthly-budget",
    "seeing-a-doctor",
-   "changing-jobs"
+   "local-vs-international-school"
   ],
   "topics": [
    "daily",
@@ -128,7 +128,7 @@
     ]
    }
   ],
-  "image": "kaya-breakfast",
+  "image": "bus-street",
   "contact": "browse",
   "browse": {
    "heading": "Looking for somewhere to eat?",
@@ -145,11 +145,6 @@
   "line": "The offer, your family, a home and your first month.",
   "short": "Work through these in order. The first two decide whether the move makes sense, so read them before you sign anything.",
   "search_description": "Moving to Singapore for work, in order: check the salary and pass, plan for your family, choose a home and get through your first month.",
-  "home": [
-   "salary-needed",
-   "bring-family",
-   "rent-hdb-foreigner"
-  ],
   "topics": [
    "working",
    "living",
@@ -195,7 +190,6 @@
     ]
    }
   ],
-  "image": "bus-street",
   "contact": "browse",
   "browse": {
    "heading": "Already have the job?",

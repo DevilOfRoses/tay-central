@@ -15,5 +15,10 @@
  "photo_small": "images/marcus-small.jpg",
  "search_console": "",
  "plausible_script": "",
- "netlify_host": "tay-central.netlify.app"
+ "netlify_host": "tay-central.netlify.app",
+ "home_features": [
+  "pr",
+  "live",
+  "food"
+ ]
 }

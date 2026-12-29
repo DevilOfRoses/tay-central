@@ -21,7 +21,7 @@ def data(f):
     except ValueError as e:stop(f'{f} is not valid JSON: {e}')
 E=html.escape;TODAY=datetime.date.today().isoformat()
 # ---------- settings ----------
-DEF=dict(site_name='',byline='',base_url='https://example.com',live=False,whatsapp='',email='',form_endpoint='',plausible_domain='',plausible_script='',netlify_host='',photo='',photo_small='',search_console='',privacy_reviewed=False,languages=['en'])
+DEF=dict(site_name='',byline='',base_url='https://example.com',live=False,whatsapp='',email='',form_endpoint='',plausible_domain='',plausible_script='',netlify_host='',photo='',photo_small='',search_console='',privacy_reviewed=False,languages=['en'],home_features=['pr','live','food'])
 C={**DEF,**data('config.json')}
 def settings():
     p=[f'"{k}" is not a setting. Check the spelling' for k in C if k not in DEF]
@@ -45,8 +45,9 @@ def budget_ok(B):
     except KeyError as e:return [f'{e} is missing']
     except AssertionError as e:return [str(e)]
 BUD=data('budget.json');TP=data('content/topics.json');JO=data('content/journeys.json');CPF=data('content/cpf.json');PH=data('content/photos.json');CE=data('content/centres.json');VI=data('content/videos.json');CL=data('content/checklists.json')
-oops=['config.json: '+x for x in settings()]+['budget.json: '+x for x in budget_ok(BUD)]+[f'content/topics.json: "{k}" needs "{f}"' for k,v in TP.items() for f in('name','nav','folder','description','contact')+(('ask_heading','ask_prompt','cta','question') if v.get('contact')=='service' else ('browse',)) if not v.get(f)]+[f'content/topics.json: "{k}" needs a "journey" from content/journeys.json' for k,v in TP.items() if v.get('journey') not in JO]+[f'content/journeys.json: "{k}" needs "{f}"' for k,v in JO.items() for f in('name','nav','line','home','stages','contact')+(('ask_heading','ask_prompt','cta','question') if v.get('contact')=='service' else ('browse',)) if not v.get(f)]
+oops=['config.json: '+x for x in settings()]+['budget.json: '+x for x in budget_ok(BUD)]+[f'content/topics.json: "{k}" needs "{f}"' for k,v in TP.items() for f in('name','nav','folder','description','contact')+(('ask_heading','ask_prompt','cta','question') if v.get('contact')=='service' else ('browse',)) if not v.get(f)]+[f'content/topics.json: "{k}" needs a "journey" from content/journeys.json' for k,v in TP.items() if v.get('journey') not in JO]+[f'content/journeys.json: "{k}" needs "{f}"' for k,v in JO.items() for f in('name','nav','line','stages','contact')+(('ask_heading','ask_prompt','cta','question') if v.get('contact')=='service' else ('browse',)) if not v.get(f)]
 oops+=[f'{f}: "{k}" has "contact": "{v["contact"]}". Use "service" or "browse"' for f,X in(('content/topics.json',TP),('content/journeys.json',JO)) for k,v in X.items() if v.get('contact') not in('service','browse',None)]
+oops+=[f'config.json: "home_features" lists "{k}", which needs a "home" list, a "line" and an "image" in journeys.json or topics.json' for k in C['home_features'] if not all((JO.get(k) or TP.get(k) or {}).get(x) for x in('home','line','image'))]
 if oops:stop('\n  '+'\n  '.join(oops))
 SITE=C['site_name']
 D=lambda s:f"{int(s[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(s[5:7])-1]} {s[:4]}"
@@ -95,7 +96,7 @@ def problems(s,m,every):
     elif m.get('published'):p.append('it has a published date but is not marked published')
     return p
 LANGS=C.get('languages',['en']);ALLA={l:read(l) for l in LANGS};A=ALLA['en']
-bad=[f'{m["file"]}: {x}' for l in LANGS for s,m in ALLA[l].items() for x in problems(s,m,A)]+[f'content/journeys.json: "{k}" points to "{g}", which does not exist' for k,v in JO.items() for g in v['home']+[g for q in v['stages'] for g in q['guides']] if g not in A]
+bad=[f'{m["file"]}: {x}' for l in LANGS for s,m in ALLA[l].items() for x in problems(s,m,A)]+[f'content/journeys.json: "{k}" points to "{g}", which does not exist' for k,v in JO.items() for g in v.get('home',[])+[g for q in v['stages'] for g in q['guides']] if g not in A]+[f'content/topics.json: "{k}" points to "{g}", which does not exist' for k,v in TP.items() for g in v.get('home',[]) if g not in A]
 cmd=sys.argv[1] if len(sys.argv)>1 else 'build'
 if cmd=='check':
     for s,m in A.items():
@@ -465,12 +466,15 @@ def pages(pub):
         two=f'<div class="second"><h3><a href="@{second}">{E(A[second]["title"])}</a></h3><p>{fill(A[second]["short"])}</p>{nums}</div>'
     facts=''.join(f'<tr><th scope="row">\u201c{E(c["claim"])}\u201d</th><td>{E(c["answer"])} <a href="@{c["guide"]}">{E(c["link"])}</a></td></tr>' for c in data('content/common-claims.json') if c['guide'] in pub);nc=sum(len(A[s]['checks']) for s in pub if A[s]['status']!='draft')
     size=lambda v:len({g for q in v['stages'] for g in q['guides'] if g in pub})
-    ways=''.join(f'<div class="way way-{k}">{picture(v["image"],"(max-width:820px) 92vw, 350px","") if has(v.get("image","")) else ""}<h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li{" class=x" if i else ""}><a href="@{g}">{E(A[g]["title"])}</a></li>' for i,g in enumerate(g for g in v['home'] if g in pub))+f'<li class="all"><a href="@{k}">See all {size(v)} guides<span class="sr">: {E(v["name"])}</span></a></li></ul></div>' for k,v in JO.items())
+    # the three homepage sections are listed in config.json, "home_features". A draft is never featured, not even in the private preview
+    WAY=[(k,JO.get(k) or TP[k]) for k in C['home_features']];feats=lambda v:[g for g in v['home'] if g in pub and A[g]['status']!='draft'][:3]
+    alls=lambda k,v:f'See all {size(v)} guides<span class="sr">: {E(v["name"])}</span>' if k in JO else f'See all {E(v["name"])}'
+    ways=''.join(f'<div class="way way-{k}">{picture(v["image"],"(max-width:820px) 92vw, 350px","") if has(v.get("image","")) else ""}<h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li{" class=x" if i else ""}><a href="@{g}">{E(A[g]["title"])}</a></li>' for i,g in enumerate(feats(v)))+f'<li class="all"><a href="@{k}">{alls(k,v)}</a></li></ul></div>' for k,v in WAY if feats(v))
     pick=rows(rest,pub)[:-6]+('<a class="r" href="@singapore-monthly-budget"><h3>Monthly budget calculator</h3><p>Put in your own rent, food and school costs and see what is left after tax.</p></a>' if hascalc else '')+'<a class="r" href="@checklist"><h3>PR document checklist</h3><p>Answer up to seven questions and get a list of papers to collect.</p></a></div>'
     count=lambda k:sum(A[s]['topic']==k for s in pub)
     more=''.join(f'<li><a href="@{k}">{E(v["name"])}</a><span>{count(k)} guide{"" if count(k)==1 else "s"}</span></li>' for k,v in TP.items() if count(k))
     P['home']=(f'Living and Working in Singapore for Foreigners | {SITE}','Plan a move to Singapore, settle in, or prepare for PR. Guides and tools on salary, rent, passes, schools and food, linked to the official sources.',f"""<div class="band hero"><div class="in"><div><h1>Know the costs and rules before your next move in Singapore</h1><p class="short">For foreigners who are moving here, living here or thinking about PR. Guides link to the official source. If PR is on your mind, you can talk to me.</p><div class="acts"><a class="btn" href="@guides">Explore Singapore guides</a>{wa(PLANS,BUBBLE+TALK,"soft","homepage top","open")}</div></div>{hdb(N)}</div></div>
-<div class="band ways"><div class="in">{ways}{bylines([v.get("image","") for v in JO.values()])}</div></div>
+<div class="band ways"><div class="in">{ways}{bylines([v.get("image","") for _,v in WAY])}</div></div>
 <div class="band lead"><div class="in"><h2><a href="@{lead}">{E(A[lead]["title"])}</a></h2>
 <div class="sums"><div class="ask"><label for="h-sal">Monthly salary (S$)</label><input id="h-sal" type="number" min="0" max="100000" step="500" inputmode="numeric" value="{S0}" autocomplete="off"></div>{money()}<p class="key"><span class="k1">Costs and tax</span><span class="k2">Over budget</span><span class="k3">Your salary</span></p><p class="note">Example budgets on one income, no CPF.{' <a href="@singapore-monthly-budget">Change the rent, food and school costs</a>' if hascalc else ''}</p></div><div class="say"><p class="short">{fill(A[lead]["short"])}</p><p><a href="@{lead}">Read what is left at each salary</a></p></div></div></div>
 <div class="band"><div class="in"><h2>Useful at any stage</h2><div class="duo">{two}<div>{pick}<p class="more-l"><a href="@tools">See all the tools</a></p></div></div></div></div>
