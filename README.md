@@ -59,3 +59,11 @@ Mistakes in the settings, topics, budget or articles stop the build with a messa
 
 ## Automatic updates
 This folder lives in a private GitHub repository. Netlify is linked to it and serves `dist/` as it is (see `netlify.toml`), so every save to the `main` branch goes online. Always run `python3 build.py` and `python3 test.py` before saving, and include the new `dist/`.
+
+## Design notes
+
+- Fonts: Fira Sans (headings, tables, buttons) and Gelasio (reading text), served from `fonts/`. Both use the SIL Open Font License; the licence texts are in the same folder.
+- Colours, spacing and motion times are the variables at the top of `site.css`.
+- Label a block in an article: `<div data-k="rule" data-l="MOM rule"><p>...</p></div>`. Label a table: `<table data-k="example" data-c="Caption">`. Kinds are `rule`, `mine`, `example` and `care`. Any other word stops the build with a message.
+- A table with four or more columns scrolls sideways on phones and says so.
+- All motion stops when a visitor's device asks for reduced motion.

@@ -96,7 +96,7 @@ with sync_playwright() as p:
         pg.goto(u)
         if '92328361' in re.sub(r'\D','',pg.inner_text('body')):vis.append(u)
     chk('WhatsApp number is never shown as text',not vis,vis)
-    pg.goto(U);chk('homepage actions','Explore Singapore Guides' in pg.inner_text('.hero') and 'Discuss Your Plans With Marcus' in pg.inner_text('.hero'));home=pg.inner_text('.sums')
+    pg.goto(U);chk('homepage actions','See all 21 guides' in pg.inner_text('.hero') and 'Ask Marcus on WhatsApp' in pg.inner_text('.hero'));home=pg.inner_text('.sums')
     pg.fill('#s-hero','rent');pg.keyboard.press('ArrowDown');a1=pg.evaluate('document.activeElement.closest(".hits")!=null');pg.keyboard.press('Escape');chk('search works by keyboard and announces results',a1 and pg.evaluate('document.activeElement.id')=='s-hero' and not pg.locator('.hero .hits').is_visible() and 'found' in pg.text_content('.hero .search .sr'))
     pg.goto(U);pg.keyboard.press('Tab');chk('first Tab reaches "Skip to content"',pg.evaluate('document.activeElement.className')=='skip');pg.fill('#s-hero','zzz');chk('search, nothing found','No guide on that' in pg.inner_text('.hero .hits'));pg.fill('#s-hero','school');pg.click('.hero .hits a >> nth=0');chk('search opens a guide','/guides/' in pg.url)
     pg.goto(U+'guides/');n=lambda:pg.inner_text('#g-n');r=[n()];pg.check('#gt-pr',force=True);r.append(n());pg.fill('#g-q','reject');r.append(n());pg.fill('#g-q','xyz');r.append(n());chk('category and word filters',(r[0],r[1],r[2])==('21 guides','5 guides','1 guide') and r[3] not in r[:3],r)
@@ -148,16 +148,45 @@ with sync_playwright() as p:
             pg.goto(u)
             for x in pg.evaluate(AUD):bad.setdefault(x,(w,u))
     chk('contrast, labels, heading order, tap size, overflow, cut-off menus',not bad,list(bad.items())[:5])
-    for w in(768,1024):
-        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==8 and all(n.nth(i).is_visible() for i in range(8)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
+    for w in(1001,1024):
+        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);chk(f'full menu fits at {w}px',pg.evaluate("[...document.querySelectorAll('#menu a')].every(a=>a.offsetHeight&&a.getBoundingClientRect().right<=innerWidth-16)&&!document.querySelector('.mb').offsetHeight"))
+    for w in(768,1000):
+        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==8 and all(n.nth(i).is_visible() for i in range(8)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');pg.wait_for_timeout(300);chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
     pg.goto(U);shot('t-home');print('--- phone');pg.set_viewport_size({'width':390,'height':800});W=[]
     for u in seen:
         pg.goto(u)
         if pg.evaluate('document.documentElement.scrollWidth')>390:W.append(u)
     chk('no page scrolls sideways',not W,W);pg.goto(U);chk('budget amounts stay inside the box on small phones',all((pg.set_viewport_size({'width':w,'height':800}),pg.evaluate("[...document.querySelectorAll('.sums .l b')].every(e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1)"))[1] for w in(320,360,390)));shot('m-home');shot('m-top',False);chk('menu starts closed',not pg.locator('#menu').is_visible());pg.click('.mb');chk('menu opens',pg.locator('#menu').is_visible() and pg.get_attribute('.mb','aria-expanded')=='true');shot('m-menu',False);pg.click('#menu a[data-nav=family]');chk('menu link works','family-education' in pg.url and not pg.locator('#menu').is_visible())
     pg.goto(U+'guides/is-6000-enough/');shot('m-article');pg.goto(U+'contact/');chk('no floating button on contact',pg.locator('.mob').count()==0);shot('m-contact');pg.goto(U+'pr-document-checklist/');shot('m-check')
+    print('--- motion, reading and failure cases')
+    pg.set_viewport_size({'width':1280,'height':900});pg.goto(U);pg.evaluate('document.fonts.ready');chk('both fonts load from this site, nothing from Google',pg.evaluate("[...document.fonts].filter(f=>/Fira Sans|Gelasio/.test(f.family)&&f.status==='loaded').length>=3") and 'googleapis' not in alltext(d)+open(d+'/dist/_headers').read())
+    pg.fill('#h-sal','9000');w1=pg.inner_text('.sums .b >> nth=2');pg.goto(U+'guides/singapore-monthly-budget/');pg.check('#bh-2',force=True);chk('homepage salary box agrees with the calculator, and carries over',pg.input_value('#b-sal')=='9000' and pg.inner_text('#bt').replace(' each month','') in w1,(w1,pg.inner_text('#bt')))
+    pg.evaluate("sessionStorage.clear()")
+    pg.goto(U+'pr-document-checklist/')
+    for q in('pass-ep','past-no','work-em','job-ge','fam-me'):pg.check('#'+q,force=True)
+    pg.focus('#d-pp');pg.evaluate("window.N=document.getElementById('d-pp')");pg.keyboard.press('Space');chk('ticking a document keeps the list and the focus in place',pg.evaluate("document.activeElement===N&&N.isConnected&&N.checked") and '1 of' in pg.inner_text('#d-n'));pg.evaluate("sessionStorage.clear()")
+    anim=[];LAY={'width','height','top','left','right','bottom','margin','padding','max-height','all'}
+    for u in('','guides/pr-rejected/','guides/','contact/','pr-document-checklist/'):
+        pg.goto(U+u);anim+=[x for x in pg.evaluate("[...new Set([...document.querySelectorAll('*')].flatMap(e=>{const c=getComputedStyle(e);return c.transitionDuration.split(',').some(x=>parseFloat(x))?c.transitionProperty.split(', '):[]}))]") if x in LAY]
+    chk('no transition moves the layout',not anim,anim)
+    shift={}
+    for w in(390,1280):
+        for u in('','guides/pr-rejected/','guides/singapore-monthly-budget/','pr-document-checklist/','contact/','guides/'):
+            q=b.new_page(viewport={'width':w,'height':844});q.add_init_script("window.CLS=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.CLS+=e.value}).observe({type:'layout-shift',buffered:true})");q.goto(U+u);q.wait_for_timeout(400);v=q.evaluate('CLS');q.close()
+            if v>.05:shift[(w,u)]=round(v,3)
+    chk('pages do not jump while loading',not shift,shift)
+    rm=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':800});rp=rm.new_page();rp.goto(U);chk('reduced motion switches every transition and animation off',rp.evaluate("[...document.querySelectorAll('*')].every(e=>{const c=getComputedStyle(e);return c.transitionProperty==='none'&&c.animationName==='none'})"));rp.click('.mb');chk('menu still works with reduced motion',rp.locator('#menu a').first.is_visible());rm.close()
+    bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-hero','rent');bp.press('#s-hero','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==21);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
+    pg.set_viewport_size({'width':390,'height':844});sc=[]
+    for u in seen:
+        if '/guides/' not in u:continue
+        pg.goto(u);r=pg.evaluate("[...document.querySelectorAll('article table')].filter(t=>t.scrollWidth>358&&!t.closest('.scroll')).length+[...document.querySelectorAll('.scroll')].filter(s=>s.tabIndex!==0||!s.nextElementSibling.matches('.swipe')||getComputedStyle(s.nextElementSibling).display==='none').length+[...document.querySelectorAll('article table')].filter(t=>parseFloat(getComputedStyle(t).fontSize)<15).length+[...document.querySelectorAll('article table')].filter(t=>!t.caption).length")
+        if r:sc.append(u)
+    chk('phone tables: 15px or larger, captioned, and any wide one says it scrolls and takes the keyboard',not sc,sc)
+    pg.goto(U+'guides/salary-needed/');pg.focus('.scroll');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowRight');pg.wait_for_timeout(250);chk('arrow keys scroll a wide table',pg.evaluate("document.querySelector('.scroll').scrollLeft")>0)
+    pg.goto(U+'guides/pr-rejected/');a0=pg.locator('.mob a').is_visible();pg.evaluate('scrollTo(0,1500)');pg.wait_for_timeout(400);a1=pg.locator('.mob a').is_visible();pg.locator('.who .btn').scroll_into_view_if_needed();pg.wait_for_timeout(400);chk('phone WhatsApp button waits, appears, then steps aside for the one in the page',(a0,a1,pg.locator('.mob a').is_visible())==(False,True,False),(a0,a1))
     print('--- private preview');pg.set_viewport_size({'width':1200,'height':800});pg.goto(f'file://{d}/preview.html');shot('home')
     V=set(pg.eval_on_selector_all('[data-view]','e=>e.map(x=>x.dataset.view)'));ids=pg.eval_on_selector_all('[id]','e=>e.map(x=>x.id)');L=set(pg.eval_on_selector_all('a[href^="#"]','e=>e.map(x=>x.getAttribute("href").slice(1))'));chk('links',not(L-V-set(ids)),L-V-set(ids));chk('unique ids',len(ids)==len(set(ids)))
     pg.evaluate("location.hash='pr-rejected'");pg.wait_for_timeout(100);pg.click('[data-view=pr-rejected] aside a >> nth=2');pg.wait_for_timeout(100);chk('on-this-page links',pg.evaluate('scrollY')>200)
     chk('no script errors',not er,er);b.close()
-print(f'\n{F[0]} passed, {F[1]} failed. Skipped, needs you or a live site: real email and WhatsApp delivery, Google Fonts loading, a screen reader, iPhone and Safari.');sys.exit(bool(F[1]))
+print(f'\n{F[0]} passed, {F[1]} failed. Skipped, needs you or a live site: real email and WhatsApp delivery, a screen reader, iPhone and Safari.');sys.exit(bool(F[1]))

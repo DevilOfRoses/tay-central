@@ -1,6 +1,7 @@
 {
 const $=i=>document.getElementById(i),CFG=window.SITE,ROOT=document.currentScript?.dataset.root||'';
-document.querySelectorAll('[data-font]').forEach(l=>l.media='all');
+// restarts a short CSS animation on an element. Motion is only ever feedback, so nothing waits for it
+const play=(e,c)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const wa=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
 let st={b:{h:0,s:CFG.budget.salary,v:{}},a:{},have:[],f:{},g:{t:'',q:''}};
 // tool answers last until the tab is closed. Contact details are never stored
@@ -8,15 +9,26 @@ const save=()=>{window.claude?.hot?.snapshot?.(()=>st);try{sessionStorage.setIte
 // Measurement: records nothing unless an analytics provider is set in config.json
 const track=(n,p)=>{try{window.plausible?.(n,{props:p||{}})}catch{}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{from:document.title})});
-// mobile menu
-const mb=document.querySelector('.mb'),mn=$('menu');mb?.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
-const shut=()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn?.classList.contains('open')){shut();mb.focus()}});
-mn?.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+// phone and tablet menu. Without JavaScript the Menu link jumps to the links in the footer
+const mb=document.querySelector('.mb'),mn=$('menu'),setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
+if(mb){mb.setAttribute('role','button');mb.setAttribute('aria-controls','menu');setMenu(false);
+mb.addEventListener('click',e=>{e.preventDefault();setMenu(!mn.classList.contains('open'))});
+mb.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();mb.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){setMenu(false);mb.focus()}});
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(mn.classList.contains('open')&&!e.target.closest('header'))setMenu(false)});
+mn.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('header'))setMenu(false)})}
+// phone WhatsApp button: out of the way at the top of a page, and while another WhatsApp button is on screen
+const mob=document.querySelector('.mob');if(mob&&'IntersectionObserver'in window){const seen=new Set(),upd=()=>mob.classList.toggle('off',scrollY<420||seen.size>0),io=new IntersectionObserver(E=>{E.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()});
+document.querySelectorAll('main [data-ev=whatsapp_click],footer').forEach(e=>io.observe(e));addEventListener('scroll',upd,{passive:true});upd()}
+// marks the section being read in "On this page"
+const tocs=[...document.querySelectorAll('.toc')].map(t=>[...t.querySelectorAll('a')].map(a=>[a,$(a.hash.slice(1))]));let tick=0;
+const mark=()=>{tick=0;for(const L of tocs){if(!L.length||!L[0][0].offsetParent)continue;let on=null;for(const[a,h]of L)if(h&&h.getBoundingClientRect().top<140)on=a;for(const[a]of L)a.classList.toggle('on',a===on)}};
+if(tocs.length)addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});
 // all-guides filter
 let list=()=>{};if($('g-list')){const L=[...$('g-list').children],q=$('g-q');
-list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));a.hidden=!ok;n+=ok}$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};
-$('g-top').addEventListener('change',e=>{st.g.t=e.target.value;list();save()});q.addEventListener('input',()=>{st.g.q=q.value;list();save()})}
+list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));if(ok&&a.hidden)play(a,'in-now');a.hidden=!ok;n+=ok}$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};
+$('g-top').addEventListener('change',e=>{st.g.t=e.target.value;list();save()});q.addEventListener('input',()=>{st.g.q=q.value;list();save()});const u=new URLSearchParams(location.search).get('q');if(u)st.g.q=u}
 // search
 document.querySelectorAll('.search').forEach(s=>{const i=s.querySelector('input'),h=s.querySelector('.hits');
 const go=()=>{const w=i.value.toLowerCase().split(/\s+/).filter(Boolean);h.replaceChildren();h.hidden=!w.length;if(!w.length)return;
@@ -24,7 +36,7 @@ const r=CFG.index.map(x=>{const t=x.t.toLowerCase(),d=(x.d+' '+x.k).toLowerCase(
 if(!r.length){const p=document.createElement('p');p.textContent='No guide on that yet. Try another word, such as rent, school or PR.';h.append(p)}
 for(const[,x]of r){const a=document.createElement('a');a.href=ROOT+x.u;a.textContent=x.t;h.append(a)}say.textContent=r.length?r.length+(r.length===1?' guide found':' guides found'):'No guide found'};
 const say=s.querySelector('.sr');s.addEventListener('keydown',e=>{const L=[...h.querySelectorAll('a')],n=L.indexOf(document.activeElement);if(h.hidden||!L.length||!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const k=n+(e.key==='ArrowDown'?1:-1);k<0?i.focus():L[Math.min(k,L.length-1)].focus()});
-i.addEventListener('input',go);i.addEventListener('focus',go);s.addEventListener('submit',e=>{e.preventDefault();h.querySelector('a')?.click()});
+i.addEventListener('input',go);i.addEventListener('focus',go);s.addEventListener('submit',e=>{const a=h.querySelector('a');if(a){e.preventDefault();a.click()}else if(!i.value.trim()||!h.hidden)e.preventDefault()});
 h.addEventListener('click',()=>{h.hidden=true;i.value=''});s.addEventListener('keydown',e=>{if(e.key==='Escape'&&!h.hidden){i.focus();h.hidden=true}});s.addEventListener('focusout',e=>{if(e.relatedTarget&&!s.contains(e.relatedTarget))h.hidden=true});document.addEventListener('click',e=>{if(!s.contains(e.target))h.hidden=true})});
 let draw=()=>{},bud=()=>{},fill=()=>{};
 if($('f')){
@@ -63,27 +75,34 @@ if(a.pass!=='ep'&&a.pass!=='sp')N.push('Which ICA category, if any, might fit me
 if(a.son==='yes'||a.son==='ns')N.push('What would National Service mean for my son?');if(!N.length)N.push('What should I sort out before I decide when to apply?');
 return{C,D,N}}
 const msg=r=>'Hi Marcus, I used the PR checklist on '+CFG.name+'.\n\n'+live().map(q=>({pass:'Pass',past:'PR application before',when:'Rejection letter',work:'Work',job:'Time in this job',fam:'Applying',son:'Son applying'})[q[0]]+': '+T(q[0])).join('\n')+"\n\nI'd like to ask: "+r.N[0];
-draw=()=>{for(const q of Q){const o=on(q);$('q-'+q[0]).hidden=!o;if(!o)delete st.a[q[0]];for(const v in q[2])$(q[0]+'-'+v).checked=st.a[q[0]]===v}
-const L=live(),left=L.filter(q=>!st.a[q[0]]).length;
+let ready=false,done=false;
+const tally=n=>{const k=$('res').querySelectorAll('.doc').length;$('d-n').textContent=n+' of '+k;$('d-m').style.transform='scaleX('+(k?n/k:0)+')'};
+draw=()=>{for(const q of Q){const o=on(q);const fs=$('q-'+q[0]);if(o&&fs.hidden&&ready)play(fs,'in-now');fs.hidden=!o;if(!o)delete st.a[q[0]];for(const v in q[2])$(q[0]+'-'+v).checked=st.a[q[0]]===v}
+const L=live(),left=L.filter(q=>!st.a[q[0]]).length,was=done;done=!left;
 if(left){$('res').innerHTML=`<h2>Your list will appear here</h2><p>${left===L.length?'Answer the questions to start. Choose \u201cNot sure\u201d if you need to.':left+(left===1?' question':' questions')+' to go.'}</p><p class="note">Nothing is saved or sent.</p>`;return}
 const r=calc(),n=r.D.filter(d=>st.have.includes(d[0])).length,m=msg(r);
-$('res').innerHTML=`<h2>What to check first</h2><ul>${r.C.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Documents to start collecting</h3><p style="margin:0">Tick what you have: <b>${n} of ${r.D.length}</b></p><div class="meter"><i style="width:${n/r.D.length*100}%"></i></div>${r.D.map(d=>`<label class="doc"><input type="checkbox" id="d-${d[0]}" ${st.have.includes(d[0])?'checked':''}><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('')}<p class="note">This is a starting list based on <a href="https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf">ICA\u2019s checklist</a>, not a decision on whether you qualify. ICA may ask for more. Checked 26 Dec 2026.</p><h3>Ask about your list</h3><p>This message includes only the answers you chose. You can edit it before you send.</p><div class="msg" id="msg"></div><div class="acts">${CFG.wa?`<a class="btn" data-ev="whatsapp_click" href="${wa(m)}">Ask Marcus on WhatsApp</a>`:''}<button class="btn alt" type="button" id="copy">Copy Message</button></div>`;$('msg').textContent=m};
+$('res').innerHTML=`<div class="${ready&&!was?'fresh':''}"><h2>What to check first</h2><ul>${r.C.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Documents to start collecting</h3><p style="margin:0">Tick what you have: <b id="d-n"></b></p><div class="meter"><i id="d-m" style="transform:scaleX(${n/r.D.length})"></i></div>${r.D.map(d=>`<label class="doc"><input type="checkbox" id="d-${d[0]}" ${st.have.includes(d[0])?'checked':''}><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('')}<p class="note">This is a starting list based on <a href="https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf">ICA\u2019s checklist</a>, not a decision on whether you qualify. ICA may ask for more. Checked 26 Dec 2026.</p><h3>Ask about your list</h3><p>This message includes only the answers you chose. You can edit it before you send.</p><div class="msg" id="msg"></div><div class="acts">${CFG.wa?`<a class="btn go" data-ev="whatsapp_click" target="_blank" rel="noopener" href="${wa(m)}">Ask Marcus on WhatsApp</a>`:''}<button class="btn alt" type="button" id="copy">Copy message</button></div></div>`;$('msg').textContent=m;tally(n)};
 $('f').addEventListener('change',e=>{st.a[e.target.name]=e.target.value;draw();save()});$('f').addEventListener('submit',e=>e.preventDefault());
-$('f-reset').addEventListener('click',()=>{st.a={};st.have=[];draw();save()});
-$('res').addEventListener('change',e=>{const k=e.target.id.slice(2);st.have=e.target.checked?[...st.have,k]:st.have.filter(x=>x!==k);draw();$('d-'+k).focus();save()});
+$('f-reset').addEventListener('click',()=>{st.a={};st.have=[];draw();save();$('pass-ep').focus({preventScroll:true});$('f').scrollIntoView({block:'nearest'})});
+queueMicrotask(()=>ready=true);
+$('res').addEventListener('change',e=>{const k=e.target.id.slice(2);st.have=e.target.checked?[...st.have,k]:st.have.filter(x=>x!==k);tally($('res').querySelectorAll('.doc input:checked').length);save()});
 $('res').addEventListener('click',async e=>{if(e.target.id!=='copy')return;try{await navigator.clipboard.writeText($('msg').textContent);e.target.textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));e.target.textContent='Selected, now copy it'}});
 }
-if($('b-sal')){const B=CFG.budget,H=B.households,M=n=>'S$'+Math.round(Math.abs(n)).toLocaleString('en-SG');
+const B=CFG.budget,H=B.households,M=n=>'S$'+Math.round(Math.abs(n)).toLocaleString('en-SG'),val=e=>Math.min(1e6,Math.max(0,+e.target.value||0));
 const tax=m=>{const c=Math.max(0,m*12-B.earned_income_relief);let t=0,p=0;for(const[u,r]of B.tax_bands){const top=u??1e15;if(c>p)t+=(Math.min(c,top)-p)*r;p=top}return t/12};
+let chart=()=>{};if($('h-sal')){const R=[...document.querySelectorAll('.sums .b')];
+chart=()=>{const s=st.b.s,x=tax(s),T=H.map(h=>h.amounts.reduce((a,c)=>a+c,0)+x),top=Math.max(s,...T)*1.04;if(document.activeElement!==$('h-sal'))$('h-sal').value=s;
+R.forEach((r,i)=>{const l=s-T[i];r.querySelector('b').textContent=M(l)+(l>=0?' left':' short');r.querySelector('.c').style.transform=`scaleX(${Math.min(T[i],s)/top})`;r.querySelector('.over').style.transform=`translateX(${s/top*100}%) scaleX(${Math.max(0,-l)/top})`;r.querySelector('.mk').style.transform=`translateX(${s/top*100}%)`})};
+$('h-sal').addEventListener('input',e=>{st.b.s=val(e);chart();save()});$('h-sal').addEventListener('change',()=>bud())}
+if($('b-sal')){
 const vals=()=>st.b.v[st.b.h]||H[st.b.h].amounts;
-const sum=()=>{const x=tax(st.b.s),l=st.b.s-x-vals().reduce((a,c)=>a+c,0);$('b-tax').textContent=M(x);$('bt').textContent=M(l)+(l>=0?' left each month':' short each month');$('bn').textContent='The example assumes '+H[st.b.h].home+'. Tax resident, one income, no CPF.';$('b-people').textContent=H[st.b.h].people+'.';$('b-home').textContent='The rent example is for '+H[st.b.h].home+'.'};
+let seen=null;const sum=()=>{const x=tax(st.b.s),l=st.b.s-x-vals().reduce((a,c)=>a+c,0);$('b-tax').textContent=M(x);const bt=$('bt'),neg=l<0;bt.textContent=M(l)+(neg?' short each month':' left each month');if(seen!=null&&seen!==neg)play(bt,'flash');seen=neg;bt.classList.toggle('neg',neg);$('bn').textContent='The example assumes '+H[st.b.h].home+'. Tax resident, one income, no CPF.';$('b-people').textContent=H[st.b.h].people+'.';$('b-home').textContent='The rent example is for '+H[st.b.h].home+'.'};
 bud=()=>{$('bh').innerHTML=H.map((h,i)=>`<label><input type="radio" name="bh" id="bh-${i}" ${i===st.b.h?'checked':''}><span>${h.label}</span></label>`).join('');$('b-sal').value=st.b.s;
 $('bl').innerHTML=B.lines.map((n,i)=>`<div class="row"><label for="bl-${i}">${n}</label><input id="bl-${i}" type="number" min="0" step="10" inputmode="numeric" value="${vals()[i]}"></div>`).join('')+'<div class="row"><span>Income tax to set aside (estimate)</span><b id="b-tax"></b></div>';sum()};
-const val=e=>Math.min(1e6,Math.max(0,+e.target.value||0));
 $('bh').addEventListener('change',e=>{st.b.h=+e.target.id.slice(3);bud();$('bh-'+st.b.h).focus();save()});
-$('b-sal').addEventListener('input',e=>{st.b.s=val(e);sum();save()});
+$('b-sal').addEventListener('input',e=>{st.b.s=val(e);sum();chart();save()});
 $('bl').addEventListener('input',e=>{const v=[...vals()];v[+e.target.id.slice(3)]=val(e);st.b.v[st.b.h]=v;sum();save()});
-$('b-reset').addEventListener('click',()=>{st.b={h:st.b.h,s:B.salary,v:{}};bud();save()})}
+$('b-reset').addEventListener('click',()=>{st.b={h:st.b.h,s:B.salary,v:{}};bud();chart();save()})}
 if($('enq')){const F=$('enq'),ids=['name','method','detail','topic','message'],out=$('enq-out');
 fill=()=>{for(const k of ids)if(st.f[k]!=null)$('e-'+k).value=st.f[k];hint()};
 const hint=()=>{const m=$('e-method').value==='Email',d=$('e-detail');$('l-detail').textContent=m?'Email address':'Phone number, with country code';d.type=m?'email':'tel';d.autocomplete=m?'email':'tel';d.inputMode=m?'email':'tel'};
@@ -94,7 +113,7 @@ const ok=[err('name',v('name')?'':'Please enter your name.'),err('detail',(mail?
 if(ok.includes(false)){F.querySelector('[aria-invalid=true]').focus();return}
 const say=(t,good)=>{out.textContent=t;out.className='out'+(good?' ok':'');out.hidden=false;out.focus()};
 if(!CFG.form){const text='Name: '+v('name')+'\nContact me by: '+v('method')+'\nContact details: '+v('detail')+'\nTopic: '+v('topic')+(v('message')?'\n\n'+v('message'):'')+'\n\nI agree that Marcus Tay may contact me about this enquiry.';
-const box=$('enq-text');box.value=text;$('enq-cp').textContent='Copy Enquiry';$('enq-cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('enq-cp').textContent='Copied'}catch{box.focus();box.select();$('enq-cp').textContent='Selected, now copy it'}};$('enq-copy').hidden=false;
+const box=$('enq-text');box.value=text;$('enq-cp').textContent='Copy enquiry';$('enq-cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('enq-cp').textContent='Copied'}catch{box.focus();box.select();$('enq-cp').textContent='Selected, now copy it'}};$('enq-copy').hidden=false;
 say('Not sent yet. Your email app should open with your enquiry typed in. Press Send there to finish.');track('enquiry_prepared',{topic:v('topic')});
 const a=document.createElement('a');a.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Enquiry from '+CFG.name+': '+v('topic'))+'&body='+encodeURIComponent(text);a.click();return}
 if($('e-site').value){say('Your enquiry was not sent. Please use WhatsApp or email.');return}
@@ -102,7 +121,7 @@ const go=$('e-go'),label=go.textContent,stopper=new AbortController(),timer=setT
 try{const r=await fetch(CFG.form,{method:'POST',signal:stopper.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),method:v('method'),contact:v('detail'),topic:v('topic'),message:v('message'),consent:true,page:location.href})});if(!r.ok)throw 0;
 track('enquiry_accepted',{topic:v('topic')});F.reset();st.f={};hint();say('Thank you. The form service has accepted your enquiry and will pass it to me. If you don\u2019t hear back, message me on WhatsApp.',true)}
 catch{say('Your enquiry was NOT sent. What you typed is still here. Please try again, or use WhatsApp or email.')}finally{clearTimeout(timer);go.disabled=false;go.textContent=label}});}
-const boot=d=>{if(d?.a){st={...st,...d};for(const k in st.a)if(typeof st.a[k]!=='string')delete st.a[k]}draw();bud();fill();list()};
+const boot=d=>{if(d?.a){st={...st,...d};for(const k in st.a)if(typeof st.a[k]!=='string')delete st.a[k]}draw();bud();chart();fill();list()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data||(()=>{try{return JSON.parse(sessionStorage.getItem('tools'))}catch{}})());
 
 }
