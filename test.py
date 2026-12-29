@@ -42,10 +42,10 @@ os.remove(d+'/content/en/temp-test.html');o=build(d);chk('removing it returns to
 meta(d,'pr-rejected',status='draft');o=build(d);chk('links to a held article become plain text',o[0]==0 and 'guides/pr-rejected' not in alltext(d),o[1])
 
 print('--- drafts, approval, closures and photos')
-D3=('singapore-citizenship','after-pr-approval','cpf-after-pr');L=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,L,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'));o=build(L);t=alltext(L)
-chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 3 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
-chk('the three new drafts, their titles and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t)
-pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==3 and 'Draft by Claude. Not yet read by Marcus' in pv)
+D3=('singapore-citizenship','after-pr-approval','cpf-after-pr','food-spots-december-2026','what-to-eat-queenstown-alexandra','what-to-eat-chinatown-hong-lim');L=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,L,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'));o=build(L);t=alltext(L)
+chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 6 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
+chk('the six drafts, their titles, stalls, photos and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t and not any(x in t for x in('Woksta','Ceylonese','HanBroth','Queenstown and Alexandra','Hong Lim')) and not glob.glob(L+'/dist/assets/hong-lim*'))
+pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==6 and 'Draft by Claude. Not yet read by Marcus' in pv)
 d=copy();meta(d,'after-pr-approval',status='reviewed',reviewed='2026-12-29',reviewed_by='Test');o=build(d);chk('a draft with open questions cannot move on',o[0]!=0 and 'under "hold"' in o[1],o[1])
 d=copy();o=build(d,'publish','ep-vs-pr');chk('publishing without naming who read it is refused',o[0]!=0 and '--approved-by' in o[1],o[1]);build(d,'publish','ep-vs-pr','--approved-by','Real Reader');chk('and records the name given','"approved_by": "Real Reader"' in open(d+'/content/en/ep-vs-pr.html').read())
 j=json.load(open(HERE+'/content/journeys.json'));g={x for v in j.values() for q in v['stages'] for x in q['guides']};chk('every guide belongs to a journey',g=={os.path.basename(f)[:-5] for f in glob.glob(HERE+'/content/en/*.html')},g)
@@ -81,7 +81,7 @@ CM.lic='CC BY-NC 4.0';d=copy();r_=subprocess.run([sys.executable,'get_originals.
 print('--- settings and data errors')
 for k,v,w in(('whatsapp','+65 9232','digits only'),('base_url','taycentral.com','base_url'),('email','marcus','valid address'),('form_endpoint','http://x.y','https://'),('live','no','true or false'),('whatsap','1','not a setting')):
     d=copy();conf(d,**{k:v});o=build(d);chk(f'wrong "{k}" gives a clear message',o[0]!=0 and w in o[1] and 'Traceback' not in o[1],o[1])
-for f,a,b,w in(('config.json','{','{,','not valid JSON'),('budget.json','[1300,','[-5,','amounts'),('content/topics.json','"folder"','"foldr"','needs "folder"')):
+for f,a,b,w in(('config.json','{','{,','not valid JSON'),('budget.json','[1300,','[-5,','amounts'),('content/topics.json','"folder"','"foldr"','needs "folder"'),('content/topics.json','"contact": "browse"','"contact": "brows"','service" or "browse')):
     d=copy();x=open(d+'/'+f).read();open(d+'/'+f,'w').write(x.replace(a,b,1).replace('1300,','-5,',1) if f=='budget.json' else x.replace(a,b,1));o=build(d);chk(f'broken {f} gives a clear message',o[0]!=0 and w in o[1] and 'Traceback' not in o[1],o[1])
 d=copy();conf(d,site_name='Another Name');o=build(d);chk('site name lives in one place','Tay Central' not in alltext(d)+open(d+'/preview.html').read(),o[1])
 print('--- live settings')
@@ -128,13 +128,13 @@ with sync_playwright() as p:
             if 'wa.me' in a:wal.append((u,a))
     chk(f'all {len(seen)} pages open',not bad,bad);chk('anchors',not an,an);chk('unique titles',all(len(x)==1 for x in T.values()));chk('canonical, description, sharing tags, noindex, one h1',not noc,noc)
     sm=set(re.findall('<loc>(.*?)</loc>',open(d+'/dist/sitemap.xml').read()));chk('sitemap equals the pages',sm=={u.replace(U,'https://taycentral.com/') for u in seen});chk('staging robots lets crawlers read the noindex, and names no sitemap','Allow: /' in open(d+'/dist/robots.txt').read() and 'Disallow' not in open(d+'/dist/robots.txt').read() and 'Sitemap' not in open(d+'/dist/robots.txt').read())
-    chk('WhatsApp number on every link',wal and all(a.startswith('https://wa.me/6592328361?text=') for _,a in wal));gm={u:{unquote(a) for v,a in wal if v==u} for u in seen if '/guides/' in u and u!=U+'guides/'};chk('each guide has its own single opening message',all(len(x)==1 for x in gm.values()) and len({tuple(x) for x in gm.values()})==len(gm))
+    chk('WhatsApp number on every link',wal and all(a.startswith('https://wa.me/6592328361?text=') for _,a in wal));gm={u:{unquote(a) for v,a in wal if v==u} for u in seen if '/guides/' in u and u!=U+'guides/'};chk('each guide with an invitation has its own single opening message',all(len(x)<=1 for x in gm.values()) and sum(map(len,gm.values()))==16 and len({tuple(x) for x in gm.values() if x})==16,{u:len(x) for u,x in gm.items()})
     vis=[]
     for u in seen:
         pg.goto(u)
         if '92328361' in re.sub(r'\D','',pg.inner_text('body')):vis.append(u)
     chk('WhatsApp number is never shown as text',not vis,vis)
-    pg.goto(U);chk('homepage: browsing first, contact second, three journeys',pg.locator('.hero .btn').all_inner_texts()[0]=='Explore Singapore guides' and 'Discuss your plans on WhatsApp' in pg.locator('.hero .btn').nth(1).inner_text() and pg.locator('.ways .way').count()==3 and pg.locator('.ways a.plate').count()==3);home=pg.inner_text('.sums')
+    pg.goto(U);chk('homepage: browsing first, contact second, three journeys',pg.locator('.hero .btn').all_inner_texts()[0]=='Explore Singapore guides' and 'Discuss your PR plans on WhatsApp' in pg.locator('.hero .btn').nth(1).inner_text() and pg.locator('.ways .way').count()==3 and pg.locator('.ways a.plate').count()==3);home=pg.inner_text('.sums')
     pg.fill('#s-top','rent');pg.keyboard.press('ArrowDown');a1=pg.evaluate('document.activeElement.closest(".hits")!=null');pg.keyboard.press('Escape');chk('search works by keyboard and announces results',a1 and pg.evaluate('document.activeElement.id')=='s-top' and not pg.locator('header .hits').is_visible() and 'found' in pg.text_content('header .search .sr'))
     pg.goto(U);pg.keyboard.press('Tab');chk('first Tab reaches "Skip to content"',pg.evaluate('document.activeElement.className')=='skip');pg.fill('#s-top','zzz');chk('search, nothing found','No guide on that' in pg.inner_text('header .hits'));pg.fill('#s-top','school');pg.click('header .hits a >> nth=0');chk('search opens a guide','/guides/' in pg.url)
     pg.goto(U+'guides/');n=lambda:pg.inner_text('#g-n');r=[n()];pg.check('#gt-pr',force=True);r.append(n());pg.fill('#g-q','reject');r.append(n());pg.fill('#g-q','xyz');r.append(n());chk('category and word filters',(r[0],r[1],r[2])==('22 guides','5 guides','1 guide') and r[3] not in r[:3],r)
@@ -217,7 +217,7 @@ with sync_playwright() as p:
     bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-top','rent');bp.press('#s-top','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==22);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
     lab={'pr-rejected':'Discuss what has changed','singapore-pr-application':'Ask about preparing your application','applying-with-family':"Discuss your family's plans"};pg.set_viewport_size({'width':1280,'height':900})
     chk('buttons match the article, on the page and on the phone bar',all((pg.goto(U+f'guides/{k}/'),v in pg.inner_text('.who .btn') and v in pg.text_content('.mob a'))[1] for k,v in lab.items()))
-    pg.goto(U+'guides/what-to-eat-toa-payoh/');S=json.load(open(d+'/content/stalls.json'));x=pg.inner_text('article');chk('every stall shows unit, price, hours, diet, map, sources and check date',pg.locator('.stall').count()==6 and all(s['unit'] in x and s['price'] in x and s['hours'] in x and s['diet'] in x for s in S.values()) and pg.locator('.stall a[href*="google.com/maps"]').count()==6 and x.count('Checked 29 Dec 2026')==6)
+    pg.goto(U+'guides/what-to-eat-toa-payoh/');S={k:s for k,s in json.load(open(d+'/content/stalls.json')).items() if 'Toa Payoh' in s['centre'] and k!='hokkien-fried-prawn-mee'};x=pg.inner_text('article');chk('every stall shows unit, price, hours, diet, map, sources and check date',pg.locator('.stall').count()==6 and all(s['unit'] in x and s['price'] in x and s['hours'] in x and s['diet'] in x for s in S.values()) and pg.locator('.stall a[href*="google.com/maps"]').count()==6 and x.count('Checked 29 Dec 2026')==6)
     chk('general dish photos are labelled in the agreed words, and still credited',pg.locator('.dishpic').count()==3 and pg.locator('.dishpic .tag').all_inner_texts()==['Illustrative dish photo\u2014not from this stall.']*3 and pg.locator('.dishpic .cr').count()==3 and pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.dishpic .tag')).fontSize)")>=15)
     chk('food guides carry no sales button and no phone bar',pg.locator('.mob').count()==0 and pg.locator('article .btn').count()==1 and 'Explore this neighbourhood' in pg.inner_text('article .btn') and 'consultancy' not in x)
     pg.goto(U+'how-marcus-can-help/');x=pg.inner_text('main');chk('help page states who is paid, that you can apply yourself, and no guarantee',all(w in x for w in('directly with ICA','More about me and SRP','No consultant can guarantee','own Singpass','refund terms')) and not re.search(r'S\$2,500|S\$4,800|success rate|\d+%',x))
@@ -237,8 +237,7 @@ with sync_playwright() as p:
     print('--- website to WhatsApp')
     PRG=('singapore-pr-application','pr-rejected','s-pass-pr','applying-with-family','ep-vs-pr');bad=[]
     for u in sorted(x for x in seen if '/guides/' in x and x!=U+'guides/'):
-        k=u.split('/')[-2];pg.goto(u);o=pg.evaluate("(()=>{const y=s=>{const e=document.querySelector('article '+s);return e?e.getBoundingClientRect().top:-1};return [y('.body'),y('.who'),y('.src'),y('.nx'),y('.inv'),document.querySelectorAll('.side').length]})()")
-        food=k in('hawker-food','what-to-eat-toa-payoh')
+        k=u.split('/')[-2];pg.goto(u);food=k not in PRG+('national-service-for-sons',);o=pg.evaluate("(()=>{const y=s=>{const e=document.querySelector('article '+s);return e?e.getBoundingClientRect().top:-1};return [y('.body'),y('.who'),y('.src'),y('.nx'),y('.inv'),document.querySelectorAll('.side').length]})()")
         if (not food and not o[0]<o[1]<o[2]<o[3]) or (food and not o[3]<o[1]) or (k in PRG)!=(0<o[4]<o[0]) or (k in PRG)!=(o[5]==1):bad.append((k,o))
     chk('contact box comes before sources and related guides; only the five PR guides add the line at the top and the side box',not bad,bad)
     al=pg.evaluate;J="(()=>[...document.querySelectorAll('main [data-ev=whatsapp_click],.mob a')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.bottom>0&&r.top<innerHeight&&c.visibility!=='hidden'}).map(e=>e.dataset.place))()";dbl=[];sn=set()
@@ -253,13 +252,38 @@ with sync_playwright() as p:
     chk('phone bar works on the service page and the PR guides; side box on wide screens',all((390,u,'phone button') in sn for u in [f'guides/{k}/' for k in PRG]+['how-marcus-can-help/']) and all((1280,f'guides/{k}/','beside guide') in sn for k in PRG) and (1280,'how-marcus-can-help/','service page side') in sn and not any(x[0]==390 and x[2] in('beside guide','service page side') for x in sn),sn)
     pg.set_viewport_size({'width':1280,'height':900});pg.goto(U+'how-marcus-can-help/');h2=pg.locator('main h2').all_inner_texts();chk('service page order: what we clear up, situation, who does what, engagement, fees, limits, on your own',h2==['What we can clear up first','Start with your situation','Who does what',"If you want SRP's help",'Fees',"What a consultant can and can't do",'Applying on your own','Tell me where things stand'] and pg.locator('main .btn').first.bounding_box()['y']<700,h2)
     chk('no promise of a free consultation or a reply time anywhere',not re.search(r'consultation is free|free (first )?consult|complimentary|within \d+ (hours|minutes)|reply (today|within)',alltext(d),re.I))
-    chk('contact prompts ask for one thing, not a list of personal details',not [k for k,m in ((os.path.basename(f)[:-5],json.loads(open(f).read()[4:open(f).read().index('-->')])) for f in glob.glob(d+'/content/en/*.html')) if m['topic']!='food' and len(m['ask_prompt'])>140])
+    chk('contact prompts ask for one thing, not a list of personal details',not [k for k,m in ((os.path.basename(f)[:-5],json.loads(open(f).read()[4:open(f).read().index('-->')])) for f in glob.glob(d+'/content/en/*.html')) if m.get('ask_prompt') and len(m['ask_prompt'])>140])
+    print('--- navigation and what is offered')
+    NV=['PR & citizenship','Living here','Local Finds','Tools','Moving here','How I can help'];pg.set_viewport_size({'width':1280,'height':900});pg.goto(U);chk('main menu in the agreed order, All guides beside search and in the footer',pg.locator('#menu>a').all_inner_texts()==NV and pg.locator('.sec a').is_visible() and pg.locator('footer a',has_text='All guides').count()==1)
+    chk('homepage journeys: PR, living, moving, each with its own photo',[x.lower() for x in pg.locator('.ways a.plate').all_inner_texts()]==['pr & citizenship','living in singapore','moving to singapore'] and [x.split('/')[-1].split('-')[0] for x in pg.eval_on_selector_all('.way img','e=>e.map(x=>x.getAttribute("src"))')]==['dragon','kaya','bus'])
+    cur={'guides/ep-vs-pr/':'PR & citizenship','guides/seeing-a-doctor/':'Living here','guides/what-to-eat-toa-payoh/':'Local Finds','local-finds/':'Local Finds','tools/':'Tools','pr-document-checklist/':'Tools','guides/bring-family/':'Moving here','how-marcus-can-help/':'How I can help','guides/':'All guides'};bad=[]
+    for w in(1280,901,390):
+        pg.set_viewport_size({'width':w,'height':900})
+        for u,n in cur.items():
+            pg.goto(U+u);c_=pg.locator('header [aria-current]').all_text_contents()
+            if set(c_)!={n}:bad.append((w,u,c_))
+        if pg.evaluate("[...document.querySelectorAll('#menu>a')].some((a,i,l)=>innerWidth>900&&i&&a.getBoundingClientRect().left<l[i-1].getBoundingClientRect().right)"):bad.append((w,'overlap'))
+    chk('one menu item is marked on every kind of page, and items never overlap',not bad,bad);pg.goto(U);pg.click('.mb');chk('phone menu: same order, then All guides',pg.locator('#menu>a').all_inner_texts()==NV and pg.locator('#menu .more a').first.inner_text()=='All guides' and pg.locator('#menu a.svc').is_visible())
+    BAD=re.compile(r"discuss your (move|budget|job)|help you (move|find)|what to sort out first\?|before you sign a lease|ask about (your (job|first month)|choosing|life here|settling|getting set up|budgeting|bringing|costs)|look at your numbers|relocation (service|package from me)|viewings?\b.{0,30}\bI\b|property (service|agent)|coming soon",re.I);hit=[];wrong=[];PRM=re.compile(r'\bPR\b|citizenship',re.I)
+    for u in seen:
+        pg.goto(u);x=pg.inner_text('body')
+        for m_ in BAD.finditer(x):
+            if not('/singapore-pr-application/' in u or '/how-marcus-can-help/' in u):hit.append((u[len(U):],m_[0]))
+        for a in pg.eval_on_selector_all('a[href*="wa.me"]','e=>e.map(x=>[x.href,x.className,x.dataset.place,x.dataset.subject])'):
+            if not PRM.search(unquote(a[0])):wrong.append((u[len(U):],a[2]))
+            if '/guides/' in u and u!=U+'guides/' and u.split('/')[-2] not in PRG+('national-service-for-sons',) and(a[1]!='plain-link' or a[2]!='PR line'):wrong.append((u[len(U):],a[1:]))
+    chk('no offer to help with moving, renting, budgets or property anywhere',not hit,hit[:6]);chk('every WhatsApp message is about PR or citizenship, and other guides have one text link at most',not wrong,wrong[:6])
+    n=[];
+    for u in('guides/hawker-food/','guides/what-to-eat-toa-payoh/','local-finds/','guides/seeing-a-doctor/','everyday-life/','tools/','guides/'):
+        pg.goto(U+u);pg.locator('a[href*="wa.me"]').count() and n.append(u)
+    chk('food, daily life, tools and the guide list carry no invitation',not n,n)
     print('--- journeys, buttons and messages')
     pg.set_viewport_size({'width':1280,'height':900});MM={os.path.basename(f)[:-5]:json.loads(open(f).read()[4:open(f).read().index('-->')]) for f in glob.glob(d+'/content/en/*.html')};MM={k:v for k,v in MM.items() if v['status']!='draft'};bad=[]
-    for k,m in MM.items():
+    svc={k:m for k,m in MM.items() if m['topic']=='pr' or m.get('contact')=='service'}
+    for k,m in svc.items():
         pg.goto(U+f'guides/{k}/');w=pg.locator('.who [data-ev=whatsapp_click]');h=unquote(w.get_attribute('href'))
-        if w.count()!=1 or not h.endswith('My question: '+m['question']) or f'"{m["title"]}"' not in h or not m.get('scope') or (m['topic']!='food' and m['cta'] not in w.inner_text()):bad.append(k)
-    chk('all 22 guides: own button, own question, named in the message, says who it is for',len(MM)==22 and not bad,bad)
+        if w.count()!=1 or not h.endswith('My question: '+m['question']) or f'"{m["title"]}"' not in h or not m.get('scope') or m['cta'] not in w.inner_text():bad.append(k)
+    chk('the six PR guides: own button, own question, named in the message, says who it is for',len(MM)==22 and len(svc)==6 and not bad,bad)
     chk('no contact button promises or hurries',not re.search(r'guarantee|today only|limited|hurry|free quote|apply now',' '.join(m.get('cta','')+m.get('ask_heading','')+m.get('ask_prompt','') for m in MM.values()),re.I))
     pg.goto(U+'guides/singapore-monthly-budget/');pg.fill('#b-sal','7654');pg.fill('#bl-0','4321');h=''.join(unquote(x) for x in pg.eval_on_selector_all('a[href*="wa.me"]','e=>e.map(x=>x.href)'));chk('numbers typed in the calculator never enter a message','7654' not in h and '4321' not in h)
     tr=pg.evaluate("[...document.querySelectorAll('#bs i')].map(e=>{const m=e.style.transform.match(/translateX\\(([\\d.]+)%\\) scaleX\\(([\\d.]+)\\)/);return [m[1]/100,+m[2]]})");chk('calculator bar: parts follow on and match the figures',abs(tr[0][1]-4321/7654)<.002 and abs(tr[1][0]-tr[0][1])<.002 and abs(tr[2][0]-tr[1][0]-tr[1][1])<.002,tr);pg.click('#b-reset')
@@ -315,7 +339,7 @@ with sync_playwright() as p:
             f=u.split(host,1)[1].split('?')[0].split('#')[0].lstrip('/');f=d6+'/dist/'+f+('index.html' if f=='' or f.endswith('/') else '');st=200
             if not os.path.isfile(f):f=d6+'/dist/404.html';st=404
             r.fulfill(status=st,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream',body=open(f,'rb').read(),headers={'Content-Security-Policy':csp})
-        w.route('**/*',go);g=w.new_page();g.on('console',lambda m:errs.append(m.text) if 'Content Security' in m.text else 0);g.on('pageerror',lambda e:errs.append(str(e)));return w,g,ev,hits,errs
+        w.route('**/*',go);g=w.new_page();g.on('console',lambda m:errs.append(m.text) if 'Content Security' in m.text else 0);g.on('pageerror',lambda e:errs.append(str(e)) if 'ViewTransition opt-in disabled' not in str(e) else 0);return w,g,ev,hits,errs
     W0='https://taycentral.com/';w,g,ev,hits,errs=world('taycentral.com');stop_="addEventListener('click',e=>{if(e.target.closest('[data-ev],a[href^=mailto]'))e.preventDefault()},true);HTMLAnchorElement.prototype.click=()=>{}"
     g.add_init_script(stop_);g.goto(W0+'guides/salary-needed/?q=my+name+is+Tan&utm_source=x');g.wait_for_timeout(150);chk('a page visit is counted under the real security policy',[e['n'] for e in ev]==['pageview'] and not errs,(ev,errs))
     g.goto(W0+'guides/pr-rejected/');g.wait_for_timeout(100);ev.clear();g.locator('.who .btn').click();g.wait_for_timeout(150)

@@ -163,5 +163,374 @@
   "payment": "Not confirmed. Bring cash.",
   "portion": "One bowl each, or one between two after a meal.",
   "certainty": "Fair. Listings only, and prices differ."
+ },
+ "ceylonese-affair": {
+  "name": "The Ceylonese Affair",
+  "centre": "Mei Ling Market & Food Centre, Block 159 Mei Chin Road, level 2",
+  "unit": "#02-17",
+  "dish": "Sri Lankan briyani and appam",
+  "known": "Recently gaining attention, not new",
+  "why": "It has been at Mei Ling for about a year. HungryGoWhere reported on 2 September 2026 that its popularity jumped after it spread online. Eatbook made its own visit and queued 40 minutes, published 10 December 2026.",
+  "about": "Briyani with light, separate grains of rice, achar and plenty of fried shallots, from the owner's grandmother's recipe. The stall also makes appam, a thin crisp bowl-shaped pancake.",
+  "price": "Egg briyani S$5.50, fried chicken S$7.50, beef S$8.50, mutton S$9.50. Egg appam S$2.50. Reported September to December 2026.",
+  "spend": "S$7 to S$10",
+  "hours": "Tuesday to Saturday, 9.30am to 2.30pm. Closed Sunday and Monday. Two older directories list other days.",
+  "mrt": "Queenstown, about nine minutes on foot",
+  "tip": "Go before 9.30am and order an appam at the same time as your rice. Food can sell out before closing.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One reviewer says a plate feeds two if you're also eating elsewhere.",
+  "diet": "Not halal-certified, according to Eatbook.",
+  "trade": "Good value, but reported queues run from 40 minutes to an hour. If you see a long line, start with another stall.",
+  "certainty": "good. Three publications agree on the days and prices",
+  "map": "https://www.google.com/maps/search/?api=1&query=The+Ceylonese+Affair+Singapore+140159",
+  "sources": [
+   [
+    "https://eatbook.sg/the-ceylonese-affair/",
+    "Eatbook, 10 December 2026: independent visit, queue, prices"
+   ],
+   [
+    "https://hungrygowhere.com/food-news/the-ceylonese-affair-queenstown/",
+    "HungryGoWhere, 2 September 2026: history, prices, sell-outs"
+   ],
+   [
+    "https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/",
+    "SethLui, 19 December 2026: hours and prices"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "woksta": {
+  "name": "Woksta",
+  "centre": "ABC Brickworks Market & Food Centre, 6 Jalan Bukit Merah",
+  "unit": "#01-113",
+  "dish": "Wok-fried pasta",
+  "known": "New: opened about late September 2026",
+  "why": "Four food publications covered it between mid-October and 4 November 2026. Eatbook called it viral but gave no figures. Two of them say it sells out before closing.",
+  "about": "Spaghetti fried in a wok by a former fine-dining cook, with a coconut and onion sauce. There are three dishes: curry fried chicken, fish and coconut, and laksa seafood.",
+  "price": "S$7, S$9 or S$10. Reported October and November 2026.",
+  "spend": "S$7 to S$10",
+  "hours": "Monday to Friday, 11am to 2pm. Closed at weekends.",
+  "mrt": "None next door. Start from Queenstown and check your map",
+  "tip": "Aim for 11am. HungryGoWhere says it tends to sell out by about 1.40pm.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One plate for one person, or shared after briyani.",
+  "diet": "Not halal-certified.",
+  "trade": "Three hours a day, weekdays only. One reviewer found the laksa version mild, so don't expect a bowl of laksa.",
+  "certainty": "good. Five sources agree on the unit, days and prices",
+  "map": "https://www.google.com/maps/search/?api=1&query=Woksta+Singapore+150006",
+  "sources": [
+   [
+    "https://danielfooddiary.com/2026/11/04/woksta/",
+    "Daniel Food Diary, 4 November 2026: menu, waiting time"
+   ],
+   [
+    "https://hungrygowhere.com/food-news/woksta-abc-brickworks/",
+    "HungryGoWhere, October 2026: hours and sell-out time"
+   ],
+   [
+    "https://eatbook.sg/woksta-bukit-merah/",
+    "Eatbook, 26 October 2026: independent visit"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "curry-popo": {
+  "name": "Curry Popo",
+  "centre": "Alexandra Village Food Centre, Block 120 Bukit Merah Lane 1",
+  "unit": "#01-37",
+  "dish": "Curry chicken",
+  "known": "New: opened early August 2026",
+  "why": "Reviewed by Daniel Food Diary on 20 August and by HungryGoWhere in October 2026. That is ordinary new-stall coverage. I found no sign of a craze.",
+  "about": "One man, one pot of old-school curry chicken. It is creamy and mild, with potato, and you choose rice, noodles or slices of French loaf.",
+  "price": "Drumstick S$6, thigh S$6.80, both S$8.80. Rice or noodles S$0.80, bread S$1.20. Reported August to October 2026.",
+  "spend": "S$7 to S$10",
+  "hours": "Daily, 11am to 8pm, according to an August 2026 review.",
+  "mrt": "None next door. Start from Queenstown and check your map",
+  "tip": "Take the bread or the yellow noodles to finish the gravy.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One bowl for one person.",
+  "diet": "Contains chicken. I found no halal information.",
+  "trade": "One reviewer says curry lovers may want more heat. With one person cooking, it may close without notice.",
+  "certainty": "fair. Prices agree. The hours come from one review in August",
+  "map": "https://www.google.com/maps/search/?api=1&query=Curry+Popo+Singapore+150120",
+  "sources": [
+   [
+    "https://danielfooddiary.com/2026/08/20/currypopo/",
+    "Daniel Food Diary, 20 August 2026: unit, hours, add-ons"
+   ],
+   [
+    "https://hungrygowhere.com/critics-reviews/curry-popo-alexandra-village/",
+    "HungryGoWhere, October 2026: review and prices"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "jin-jin": {
+  "name": "Jin Jin Hot/Cold Dessert",
+  "centre": "ABC Brickworks Market & Food Centre, 6 Jalan Bukit Merah",
+  "unit": "#01-21",
+  "dish": "Chendol and shaved ice",
+  "known": "Established local favourite",
+  "why": "Not new. It is here because it finishes the route.",
+  "about": "The \"power chendol\" has thick palm sugar, coconut milk and green jelly over ice. There are hot desserts too.",
+  "price": "Power chendol S$2.50, Gangster Ice S$3.50. From a directory updated in November 2026.",
+  "spend": "S$2.50 to S$3.50",
+  "hours": "12.30pm to 9.30pm. Closed Wednesday.",
+  "mrt": "None next door. Start from Queenstown and check your map",
+  "tip": "It opens after Woksta does, so have your pasta first.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One bowl each.",
+  "diet": "Contains coconut milk. I found no halal information.",
+  "trade": "Closed on Wednesday, when the rest of the weekday route still works.",
+  "certainty": "fair. Hours come from an April 2026 guide and prices from a directory",
+  "map": "https://www.google.com/maps/search/?api=1&query=Jin+Jin+Hot/Cold+Dessert+Singapore+150006",
+  "sources": [
+   [
+    "https://danielfooddiary.com/2026/04/02/abcbrickworks/",
+    "Daniel Food Diary: ABC Brickworks guide, 2026"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-abc-brickworks-market-food-centre/",
+    "Hawker directory: prices"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "omu-place": {
+  "name": "Omu Place",
+  "centre": "Hong Lim Market & Food Centre, Block 531A Upper Cross Street, level 2",
+  "unit": "#02-27",
+  "dish": "Japanese omelette rice and udon",
+  "known": "Opened June 2026, talked about in August and September",
+  "why": "HungryGoWhere wrote in September 2026 that it was all over social feeds. A SethLui TikTok about it showed 4,590 likes on a listing dated 21 September. I found less since then.",
+  "about": "Buttered rice under a soft omelette and brown sauce, from the team behind 2 Chefs Too Many. You can add a chicken or pork cutlet, or a beef hamburg.",
+  "price": "Original S$5.90, chicken cutlet S$8.90, pork cutlet S$9.90, wagyu hamburg S$11.90. Menu photographed late November 2026.",
+  "spend": "S$6 to S$12",
+  "hours": "Monday to Saturday, 10.30am to 3pm. Closed Sunday.",
+  "mrt": "Chinatown",
+  "tip": "Come at 10.30am. The office lunch crowd builds from about noon.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One plate for one person.",
+  "diet": "Not halal-certified. Pork and egg on the menu.",
+  "trade": "The plain version is a cheap lunch. Add the wagyu and you pay café prices to sit in a hawker centre.",
+  "certainty": "good. Three publications agree. The stall's Instagram has been quoted as closing at 3.30pm",
+  "map": "https://www.google.com/maps/search/?api=1&query=Omu+Place+Singapore+051531",
+  "sources": [
+   [
+    "https://eatbook.sg/omuplace-chinatown/",
+    "Eatbook, August 2026: unit, hours, prices"
+   ],
+   [
+    "https://hungrygowhere.com/food-news/omu-place-hong-lim-food-centre/",
+    "HungryGoWhere, September 2026"
+   ],
+   [
+    "https://makancents.com/stall/omu-place-house",
+    "MakanCents: menu photographed November 2026"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "outram-park": {
+  "name": "Outram Park Fried Kway Teow Mee",
+  "centre": "Hong Lim Market & Food Centre, Block 531A Upper Cross Street, level 2",
+  "unit": "#02-17",
+  "dish": "Char kway teow",
+  "known": "Established local favourite",
+  "why": "Not new. It holds a 2026 Bib Gourmand, the Michelin Guide's award for good food at a modest price.",
+  "about": "Flat rice noodles fried plate by plate with egg, cockles and dark sweet sauce.",
+  "price": "About S$6 to S$8. From a 2026 directory.",
+  "spend": "S$6 to S$8",
+  "hours": "Monday to Saturday, 6am to 3pm. Closed Sunday. One guide lists Monday as closed too.",
+  "mrt": "Chinatown",
+  "tip": "Go before 10.30am. Queues of 30 to 60 minutes are reported at busy times. If you don't eat cockles, say so when you order.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "A small plate is enough for two people who are also having other dishes.",
+  "diet": "Contains pork lard and cockles. Not halal-certified.",
+  "trade": "Rich and oily, so it's better shared.",
+  "certainty": "fair. Most sources agree on Monday to Saturday, but not all",
+  "map": "https://www.google.com/maps/search/?api=1&query=Outram+Park+Fried+Kway+Teow+Mee+Singapore+051531",
+  "sources": [
+   [
+    "https://www.shiokflavour.com/blog/what-to-eat-in-chinatown-singapore",
+    "Shiok Flavour, 2026: 2026 Bib Gourmand, days"
+   ],
+   [
+    "https://eatbook.sg/hong-lim-food/",
+    "Eatbook: unit, hours, not halal-certified"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-hong-lim-market-food-centre/",
+    "Hawker directory, 2026: prices and queue"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "warmhouse": {
+  "name": "Warmhouse Nasi Lemak",
+  "centre": "Chinatown Complex Food Centre, Block 335 Smith Street, level 2, blue zone",
+  "unit": "#02-223",
+  "dish": "Nasi lemak with Taiwanese popcorn chicken",
+  "known": "New: opened around October 2026",
+  "why": "Covered by three food publications in late October and November 2026, then named by a SethLui writer among the team's favourite stalls of the year on 19 December.",
+  "about": "Coconut rice from a Singaporean and Taiwanese couple. Set B swaps the usual wing for salt-and-pepper popcorn chicken, with a soft-centred egg and their own sambal.",
+  "price": "Set A with a chicken wing S$5, Set B with popcorn chicken S$5.50, up to S$6. Reported October to December 2026.",
+  "spend": "S$5 to S$6",
+  "hours": "10.30am to 2pm. Open Wednesday to Saturday in every source. They disagree about Monday and Tuesday. Closed Sunday.",
+  "mrt": "Chinatown",
+  "tip": "The centre is a maze. Look for the blue zone signs, then the unit number.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One set for one person.",
+  "diet": "Contains pork luncheon meat in Set A. I found no halal certification.",
+  "trade": "Only three and a half hours a day. One reviewer found the coconut flavour light.",
+  "certainty": "good for price and unit, uncertain for Monday and Tuesday",
+  "map": "https://www.google.com/maps/search/?api=1&query=Warmhouse+Nasi+Lemak+Singapore+050335",
+  "sources": [
+   [
+    "https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/",
+    "HungryGoWhere, 20 November 2026: Tuesday to Saturday"
+   ],
+   [
+    "https://danielfooddiary.com/2026/11/06/warmhousenasilemak/",
+    "Daniel Food Diary, 6 November 2026: Tuesday to Saturday"
+   ],
+   [
+    "https://sethlui.com/warmhouse-nasi-lemak-singapore/",
+    "SethLui, December 2026: Monday and Wednesday to Saturday"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hanbroth": {
+  "name": "HanBroth",
+  "centre": "Bukit Timah Interim Market & Food Centre, 2A Jalan Seh Chuan",
+  "unit": "#01-41",
+  "dish": "Busan-style pork and rice soup",
+  "known": "New: opened 7 November 2026",
+  "why": "The owner won MasterChef Singapore Season 2, which explains much of the early coverage. An independent blogger waited 40 minutes on a visit published 19 November 2026.",
+  "about": "A milky soup of pork bones and trotters, simmered for hours, with slices of pork, rice, kimchi and condiments you add yourself.",
+  "price": "Original S$9.90, seaweed or herbal S$11.90, pork bossam S$9.90. Reported November 2026.",
+  "spend": "S$10 to S$12",
+  "hours": "Daily, 11am to 2.30pm and 5.30pm to 8.30pm. One visitor was told 8pm.",
+  "mrt": "Beauty World, Exit B, about two minutes on foot",
+  "tip": "You get a buzzer, so order first and sit down.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One set for one person.",
+  "diet": "Pork. Not halal-certified.",
+  "trade": "Dear for a hawker stall, though the set includes rice and sides. The blogger called it comfort food, not fireworks.",
+  "certainty": "good. Closing time varies by source",
+  "map": "https://www.google.com/maps/search/?api=1&query=HanBroth+Singapore+599213",
+  "sources": [
+   [
+    "https://www.asiaone.com/lifestyle/hanbroth-busan-pork-soup-opening-masterchef-singapore-winner",
+    "AsiaOne, November 2026: opening date and prices"
+   ],
+   [
+    "https://www.samuelgoh.net/2026/11/19/hanbroth-review-masterchef-winners-busan-pork-soup-comfort-not-fireworks/",
+    "Samuel Goh, 19 November 2026: visit, wait, directions"
+   ],
+   [
+    "https://eatbook.sg/hanbroth-beauty-world/",
+    "Eatbook, December 2026: hours, not halal-certified"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hokkien-mee-club": {
+  "name": "The Hokkien Mee Club",
+  "centre": "Newton Food Centre, 500 Clemenceau Avenue North",
+  "unit": "#01-70",
+  "dish": "Hokkien mee in opeh leaf",
+  "known": "New: opened by early October 2026",
+  "why": "A second brand from the founder of Shiok Hokkien Mee. The owner told 8 Days that he sells about 300 plates a day, which is his own figure. Online comments were mixed.",
+  "about": "Wet-style Hokkien mee. The version to try comes wrapped in opeh, a palm leaf that gives a light woody smell. Leave it closed for five minutes.",
+  "price": "S$6.50, S$10 or S$15. With opeh leaf S$9.50 or S$15. Reported October to December 2026.",
+  "spend": "S$7 to S$10",
+  "hours": "Wednesday to Sunday, 5.30pm to 11.30pm. One source also lists Tuesday. Closed Monday.",
+  "mrt": "Newton",
+  "tip": "Order at the stall yourself. You can sit at any table in the centre.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "The S$10 plate can be shared by two people having other dishes.",
+  "diet": "Contains pork and prawns. I found no halal certification.",
+  "trade": "Newton is busy with visitors and costs more than most centres. The same founder's older stall is at Golden Mile.",
+  "certainty": "good for price, fair for days",
+  "map": "https://www.google.com/maps/search/?api=1&query=The+Hokkien+Mee+Club+Singapore+229495",
+  "sources": [
+   [
+    "https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/",
+    "Daniel Food Diary, 7 October 2026"
+   ],
+   [
+    "https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/",
+    "SethLui, 19 December 2026: unit, hours, prices"
+   ],
+   [
+    "https://topinasia.com/shiok-hokkien-mee-chain-boss-27-opens-fancier-hokkien-mee-club-at-newton-eyes-michelin-star/",
+    "8 Days report, copied by Top In Asia, October 2026"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "casa-osteria": {
+  "name": "Casa Osteria",
+  "centre": "Chomp Chomp Food Centre, 20 Kensington Park Road",
+  "unit": "#01-08",
+  "dish": "Pasta cooked to order",
+  "known": "Opened August 2026, recently gaining attention",
+  "why": "The Straits Times food team named it best new hawker stall in its round-up of 2026, published in mid-December.",
+  "about": "Two friends who moved from home-based orders to a stall. You can build your own pasta or choose a sauce such as pesto, carbonara or chilli crab.",
+  "price": "Build your own from S$6.90. Chilli crab S$12.90, pesto or carbonara S$13.90. Reported October to December 2026.",
+  "spend": "S$7 to S$14",
+  "hours": "4pm to 10pm, and to 11.30pm on Friday and Saturday. Closed Monday. One review says Sunday too.",
+  "mrt": "Serangoon, then a bus to Serangoon Gardens",
+  "tip": "Go early in the evening. Chomp Chomp fills up at dinner.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "One plate for one person.",
+  "diet": "I found no halal information. The carbonara may contain pork, so ask.",
+  "trade": "No MRT within an easy walk, and the signature sauces cost twice a normal hawker plate.",
+  "certainty": "good for price, fair for Sunday",
+  "map": "https://www.google.com/maps/search/?api=1&query=Casa+Osteria+Singapore+557269",
+  "sources": [
+   [
+    "https://sg.news.yahoo.com/st-food-team-best-food-001000573.html",
+    "The Straits Times food team, December 2026 (via Yahoo)"
+   ],
+   [
+    "https://hungrygowhere.com/critics-reviews/casa-osteria-pasta-chomp-chomp/",
+    "HungryGoWhere, October 2026: review and prices"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hokkien-fried-prawn-mee": {
+  "name": "Hokkien Fried Prawn Mee",
+  "centre": "Toa Payoh Lorong 8 Market and Food Centre, Block 210 Lorong 8",
+  "unit": "#01-19",
+  "dish": "Fried Hokkien prawn mee",
+  "known": "New: opened around December 2026",
+  "why": "Reviewed by SethLui on 14 December 2026 and picked by its founder as his stall of the year. That is one publication, so treat it as a tip and not a trend.",
+  "about": "A wet-style plate of yellow noodles and thin bee hoon with prawns, squid, pork belly and lard. A couple who used to sell curry rice run it.",
+  "price": "S$5, S$8 or S$10. Reported December 2026.",
+  "spend": "S$5 to S$8",
+  "hours": "Wednesday to Monday, 10am to 7pm. Closed Tuesday.",
+  "mrt": "Braddell, about eleven minutes on foot",
+  "tip": "It's the fourth Hokkien mee stall in this centre, so read the unit number.",
+  "payment": "Not confirmed. I couldn't find how you can pay",
+  "portion": "S$8 to share, or S$5 for one.",
+  "diet": "Contains pork lard. I found no halal certification.",
+  "trade": "Weeks old, with one review. The reviewer found the noodles a little soft.",
+  "certainty": "fair. One publication only",
+  "map": "https://www.google.com/maps/search/?api=1&query=Hokkien+Fried+Prawn+Mee+Singapore+310210",
+  "sources": [
+   [
+    "https://sethlui.com/hokkien-fried-prawn-mee-toa-payoh-singapore-dec-2026/",
+    "SethLui, 14 December 2026: review"
+   ],
+   [
+    "https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/",
+    "SethLui, 19 December 2026: hours and prices"
+   ]
+  ],
+  "checked": "2026-12-29"
  }
 }

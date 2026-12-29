@@ -36,6 +36,21 @@ Status: published. Checked: 2026-12-27 by Claude, against the pages listed in ch
 | HDB quota for whole flats and six-month minimum | confirmed | https://www.hdb.gov.sg/business-partners/estate-agents-and-salespersons/guide-for-estate-agents-renting-a-flat/regulations | Checked 26 Dec 2026 |
 | How to compare areas | estimate | - | Practical suggestions |
 
+## Hawker stalls people are talking about in Singapore, December 2026
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| HanBroth: unit, price, days and why it is listed | confirmed | https://www.asiaone.com/lifestyle/hanbroth-busan-pork-soup-opening-masterchef-singapore-winner | good. Closing time varies by source. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Casa Osteria: unit, price, days and why it is listed | confirmed | https://sg.news.yahoo.com/st-food-team-best-food-001000573.html | good for price, fair for Sunday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| The Hokkien Mee Club: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/ | good for price, fair for days. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Hokkien Fried Prawn Mee: unit, price, days and why it is listed | estimate | https://sethlui.com/hokkien-fried-prawn-mee-toa-payoh-singapore-dec-2026/ | fair. One publication only. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Hawkers' Street at Kallang Wave Mall: opening date, hours, halal-certified stalls | confirmed | https://sethlui.com/hawkers-street-opens-kallang-singapore-dec-2026/ | Written before it opened |
+
 ## Your first 30 days in Singapore
 
 Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
@@ -68,6 +83,28 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 | Polyclinic and library planned to move to Lorong 6 | confirmed | https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/kim_keat_crest.pdf | HDB brochure, February 2026. No moving date given there |
 | Spending per person on each route | estimate | - | Added up from the listed prices |
 | Which stalls to include | estimate | - | My selection from published sources, not from a tasting visit |
+
+## What to eat around Queenstown and Alexandra on a weekday
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Curry Popo: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/08/20/currypopo/ | fair. Prices agree. The hours come from one review in August. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Jin Jin Hot/Cold Dessert: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/04/02/abcbrickworks/ | fair. Hours come from an April 2026 guide and prices from a directory. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+
+## What to eat in Chinatown at lunch: Hong Lim and Chinatown Complex
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Outram Park Fried Kway Teow Mee: unit, price, days and why it is listed | estimate | https://www.shiokflavour.com/blog/what-to-eat-in-chinatown-singapore | fair. Most sources agree on Monday to Saturday, but not all. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Omu Place: unit, price, days and why it is listed | confirmed | https://eatbook.sg/omuplace-chinatown/ | good. Three publications agree. The stall's Instagram has been quoted as closing at 3.30pm. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Distance between the two centres, about 400 metres in a straight line | estimate | - | Worked out from the map positions of two photos |
 
 ## Can I change jobs before or during a PR application?
 

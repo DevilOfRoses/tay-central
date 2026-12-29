@@ -1,76 +1,4 @@
 {
- "daily": {
-  "name": "Everyday life",
-  "nav": "Everyday life",
-  "folder": "everyday-life",
-  "description": "Choosing an area, seeing a doctor, banking and hiring help at home.",
-  "search_description": "Everyday life in Singapore for newcomers: choosing a neighbourhood, seeing a doctor, opening a bank account and hiring a helper.",
-  "enquiry_topic": "Everyday life",
-  "ask_heading": "Still settling in?",
-  "ask_prompt": "Tell me what you're stuck on. One line is enough.",
-  "tool": "",
-  "journey": "live",
-  "cta": "Ask about settling in",
-  "question": "I have a question about settling in."
- },
- "food": {
-  "name": "Local finds",
-  "nav": "Local finds",
-  "folder": "local-finds",
-  "description": "Hawker dishes and stalls worth a trip, with unit numbers, prices and opening days.",
-  "search_description": "Hawker food and neighbourhood guides for people living in Singapore: what to order, which stall, the unit number, price and opening days.",
-  "enquiry_topic": "Food and neighbourhoods",
-  "ask_heading": "New to Singapore?",
-  "ask_prompt": "If you're stuck on something about settling in, you can ask me.",
-  "tool": "",
-  "journey": "live",
-  "cta": "Message Marcus on WhatsApp",
-  "question": "I'm new here. Could I ask you something about settling in?",
-  "ask_style": "light"
- },
- "working": {
-  "name": "Working in Singapore",
-  "nav": "Working",
-  "folder": "working-in-singapore",
-  "description": "How the two main work passes differ, how to change jobs safely, and what to do in your first month.",
-  "search_description": "Working in Singapore as a foreigner: how the Employment Pass and S Pass differ, changing jobs safely, and what to do in your first 30 days.",
-  "enquiry_topic": "Working in Singapore",
-  "ask_heading": "Not sure what your next step is?",
-  "ask_prompt": "Tell me what's changing. We can work out what to check first.",
-  "tool": "",
-  "journey": "move",
-  "cta": "Ask about your job or pass",
-  "question": "I have a question about working in Singapore."
- },
- "living": {
-  "name": "Living costs & housing",
-  "nav": "Costs & housing",
-  "folder": "living-costs-housing",
-  "description": "What a salary leaves you after rent, food, school and tax, and how renting works.",
-  "search_description": "What life in Singapore costs: salary needed, example budgets for one person, couples and families, and how renting an HDB flat works.",
-  "enquiry_topic": "Living costs and housing",
-  "ask_heading": "Want me to look at your numbers?",
-  "ask_prompt": "Tell me what you're weighing up. You choose which numbers to share.",
-  "tool": "budget",
-  "journey": "move",
-  "cta": "Ask about costs and housing",
-  "question": "I have a question about costs and housing."
- },
- "family": {
-  "name": "Family & education",
-  "nav": "Family & schools",
-  "folder": "family-education",
-  "description": "Who can join you, what schools cost, and what National Service means for sons.",
-  "search_description": "Moving to Singapore with family: passes for your spouse and children, local and international schools, and National Service for sons.",
-  "enquiry_topic": "Family and education",
-  "ask_heading": "Moving with family?",
-  "ask_prompt": "Tell me what you're deciding first: passes, schools or timing.",
-  "tool": "",
-  "journey": "move",
-  "cta": "Discuss your family's plans",
-  "question": "I have a question about moving with my family.",
-  "help_link": true
- },
  "pr": {
   "name": "PR & citizenship",
   "nav": "PR & citizenship",
@@ -84,6 +12,98 @@
   "journey": "pr",
   "cta": "Discuss your PR plans",
   "question": "I have a question about PR or citizenship.",
-  "help_link": true
+  "help_link": true,
+  "contact": "service"
+ },
+ "daily": {
+  "name": "Everyday life",
+  "nav": "Everyday life",
+  "folder": "everyday-life",
+  "description": "Choosing an area, seeing a doctor, banking and hiring help at home.",
+  "search_description": "Everyday life in Singapore for newcomers: choosing a neighbourhood, seeing a doctor, opening a bank account and hiring a helper.",
+  "enquiry_topic": "Everyday life",
+  "tool": "",
+  "journey": "live",
+  "contact": "browse",
+  "browse": {
+   "heading": "More on daily life here",
+   "text": "Healthcare, banking, help at home and where to live.",
+   "guide": "live",
+   "label": "Explore settling-in guides"
+  },
+  "pr_line": false
+ },
+ "food": {
+  "name": "Local Finds",
+  "nav": "Local Finds",
+  "folder": "local-finds",
+  "description": "Hawker dishes and stalls worth a trip, with unit numbers, prices and opening days.",
+  "search_description": "Hawker food and neighbourhood guides for people living in Singapore: what to order, which stall, the unit number, price and opening days.",
+  "enquiry_topic": "Food and neighbourhoods",
+  "tool": "",
+  "journey": "live",
+  "contact": "browse",
+  "browse": {
+   "heading": "Like the area?",
+   "text": "See what a flat costs in 13 HDB towns.",
+   "guide": "choosing-a-neighbourhood",
+   "label": "Compare neighbourhoods"
+  },
+  "pr_line": false
+ },
+ "living": {
+  "name": "Living costs & housing",
+  "nav": "Costs & housing",
+  "folder": "living-costs-housing",
+  "description": "What a salary leaves you after rent, food, school and tax, and how renting works.",
+  "search_description": "What life in Singapore costs: salary needed, example budgets for one person, couples and families, and how renting an HDB flat works.",
+  "enquiry_topic": "Living costs and housing",
+  "tool": "budget",
+  "journey": "move",
+  "contact": "browse",
+  "browse": {
+   "heading": "Still choosing where to live?",
+   "text": "Rents, commutes and trade-offs in 13 HDB towns.",
+   "guide": "choosing-a-neighbourhood",
+   "label": "Compare neighbourhoods"
+  },
+  "pr_line": true
+ },
+ "family": {
+  "name": "Family & education",
+  "nav": "Family & schools",
+  "folder": "family-education",
+  "description": "Who can join you, what schools cost, and what National Service means for sons.",
+  "search_description": "Moving to Singapore with family: passes for your spouse and children, local and international schools, and National Service for sons.",
+  "enquiry_topic": "Family and education",
+  "tool": "",
+  "journey": "move",
+  "help_link": true,
+  "contact": "browse",
+  "browse": {
+   "heading": "The rest of the move",
+   "text": "Salary, passes, housing and your first month, in order.",
+   "guide": "move",
+   "label": "Explore moving guides"
+  },
+  "pr_line": true
+ },
+ "working": {
+  "name": "Working in Singapore",
+  "nav": "Working",
+  "folder": "working-in-singapore",
+  "description": "How the two main work passes differ, how to change jobs safely, and what to do in your first month.",
+  "search_description": "Working in Singapore as a foreigner: how the Employment Pass and S Pass differ, changing jobs safely, and what to do in your first 30 days.",
+  "enquiry_topic": "Working in Singapore",
+  "tool": "",
+  "journey": "move",
+  "contact": "browse",
+  "browse": {
+   "heading": "The rest of the move",
+   "text": "Salary, passes, housing and your first month, in order.",
+   "guide": "move",
+   "label": "Explore moving guides"
+  },
+  "pr_line": true
  }
 }

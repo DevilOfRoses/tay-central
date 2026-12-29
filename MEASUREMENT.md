@@ -38,8 +38,8 @@ Then submit `https://taycentral.com/sitemap.xml` under Sitemaps. A sitemap does 
 | `page` | Where it happened |
 | `landing` | The first page opened in that browser tab |
 | `article` | The guide being read, or the last one read in that tab, or `none` |
-| `place` | `homepage top`, `homepage about`, `journey page`, `topic page`, `opening answer`, `beside guide`, `end of guide`, `phone button`, `service page top`, `service page side`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
-| `subject` | What the button is about: `PR or citizenship`, `everyday`, or `open` for general buttons on the homepage, service, About and Contact pages. It describes the button, not the person |
+| `place` | `homepage top`, `homepage about`, `topic page`, `PR line`, `opening answer`, `beside guide`, `end of guide`, `phone button`, `service page top`, `service page side`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
+| `subject` | `PR or citizenship` on PR pages, the checklist and the quiet PR line on other guides, or `open` for buttons on the homepage, service, About and Contact pages. It describes the button, not the person |
 | `tool` | Which tool |
 | `topic` | The choice made in the contact form's list |
 
@@ -61,13 +61,13 @@ Plausible can't see steps 3 to 5, and the site never tries to link a tap to a pe
 
 | Kind | Example | Counts towards PR results? |
 |---|---|---|
-| Everyday | Rent, food, schools, a job offer | No. Useful, but keep it separate |
+| Everyday | Rent, food, schools, a job offer. The site no longer invites these, so expect fewer | No. Keep it separate |
 | PR or citizenship, just asking | "How long does it take?" | Not yet |
 | PR or citizenship, qualified | A real situation of their own, and they want to talk about it | Yes |
 
 Suggested meaning of "qualified", for you to change: the person wrote about their own or their family's PR or citizenship plans, holds a pass or status that ICA has a category for, and agreed to a conversation. It doesn't mean they'd be approved.
 
-**You can sort messages without any statistics account.** The opening message names the guide, such as `I was reading "PR rejected before?"`. Messages from the homepage, service, About and Contact pages say `I found Tay Central`. People can change or delete that line, so ask how they found you when it's missing.
+**You can sort messages without any statistics account.** The opening message names the guide, such as `I was reading "PR rejected before?"`. Messages from the homepage, service, About and Contact pages say `I found Tay Central`. The quiet PR line on other guides names that guide too, so a message can mention a housing guide and still be about PR. People can change or delete that line, so ask how they found you when it's missing.
 
 Keep NRIC, FIN, passport numbers and documents out of the tracker.
 

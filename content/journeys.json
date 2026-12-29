@@ -1,121 +1,4 @@
 {
- "move": {
-  "name": "Moving to Singapore",
-  "nav": "Moving here",
-  "folder": "moving-to-singapore",
-  "line": "The offer, your family, a home and your first month.",
-  "short": "Work through these in order. The first two decide whether the move makes sense, so read them before you sign anything.",
-  "search_description": "Moving to Singapore for work, in order: check the salary and pass, plan for your family, choose a home and get through your first month.",
-  "home": [
-   "salary-needed",
-   "bring-family",
-   "rent-hdb-foreigner"
-  ],
-  "topics": [
-   "working",
-   "living",
-   "family"
-  ],
-  "question": "I'm planning a move to Singapore. What should I sort out first?",
-  "stages": [
-   {
-    "name": "Before you accept the job",
-    "text": "Is the salary enough, and does it fit the pass?",
-    "guides": [
-     "salary-needed",
-     "is-6000-enough",
-     "ep-vs-s-pass"
-    ]
-   },
-   {
-    "name": "If your family is coming",
-    "text": "Passes, one income and school places.",
-    "guides": [
-     "bring-family",
-     "6000-family-of-three",
-     "local-vs-international-school"
-    ]
-   },
-   {
-    "name": "Find a home",
-    "text": "Choose the area first, then check the rental rules.",
-    "guides": [
-     "choosing-a-neighbourhood",
-     "rent-hdb-foreigner"
-    ]
-   },
-   {
-    "name": "Your first month",
-    "text": "Three deadlines, then the small things.",
-    "guides": [
-     "first-30-days",
-     "open-bank-account"
-    ]
-   }
-  ],
-  "ask_heading": "Planning the move?",
-  "ask_prompt": "Tell me where you are with the move. We can work out what to sort out first.",
-  "cta": "Discuss your move",
-  "image": "bus-street"
- },
- "live": {
-  "name": "Living in Singapore",
-  "nav": "Living here",
-  "folder": "living-in-singapore",
-  "line": "Food, healthcare, help at home and what it all costs.",
-  "short": "For people who already live here. Pick what you need this week.",
-  "search_description": "Living in Singapore as a foreigner: hawker food and neighbourhoods, seeing a doctor, hiring a helper, monthly costs, schools and changing jobs.",
-  "home": [
-   "hawker-food",
-   "seeing-a-doctor",
-   "changing-jobs"
-  ],
-  "topics": [
-   "daily",
-   "food",
-   "living"
-  ],
-  "question": "I live in Singapore and have a question about settling in.",
-  "stages": [
-   {
-    "name": "Eat and explore",
-    "text": "What to order, and where to go on which day.",
-    "guides": [
-     "hawker-food",
-     "what-to-eat-toa-payoh",
-     "choosing-a-neighbourhood"
-    ]
-   },
-   {
-    "name": "Health and help at home",
-    "text": "Sort these out before you need them.",
-    "guides": [
-     "seeing-a-doctor",
-     "hire-a-helper"
-    ]
-   },
-   {
-    "name": "Money",
-    "text": "See where your salary goes each month.",
-    "guides": [
-     "singapore-monthly-budget",
-     "open-bank-account"
-    ]
-   },
-   {
-    "name": "When things change",
-    "text": "A new job, or a child starting school.",
-    "guides": [
-     "changing-jobs",
-     "local-vs-international-school"
-    ]
-   }
-  ],
-  "ask_heading": "Stuck on something here?",
-  "ask_prompt": "Tell me what you're trying to sort out. If an official page already answers it, I'll point you there.",
-  "cta": "Ask about life here",
-  "image": "kaya-breakfast"
- },
  "pr": {
   "name": "PR & citizenship",
   "nav": "PR & citizenship",
@@ -184,6 +67,135 @@
   "ask_heading": "Want to talk through your own case?",
   "ask_prompt": "One line about where things stand is enough. We'll go through your situation and work out what to do next.",
   "cta": "Discuss your PR plans",
-  "image": "dragon-playground"
+  "image": "dragon-playground",
+  "contact": "service"
+ },
+ "live": {
+  "name": "Living in Singapore",
+  "nav": "Living here",
+  "folder": "living-in-singapore",
+  "line": "Food, healthcare, help at home and what it all costs.",
+  "short": "For people who already live here. Pick what you need this week.",
+  "search_description": "Living in Singapore as a foreigner: hawker food and neighbourhoods, seeing a doctor, hiring a helper, monthly costs, schools and changing jobs.",
+  "home": [
+   "hawker-food",
+   "seeing-a-doctor",
+   "changing-jobs"
+  ],
+  "topics": [
+   "daily",
+   "food",
+   "living"
+  ],
+  "stages": [
+   {
+    "name": "Eat and explore",
+    "text": "What to order, and where to go on which day.",
+    "guides": [
+     "hawker-food",
+     "what-to-eat-toa-payoh",
+     "food-spots-december-2026",
+     "what-to-eat-queenstown-alexandra",
+     "what-to-eat-chinatown-hong-lim",
+     "choosing-a-neighbourhood"
+    ]
+   },
+   {
+    "name": "Health and help at home",
+    "text": "Sort these out before you need them.",
+    "guides": [
+     "seeing-a-doctor",
+     "hire-a-helper"
+    ]
+   },
+   {
+    "name": "Money",
+    "text": "See where your salary goes each month.",
+    "guides": [
+     "singapore-monthly-budget",
+     "open-bank-account"
+    ]
+   },
+   {
+    "name": "When things change",
+    "text": "A new job, or a child starting school.",
+    "guides": [
+     "changing-jobs",
+     "local-vs-international-school"
+    ]
+   }
+  ],
+  "image": "kaya-breakfast",
+  "contact": "browse",
+  "browse": {
+   "heading": "Looking for somewhere to eat?",
+   "text": "Stalls, routes and opening days, checked and dated.",
+   "guide": "food",
+   "label": "Explore Local Finds"
+  },
+  "pr_line": true
+ },
+ "move": {
+  "name": "Moving to Singapore",
+  "nav": "Moving here",
+  "folder": "moving-to-singapore",
+  "line": "The offer, your family, a home and your first month.",
+  "short": "Work through these in order. The first two decide whether the move makes sense, so read them before you sign anything.",
+  "search_description": "Moving to Singapore for work, in order: check the salary and pass, plan for your family, choose a home and get through your first month.",
+  "home": [
+   "salary-needed",
+   "bring-family",
+   "rent-hdb-foreigner"
+  ],
+  "topics": [
+   "working",
+   "living",
+   "family"
+  ],
+  "stages": [
+   {
+    "name": "Before you accept the job",
+    "text": "Is the salary enough, and does it fit the pass?",
+    "guides": [
+     "salary-needed",
+     "is-6000-enough",
+     "ep-vs-s-pass"
+    ]
+   },
+   {
+    "name": "If your family is coming",
+    "text": "Passes, one income and school places.",
+    "guides": [
+     "bring-family",
+     "6000-family-of-three",
+     "local-vs-international-school"
+    ]
+   },
+   {
+    "name": "Find a home",
+    "text": "Choose the area first, then check the rental rules.",
+    "guides": [
+     "choosing-a-neighbourhood",
+     "rent-hdb-foreigner"
+    ]
+   },
+   {
+    "name": "Your first month",
+    "text": "Three deadlines, then the small things.",
+    "guides": [
+     "first-30-days",
+     "open-bank-account"
+    ]
+   }
+  ],
+  "image": "bus-street",
+  "contact": "browse",
+  "browse": {
+   "heading": "Already have the job?",
+   "text": "Compare 13 HDB towns by rent and commute.",
+   "guide": "choosing-a-neighbourhood",
+   "label": "Compare neighbourhoods"
+  },
+  "pr_line": true
  }
 }

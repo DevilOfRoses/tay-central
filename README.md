@@ -20,7 +20,7 @@ Create one file, `content/en/my-article.html`. Nothing else needs editing.
     <h2>First heading</h2>
     <p>Text. Link to another guide with <a href="@bring-family">this</a>.</p>
 
-Topics: `daily`, `food`, `working`, `living`, `family`, `pr`. Also add the file name to a stage in `content/journeys.json`; the tests fail if a guide belongs to no journey.
+Topics: `pr`, `daily`, `food`, `living`, `family`, `working`. Also add the file name to a stage in `content/journeys.json`; the tests fail if a guide belongs to no journey.
 Optional: `read_next` ({"guide", "why"}), `related` (list), `question` (the editable line in the WhatsApp message), `scope` (who the guide is for), `cta`, `order`, `featured` (1 is the homepage's green panel, 2 the large link, 3 and 4 the list), `keywords`. Without them, the site picks guides from the same topic and writes a message using the title.
 
 ## Article states
@@ -39,7 +39,7 @@ After you have read a reviewed article yourself:
 ## Settings
 - **config.json**: domain, WhatsApp, email, form service, analytics, photo, languages.
 - **content/journeys.json**: the three journeys: menu label, homepage links, stages and contact wording.
-- **content/topics.json**: topic names, which journey each belongs to, search descriptions, and the default button and question for its guides. `"ask_style": "light"` gives a topic a text link instead of a button and no phone bar.
+- **content/topics.json**: topic names, which journey each belongs to, search descriptions, and what its guides offer. `"contact": "service"` gives WhatsApp buttons and needs `ask_heading`, `ask_prompt`, `cta` and `question`. `"contact": "browse"` gives a link to another page (`browse`) and, with `"pr_line": true`, one quiet line about PR. Use `service` only for something you offer today. A single guide can override its topic with its own `"contact"`.
 - **content/common-claims.json**: the three claims on the About page.
 - **budget.json**: every budget figure and tax rate. The homepage, article table and calculator all use it.
 - **Photo**: put a JPG, PNG or WebP in `images/` and set `"photo"`. `"photo_small"` is an optional close-up square for the box at the end of each guide.
@@ -74,7 +74,9 @@ This folder lives in a public GitHub repository, so never save private files, cl
 
 - Stall details live in `content/stalls.json`. Put `{{stall:its-key}}` in an article to show one. Every field is required; write "I couldn't find ..." rather than guessing. After 120 days the build reminds you to check a stall again.
 - Never write that Marcus visited or tasted something unless he has said so.
-- Food guides use an `action` (a link to a useful next page) instead of the WhatsApp button.
+- Guides outside PR use an `action` (a link to a useful next page) instead of the WhatsApp button. Without one they use the topic's `browse` link.
+- `"review_due": "2027-01-29"` in a guide makes the build remind you when that day comes. It changes no date on the site.
+- Optional stall details: `why` (dated evidence), `mrt`, `spend` and `trade`. In `known`, say plainly whether a stall is new, gaining attention or long established.
 - Closing dates live in `content/centres.json`. `{{closures:toa-payoh-west}}` shows the ones still to come. Past ones drop off by themselves.
 - Photos: see "Photos, drawings and video" below.
 - See `NEIGHBOURHOOD-GUIDE.md` before starting a new area.

@@ -349,5 +349,67 @@
   "licence_url": "",
   "taken": "",
   "permission": false
+ },
+ "hong-lim": {
+  "file": "images/photos/hong-lim.jpg",
+  "alt": "A two-storey hawker centre at night with a lit sign reading Hong Lim Market & Food Centre, and most stalls shut.",
+  "caption": "Hong Lim after hours, with most stalls shut. Come for breakfast or lunch.",
+  "by": "Kbseah",
+  "source": "https://commons.wikimedia.org/wiki/File:Hong_Lim_Market_and_Food_Centre,_entrance.jpg",
+  "taken": "2025-09-12",
+  "copy": "Browser capture of part of the original, 1342 x 895",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "permission": true,
+  "sizes": [
+   480,
+   800,
+   1200
+  ],
+  "fallback": 800
+ },
+ "ceylonese-affair-dish": {
+  "file": "",
+  "need": "At The Ceylonese Affair: a fried chicken briyani, and an egg appam if they have it"
+ },
+ "woksta-dish": {
+  "file": "",
+  "need": "At Woksta: any one of the three pastas"
+ },
+ "curry-popo-dish": {
+  "file": "",
+  "need": "At Curry Popo: curry chicken with yellow noodles or bread"
+ },
+ "omu-place-dish": {
+  "file": "",
+  "need": "At Omu Place: an omu rice, cut open"
+ },
+ "warmhouse-dish": {
+  "file": "",
+  "need": "At Warmhouse: Set B with popcorn chicken"
+ },
+ "hanbroth-dish": {
+  "file": "",
+  "need": "At HanBroth: the original pork soup set"
+ },
+ "hokkien-mee-club-dish": {
+  "file": "",
+  "need": "At The Hokkien Mee Club: the opeh leaf parcel, opened"
+ },
+ "casa-osteria-dish": {
+  "file": "",
+  "need": "At Casa Osteria: a pasta on its tray"
+ },
+ "hokkien-fried-prawn-mee-dish": {
+  "file": "",
+  "need": "At Hokkien Fried Prawn Mee, Lorong 8: the S$8 plate"
+ },
+ "mei-ling-hall": {
+  "file": "",
+  "need": "Mei Ling Market & Food Centre, level 2, with the stall signs"
+ },
+ "abc-hall": {
+  "file": "",
+  "need": "ABC Brickworks from the entrance nearest Woksta"
  }
 }

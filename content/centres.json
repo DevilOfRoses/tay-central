@@ -28,5 +28,116 @@
    "Numbers.sg, from NEA's dataset"
   ],
   "checked": "2026-12-29"
+ },
+ "hong-lim": {
+  "name": "Hong Lim Market and Food Centre",
+  "closures": [
+   {
+    "from": "2027-01-04",
+    "to": "2027-01-05",
+    "why": "cleaning"
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "chinatown-complex": {
+  "name": "Chinatown Complex",
+  "closures": [
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "mei-ling": {
+  "name": "Mei Ling Market and Food Centre",
+  "closures": [
+   {
+    "from": "2027-02-22",
+    "to": "2027-02-22",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "abc-brickworks": {
+  "name": "ABC Brickworks Market and Food Centre",
+  "closures": [
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "alexandra-village": {
+  "name": "Alexandra Village Food Centre",
+  "closures": [
+   {
+    "from": "2027-03-15",
+    "to": "2027-03-15",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "newton": {
+  "name": "Newton Food Centre",
+  "closures": [
+   {
+    "from": "2027-03-08",
+    "to": "2027-03-08",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "chomp-chomp": {
+  "name": "Chomp Chomp Food Centre",
+  "closures": [
+   {
+    "from": "2027-03-29",
+    "to": "2027-03-29",
+    "why": "cleaning",
+    "last_day_unknown": true
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
  }
 }
