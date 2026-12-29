@@ -38,7 +38,7 @@ Status: published. Checked: 2026-12-27 by Claude, against the pages listed in ch
 
 ## How to read a Singapore job offer before you sign
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## MRT and bus fares, and how to work out your real commute
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## Hawker stalls people are talking about in Singapore, December 2026
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## Singapore know-how: addresses, takeaway and sharing a block
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 
 ## What to eat around Queenstown and Alexandra on a weekday
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -147,7 +147,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## What to eat in Chinatown at lunch: Hong Lim and Chinatown Complex
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -274,7 +274,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## Free and cheap family weekends in Singapore
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -301,7 +301,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## Childcare and preschool in Singapore if your child is not a citizen
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -401,7 +401,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## PR approved? What to do next
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -418,7 +418,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## How CPF changes your take-home pay after PR
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -432,7 +432,7 @@ Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks
 
 ## Singapore citizenship: who can apply and what happens
 
-Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|

@@ -47,6 +47,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/hokkien-mee-800.webp
   Cache-Control: public, max-age=31536000, immutable
+/assets/hong-lim-1200.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hong-lim-480.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hong-lim-800.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hong-lim-800.webp
+  Cache-Control: public, max-age=31536000, immutable
 /assets/kaya-breakfast-1200.webp
   Cache-Control: public, max-age=31536000, immutable
 /assets/kaya-breakfast-480.webp
