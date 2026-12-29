@@ -9,8 +9,8 @@
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -24,8 +24,8 @@
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -39,8 +39,8 @@
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -49,14 +49,13 @@
   "closures": [
    {
     "from": "2027-03-29",
-    "to": "2027-03-29",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "to": "2027-03-31",
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -65,14 +64,13 @@
   "closures": [
    {
     "from": "2027-02-22",
-    "to": "2027-02-22",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "to": "2027-02-23",
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -81,14 +79,13 @@
   "closures": [
    {
     "from": "2027-03-29",
-    "to": "2027-03-29",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "to": "2027-03-30",
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -97,14 +94,13 @@
   "closures": [
    {
     "from": "2027-03-15",
-    "to": "2027-03-15",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "to": "2027-03-16",
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -113,14 +109,13 @@
   "closures": [
    {
     "from": "2027-03-08",
-    "to": "2027-03-08",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "to": "2027-03-09",
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  },
@@ -130,13 +125,12 @@
    {
     "from": "2027-03-29",
     "to": "2027-03-29",
-    "why": "cleaning",
-    "last_day_unknown": true
+    "why": "cleaning"
    }
   ],
   "source": [
-   "https://numbers.sg/singapore/hawker-centre-cleaning/",
-   "Numbers.sg, from NEA's dataset"
+   "https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view",
+   "NEA: hawker centre closing dates, on data.gov.sg"
   ],
   "checked": "2026-12-29"
  }

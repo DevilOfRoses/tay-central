@@ -27,14 +27,17 @@ Optional: `read_next` ({"guide", "why"}), `related` (list), `question` (the edit
 | State | Needs | Where it shows |
 |---|---|---|
 | draft | title, description, topic, short | Private preview only |
-| draft with `hold` | a list of open questions. It cannot move on until the list is settled and removed | Private preview only, with the questions shown |
+| draft, held | `hold`: open questions that affect the guide's advice. It cannot move on until they are settled and removed | Private preview only, with the questions shown |
+| draft, ready | `checks`, a `reviewed` date and no `hold`. `decide` lists what only the owner can judge | Private preview only, with those points shown |
 | reviewed | sources, `reviewed` date, `reviewed_by`, and a `checks` list | Preview and staging build |
 | published | all of that, plus a publish date | The only state on the live site |
 
 Each check is `{"claim", "result", "source", "note"}`. Result is `confirmed`, `market data` or `estimate`. Anything else stops the build. `VERIFICATION.md` is made from these.
 
-After you have read a reviewed article yourself:
-`python3 build.py publish my-article --approved-by "Your Name"`, or `publish all --approved-by "Your Name"`. Use only the name of the person who read it.
+`python3 build.py check` shows which drafts are held and which are ready.
+
+After you have read a ready or reviewed article yourself:
+`python3 build.py publish my-article --approved-by "Your Name"`, or `publish all --approved-by "Your Name"` for every reviewed one. Drafts are always published by name. Use only the name of the person who read it.
 
 ## Settings
 - **config.json**: domain, WhatsApp, email, form service, analytics, photo, languages.

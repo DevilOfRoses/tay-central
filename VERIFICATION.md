@@ -38,7 +38,7 @@ Status: published. Checked: 2026-12-27 by Claude, against the pages listed in ch
 
 ## How to read a Singapore job offer before you sign
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -47,14 +47,14 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | List of terms | confirmed | https://www.mom.gov.sg/employment-practices/contract-of-service/key-employment-terms | Page opened 29 Dec 2026 |
 | Payslip with payment or within three working days, and what it lists | confirmed | https://www.mom.gov.sg/employment-practices/salary/itemised-payslips | Page opened 29 Dec 2026 |
 | CPF is payable for citizens and PRs | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | Page opened 29 Dec 2026 |
-| S$6,000 fixed salary to bring family | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | Checked for the bring-family guide on 26 Dec 2026, not reopened |
+| S$6,000 fixed salary to bring family | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | Page opened 29 Dec 2026 |
 | 1799 ScamShield helpline, 24 hours | confirmed | https://www.scamshield.gov.sg/ | Page opened 29 Dec 2026 |
 | Both offers and the S$7,000 package | estimate | - | - |
 | Questions for HR and warning signs | estimate | - | - |
 
 ## MRT and bus fares, and how to work out your real commute
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -66,28 +66,29 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Cards accepted, same card or phone, S$0.60 foreign card fee | confirmed | https://simplygo.com.sg/faqs/cards-and-charms/simplygo/contactless-bank-cards/ | Page opened 29 Dec 2026 |
 | No food, drink or gum on trains or in stations, except where a place is set aside for it | confirmed | https://sso.agc.gov.sg/SL/RTSA1995-RG1 | Regulation 14, version in force on 29 Dec 2026 |
 | The 54-minute commute | estimate | - | - |
-| Only citizens and PRs can apply for the Adult Monthly Travel Card; online applications paused | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/adult/adult-monthly-travel-card/ | Page opened 29 Dec 2026 |
-| Who gets a School Smart Card | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/students/school-smart-cardnon-moe-school-smart-concession-card/ | Page opened 29 Dec 2026 |
+| Only citizens and PRs can apply for the Adult Monthly Travel Card; where to apply, documents and S$8.10 cost | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/adult/adult-monthly-travel-card/ | Both tabs opened 29 Dec 2026. S$5 card and S$3.10 personalisation; S$2 more by post |
+| Who gets a School Smart Card | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/students/school-smart-cardnon-moe-school-smart-concession-card/ | Opened 29 Dec 2026. Names citizens, PRs and foreigners with a Student Pass. It doesn't mention the Dependant's Pass, and the guide says so |
 | Children under 0.9 m, and under 7 with a card | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/child/child-concession-card/ | Read 29 Dec 2026 |
+| Online applications for new concession cards paused | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/adult/adult-monthly-travel-card/ | Notice at the top of SimplyGo's pages, 29 Dec 2026. The line removes itself after 31 January 2027 |
 
 ## Hawker stalls people are talking about in Singapore, December 2026
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
-| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| HanBroth: unit, price, days and why it is listed | confirmed | https://www.asiaone.com/lifestyle/hanbroth-busan-pork-soup-opening-masterchef-singapore-winner | good. Closing time varies by source. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| HanBroth: unit, price, days and why it is listed | confirmed | https://www.asiaone.com/lifestyle/hanbroth-busan-pork-soup-opening-masterchef-singapore-winner | good. Closing time varies by source. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
 | Casa Osteria: days, price, award and no pork or lard | confirmed | https://sg.news.yahoo.com/st-food-team-best-food-001000573.html | Passage read 29 Dec 2026. Not confirmed with the stall |
-| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| The Hokkien Mee Club: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/ | good for price, fair for days. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| The Hokkien Mee Club: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/ | good for price, fair for days. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
 | Hokkien Fried Prawn Mee: unit, price, days and why it is listed | estimate | https://sethlui.com/hokkien-fried-prawn-mee-toa-payoh-singapore-dec-2026/ | fair. One publication only. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | Hawkers' Street: open since 11 December, prices and halal-certified stalls | market data | https://www.littledayout.com/hawkers-street-kallang-wave-mall-stalls-food/ | Pages opened 29 Dec 2026. One prices article, one sponsored visit |
 
 ## Singapore know-how: addresses, takeaway and sharing a block
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -122,7 +123,7 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 | Hometaste: price from S$6.50, hours, vegan option | confirmed | https://hometasteleicha.com/ | The stall's own site. Read through a search result |
 | HERNG Hao Chi: prices and hours | confirmed | https://danielfooddiary.com/2026/06/17/hernghaochi/ | No closing day published |
 | Hai Kee Noodle and Four Seasons Cendol: units, prices and hours | market data | https://kopitiam.com.sg/2026/08/01/toa-payoh-lor-8-market-food-centre-12-must-try-hawker-stalls/ | Listings only. No page by the stalls was found. Sources differ on one closing day and one price |
-| Cleaning closures on 11 and 12 January and 15 March 2027 | confirmed | https://numbers.sg/singapore/hawker-centre-cleaning/ | The site takes these from NEA's dataset, updated 21 Dec 2026. The dates drop off the page once they pass |
+| Cleaning closures on 11 and 12 January and 15 March 2027 | confirmed | https://data.gov.sg/datasets/d_bda4baa634dd1cc7a6c7cad5f19e2d68/view | NEA's own dataset, opened 29 Dec 2026 |
 | Walking times from Braddell MRT | market data | https://eatbook.sg/come-daily-hokkien-mee/ | Six minutes to West from this review; eleven to Lorong 8 from a hawker centre listing |
 | Walking time between the two centres | estimate | - | The two published times added together, plus a margin. Nobody has walked it for this guide yet |
 | HERNG Hao Chi closed on Tuesday; how stalls take payment | market data | https://www.google.com/maps/search/?api=1&query=HERNG+Hao+Chi+Hokkien+Mee+Toa+Payoh+Singapore+310210 | Map listings and recent customer comments, read 29 Dec 2026. Not confirmed with the stalls |
@@ -134,25 +135,26 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 
 ## What to eat around Queenstown and Alexandra on a weekday
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
-| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Curry Popo: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/08/20/currypopo/ | fair. Prices agree. The hours come from one review in August. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Jin Jin Hot/Cold Dessert: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/04/02/abcbrickworks/ | fair. Hours come from an April 2026 guide and prices from a directory. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Curry Popo: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/08/20/currypopo/ | fair. Prices agree. The hours come from one review in August. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Jin Jin Hot/Cold Dessert: unit, price, days and why it is listed | estimate | https://danielfooddiary.com/2026/04/02/abcbrickworks/ | fair. Hours come from an April 2026 guide and prices from a directory. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Distances between the three centres, and 20 to 25 minutes on foot | estimate | - | Straight lines between map positions, with time added for streets. Not walked |
 
 ## What to eat in Chinatown at lunch: Hong Lim and Chinatown Complex
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
-| Outram Park Fried Kway Teow Mee: unit, price, days and why it is listed | estimate | https://www.shiokflavour.com/blog/what-to-eat-in-chinatown-singapore | fair. Most sources agree on Monday to Saturday, but not all. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Omu Place: unit, price, days and why it is listed | confirmed | https://eatbook.sg/omuplace-chinatown/ | good. Three publications agree. The stall's Instagram has been quoted as closing at 3.30pm. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Distance between the two centres, about 400 metres in a straight line | estimate | - | Worked out from the map positions of two photos |
+| Outram Park Fried Kway Teow Mee: unit, price, days and why it is listed | estimate | https://www.shiokflavour.com/blog/what-to-eat-in-chinatown-singapore | fair. Most sources agree on Monday to Saturday, but not all. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Omu Place: unit, price, days and why it is listed | confirmed | https://eatbook.sg/omuplace-chinatown/ | good. Three publications agree. The stall's Instagram has been quoted as closing at 3.30pm. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Days compared with its map listing on 29 Dec 2026. Not confirmed with the stall |
+| Distance between the two centres, about 500 metres in a straight line | estimate | - | Measured between the map positions of the stalls. Not walked |
 
 ## Can I change jobs before or during a PR application?
 
@@ -272,7 +274,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## Free and cheap family weekends in Singapore
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -299,7 +301,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## Childcare and preschool in Singapore if your child is not a citizen
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -312,7 +314,9 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Age bands for infant care and childcare | confirmed | https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview | Page opened 29 Dec 2026 |
 | International students with a citizen parent may be considered for leftover places | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/register | Page opened 29 Dec 2026. It says nothing about two foreign parents, and the guide says so |
 | The second-salary example | estimate | - | - |
-| Star Learners fees for citizens, PRs and foreigners | market data | https://starlearners.com.sg/admission/fees-and-subsidies/ | Operator's own page, last changed 28 Dec 2026 |
+| Star Learners fees for PR and foreign children, S$1,100 to S$1,630 and S$1,880 to S$2,380 before GST | market data | https://starlearners.com.sg/admission/fees-and-subsidies/ | Operator's own page, last changed 28 Dec 2026. GST added here |
+| PCF Sparkletots guide fees by citizenship, with GST | market data | https://pcfsparkletots.org.sg/enrolment/fees/ | Operator's own page, fees from 1 January 2026. Page opened 29 Dec 2026 |
+| S$1,200 and S$1,900 caps from mid-2027 at preschools that join the grant | confirmed | https://www.msf.gov.sg/media-room/article/new-transformation-grant-to-expand-families-access-to-affordable-and-quality-preschools | Press release opened 29 Dec 2026. Neither it nor its FAQ mentions citizenship |
 
 ## Local vs international schools in Singapore
 
@@ -393,38 +397,42 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Where to update marital status | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
 | CPF of 5%, 15% and 20% from pay in years one, two and three | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | Rates for age 55 and below, checked 29 Dec 2026 |
 | Nobody can be added to a draft; delete it and start again | confirmed | https://ask.gov.sg/ica/questions/clxwhkixt0076dsotiyee4ol5 | Page opened 29 Dec 2026 |
+| Family members who stay need another pass once the main holder becomes a PR | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyn00h0dsot8bttuqef | Answer opened 29 Dec 2026 |
 
 ## PR approved? What to do next
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
 | Approval in principle is not an immigration pass | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Read 29 Dec 2026 |
 | S$20, S$50 and S$50 fees | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Page opened 29 Dec 2026 |
 | PR is granted after the formalities are complete | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Page opened 29 Dec 2026 |
-| No need to cancel an Employment Pass when the holder becomes a PR | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/cancel-a-pass | Read through a search result |
+| No need to cancel an Employment Pass when the holder becomes a PR | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyn00h0dsot8bttuqef | ICA's answer opened 29 Dec 2026. MOM's page says the same |
 | CPF payable from the day PR status starts | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
 | MediShield Life is compulsory for PRs | confirmed | https://www.cpf.gov.sg/service/article/can-i-cancel-or-terminate-my-medishield-life-cover | Read through a search result |
 | A letter after payment says whether you must go in person | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Settled 29 Dec 2026. Page last updated 25 Nov 2026 |
+| Dependant's Passes and Long-Term Visit Passes from MOM aren't cancelled automatically, and family who stay need another pass | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyn00h0dsot8bttuqef | Answer opened 29 Dec 2026 |
+| MOM says family passes end when a work pass is cancelled | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/cancel-a-pass | Read 29 Dec 2026. The guide says the two agencies describe the timing differently |
+| ICA's page lists no medical examination | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Opened in full 29 Dec 2026. The guide makes no claim about one and points to the reader's own letter |
 
 ## How CPF changes your take-home pay after PR
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
-| Employee 5%, employer 4% in the first year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPF_contribution_rates_from_1_Jan_2025.pdf | 2025 table. CPF Board says no change for 2027 |
-| Employee 15%, employer 9% in the second year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPF_contribution_rates_from_1_Jan_2025.pdf | As above |
-| Employee 20%, employer 17% from the third year | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | - |
+| Employee 5%, employer 4% in the first year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf | CPF Board tables 2 and 3, from 1 January 2027. Page opened 29 Dec 2026 |
+| Employee 15%, employer 9% in the second year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf | CPF Board tables 2 and 3, from 1 January 2027. Page opened 29 Dec 2026 |
+| Employee 20%, employer 17% from the third year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf | CPF Board table 1, from 1 January 2027. Page opened 29 Dec 2026 |
 | When each year starts and ends, and the example dates | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
-| Joint application for higher rates | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | - |
-| Ceiling of S$8,000 a month in 2027 | open question | https://www.cpf.gov.sg/employer/employer-obligations/what-constitutes-wages-for-cpf-contributions | S$8,000 in CPF Board's own example, October 2026. 2027 table still to be opened |
+| Joint application for higher rates | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | Tables 1, 4 and 5 give the two options |
+| Ceiling of S$8,000 a month in 2027 | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf | Printed under every table. The largest employee share is S$400, S$1,200 and S$1,600, which matches the calculator |
 | Take-home figures | estimate | - | Worked out from the rates and the ceiling |
 
 ## Singapore citizenship: who can apply and what happens
 
-Status: draft. Checked: not yet by nobody. Published: not yet.
+Status: draft. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
@@ -436,3 +444,6 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Dual citizenship not allowed for adults | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-renunciation | Read through a search result |
 | Children keep more than one citizenship until 21 and must decide before 22 | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | - |
 | 6 months to start giving up the other citizenship, 15 months to prove it is done | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | Settled 29 Dec 2026. They are two separate steps on the same ICA page, last updated 25 Nov 2026 |
+| Two months to complete the Citizenship Journey | confirmed | https://ask.gov.sg/ica/questions/clxwhkixn004mdsotite0jqtq | Answer opened 29 Dec 2026. ICA's roadmap gives the same time |
+| Online course, visit and community session | confirmed | https://ica.gov.sg/docs/default-source/ica/files/esc-roadmap.pdf | Read 29 Dec 2026 |
+| S$18 for children born overseas to a citizen, no certificate fee, one month | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | Fees table opened 29 Dec 2026. Page last updated 25 Nov 2026 |
