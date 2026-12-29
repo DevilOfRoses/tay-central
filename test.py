@@ -234,6 +234,26 @@ with sync_playwright() as p:
     chk('phone tables: 15px or larger, captioned, and any wide one says it scrolls and takes the keyboard',not sc,sc)
     pg.goto(U+'guides/salary-needed/');pg.focus('.scroll');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowRight');pg.wait_for_timeout(250);chk('arrow keys scroll a wide table',pg.evaluate("document.querySelector('.scroll').scrollLeft")>0)
     pg.goto(U+'guides/pr-rejected/');a0=pg.locator('.mob a').is_visible();pg.evaluate('scrollTo(0,1500)');pg.wait_for_timeout(400);a1=pg.locator('.mob a').is_visible();pg.locator('.who .btn').scroll_into_view_if_needed();pg.wait_for_timeout(400);chk('phone WhatsApp button waits, appears, then steps aside for the one in the page',(a0,a1,pg.locator('.mob a').is_visible())==(False,True,False),(a0,a1))
+    print('--- website to WhatsApp')
+    PRG=('singapore-pr-application','pr-rejected','s-pass-pr','applying-with-family','ep-vs-pr');bad=[]
+    for u in sorted(x for x in seen if '/guides/' in x and x!=U+'guides/'):
+        k=u.split('/')[-2];pg.goto(u);o=pg.evaluate("(()=>{const y=s=>{const e=document.querySelector('article '+s);return e?e.getBoundingClientRect().top:-1};return [y('.body'),y('.who'),y('.src'),y('.nx'),y('.inv'),document.querySelectorAll('.side').length]})()")
+        food=k in('hawker-food','what-to-eat-toa-payoh')
+        if (not food and not o[0]<o[1]<o[2]<o[3]) or (food and not o[3]<o[1]) or (k in PRG)!=(0<o[4]<o[0]) or (k in PRG)!=(o[5]==1):bad.append((k,o))
+    chk('contact box comes before sources and related guides; only the five PR guides add the line at the top and the side box',not bad,bad)
+    al=pg.evaluate;J="(()=>[...document.querySelectorAll('main [data-ev=whatsapp_click],.mob a')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.bottom>0&&r.top<innerHeight&&c.visibility!=='hidden'}).map(e=>e.dataset.place))()";dbl=[];sn=set()
+    for w,hh in((390,844),(1280,800)):
+        pg.set_viewport_size({'width':w,'height':hh})
+        for u in [f'guides/{k}/' for k in PRG]+['how-marcus-can-help/']:
+            pg.goto(U+u);H_=al('document.documentElement.scrollHeight')
+            for y in range(0,H_,600):
+                al(f'scrollTo(0,{y})');pg.wait_for_timeout(330);v=al(J);sn|={(w,u,x) for x in v}
+                if len(v)>1 and any(x in('phone button','beside guide','service page side') for x in v):dbl.append((w,u,y,v))
+    chk('the phone bar and the side box never show next to another WhatsApp link',not dbl,dbl[:4])
+    chk('phone bar works on the service page and the PR guides; side box on wide screens',all((390,u,'phone button') in sn for u in [f'guides/{k}/' for k in PRG]+['how-marcus-can-help/']) and all((1280,f'guides/{k}/','beside guide') in sn for k in PRG) and (1280,'how-marcus-can-help/','service page side') in sn and not any(x[0]==390 and x[2] in('beside guide','service page side') for x in sn),sn)
+    pg.set_viewport_size({'width':1280,'height':900});pg.goto(U+'how-marcus-can-help/');h2=pg.locator('main h2').all_inner_texts();chk('service page order: what we clear up, situation, who does what, engagement, fees, limits, on your own',h2==['What we can clear up first','Start with your situation','Who does what',"If you want SRP's help",'Fees',"What a consultant can and can't do",'Applying on your own','Tell me where things stand'] and pg.locator('main .btn').first.bounding_box()['y']<700,h2)
+    chk('no promise of a free consultation or a reply time anywhere',not re.search(r'consultation is free|free (first )?consult|complimentary|within \d+ (hours|minutes)|reply (today|within)',alltext(d),re.I))
+    chk('contact prompts ask for one thing, not a list of personal details',not [k for k,m in ((os.path.basename(f)[:-5],json.loads(open(f).read()[4:open(f).read().index('-->')])) for f in glob.glob(d+'/content/en/*.html')) if m['topic']!='food' and len(m['ask_prompt'])>140])
     print('--- journeys, buttons and messages')
     pg.set_viewport_size({'width':1280,'height':900});MM={os.path.basename(f)[:-5]:json.loads(open(f).read()[4:open(f).read().index('-->')]) for f in glob.glob(d+'/content/en/*.html')};MM={k:v for k,v in MM.items() if v['status']!='draft'};bad=[]
     for k,m in MM.items():
@@ -299,11 +319,11 @@ with sync_playwright() as p:
     W0='https://taycentral.com/';w,g,ev,hits,errs=world('taycentral.com');stop_="addEventListener('click',e=>{if(e.target.closest('[data-ev],a[href^=mailto]'))e.preventDefault()},true);HTMLAnchorElement.prototype.click=()=>{}"
     g.add_init_script(stop_);g.goto(W0+'guides/salary-needed/?q=my+name+is+Tan&utm_source=x');g.wait_for_timeout(150);chk('a page visit is counted under the real security policy',[e['n'] for e in ev]==['pageview'] and not errs,(ev,errs))
     g.goto(W0+'guides/pr-rejected/');g.wait_for_timeout(100);ev.clear();g.locator('.who .btn').click();g.wait_for_timeout(150)
-    chk('WhatsApp click carries page, landing page, article and button place',len(ev)==1 and ev[0]['n']=='whatsapp_click' and ev[0]['p']=={'page':'/guides/pr-rejected/','landing':'/guides/salary-needed/','article':'pr-rejected','place':'end of guide'},ev)
+    chk('WhatsApp click carries page, landing page, article and button place',len(ev)==1 and ev[0]['n']=='whatsapp_click' and ev[0]['p']=={'page':'/guides/pr-rejected/','landing':'/guides/salary-needed/','article':'pr-rejected','place':'end of guide','subject':'PR or citizenship'},ev)
     g.goto(W0+'how-marcus-can-help/');g.wait_for_timeout(100);ev.clear();g.locator('.paths .btn').first.click(button='middle');g.wait_for_timeout(150);chk('from the help page it still names the last guide read, and a middle click counts',len(ev)==1 and ev[0]['p']['article']=='pr-rejected' and ev[0]['p']['page']=='/how-marcus-can-help/',ev)
     g.goto(W0+'guides/singapore-monthly-budget/');g.wait_for_timeout(100);ev.clear();g.fill('#b-sal','7654');g.fill('#bl-0','4321');g.goto(W0+'contact/');g.fill('#e-name','Tan Secret');g.select_option('#e-method','Email');g.fill('#e-detail','secret@example.com');g.select_option('#e-topic','PR rejected before');g.fill('#e-message','private words');g.check('#e-consent');g.click('#e-go');g.wait_for_timeout(200);raw=json.dumps(ev)
     chk('tool use and a prepared email are counted once each',[e['n'] for e in ev if e['n']!='pageview']==['tool_used','enquiry_prepared'] and ev[-1]['p']['topic']=='PR rejected before' and ev[-1]['p']['landing']=='/guides/salary-needed/',ev);chk('nothing typed is ever sent',not re.search('Tan|secret|private|7654|4321',raw),raw)
-    chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);w.close()
+    chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic','subject'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);w.close()
     w,g,ev,hits,errs=world('deploy-preview-7--tay-central.netlify.app');g.goto('https://deploy-preview-7--tay-central.netlify.app/guides/pr-rejected/');g.wait_for_timeout(200);chk('previews and copies load and count nothing',not hits and g.evaluate("typeof window.plausible")=='undefined',hits);w.close()
     w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.locator('.hero .btn').first.click();g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);w.close()
     print('--- search')

@@ -11,7 +11,7 @@ Everything here is off until you add your own details to `config.json`. No accou
 5. In Plausible, go to Goals, Add goal, Custom event. Add these names exactly: `whatsapp_click`, `tool_used`, `enquiry_prepared`. Events stay hidden until their goal exists.
 6. After going live, open the site on your phone and tap a WhatsApp button. Check that the visit and the goal appear in Plausible.
 
-The `page`, `landing`, `article`, `place`, `tool` and `topic` details below are "custom properties". Plausible lists these as a Business plan feature. On a smaller plan you still get visits, sources and the number of each event. Check the plan before you pay.
+The `page`, `landing`, `article`, `place`, `subject`, `tool` and `topic` details below are "custom properties". Plausible lists these as a Business plan feature. On a smaller plan you still get visits, sources and the number of each event. Check the plan before you pay.
 
 To turn it off, empty both settings and rebuild.
 
@@ -38,11 +38,61 @@ Then submit `https://taycentral.com/sitemap.xml` under Sitemaps. A sitemap does 
 | `page` | Where it happened |
 | `landing` | The first page opened in that browser tab |
 | `article` | The guide being read, or the last one read in that tab, or `none` |
-| `place` | `homepage top`, `homepage about`, `journey page`, `topic page`, `end of guide`, `phone button`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
+| `place` | `homepage top`, `homepage about`, `journey page`, `topic page`, `opening answer`, `beside guide`, `end of guide`, `phone button`, `service page top`, `service page side`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
+| `subject` | What the button is about: `PR or citizenship`, `everyday`, or `open` for general buttons on the homepage, service, About and Contact pages. It describes the button, not the person |
 | `tool` | Which tool |
 | `topic` | The choice made in the contact form's list |
 
 Never recorded: names, contact details, messages, search words typed on the site, salary, budget or checklist answers. Previews, copies on other addresses and the "Page not found" page load nothing.
+
+## From a visit to a client: count five separate things
+
+| Step | Where the number comes from | Don't confuse it with |
+|---|---|---|
+| 1. Visit to a guide or the service page | Plausible | Interest in PR |
+| 2. WhatsApp tap | `whatsapp_click` in Plausible | A message. People tap and close it |
+| 3. Message received | Your WhatsApp, written in your tracker | A possible client |
+| 4. Qualified PR or citizenship enquiry | Your judgement, in your tracker | A signed client |
+| 5. Consultation held, then agreement signed | Your tracker | - |
+
+Plausible can't see steps 3 to 5, and the site never tries to link a tap to a person.
+
+**Sort each message you receive into one of three kinds**
+
+| Kind | Example | Counts towards PR results? |
+|---|---|---|
+| Everyday | Rent, food, schools, a job offer | No. Useful, but keep it separate |
+| PR or citizenship, just asking | "How long does it take?" | Not yet |
+| PR or citizenship, qualified | A real situation of their own, and they want to talk about it | Yes |
+
+Suggested meaning of "qualified", for you to change: the person wrote about their own or their family's PR or citizenship plans, holds a pass or status that ICA has a category for, and agreed to a conversation. It doesn't mean they'd be approved.
+
+**You can sort messages without any statistics account.** The opening message names the guide, such as `I was reading "PR rejected before?"`. Messages from the homepage, service, About and Contact pages say `I found Tay Central`. People can change or delete that line, so ask how they found you when it's missing.
+
+Keep NRIC, FIN, passport numbers and documents out of the tracker.
+
+## This version's guesses, and how to test them
+
+These changes are based on reasoning, not visitor data. There is no "before" figure, because statistics were off. Treat the first four weeks as the baseline.
+
+| Guess | Look at | Keep it if | Change it if |
+|---|---|---|---|
+| A line under the opening answer catches people who are ready to ask | Taps with place `opening answer`, against `end of guide` | It brings taps that become real messages | Few taps after 200 visits to PR guides, or people stop reading |
+| The contact box works better before Sources and Read next | Taps at `end of guide` per 100 guide visits | It brings steady taps | Visits to a second guide are low |
+| The side box helps on computers | `beside guide` taps | Any steady use | None after 200 visits |
+| The phone button helps on the long service page | `phone button` taps on `/how-marcus-can-help/` | It brings taps the page buttons miss | It only replaces them |
+| A one-line request brings more messages | Messages received per tap | It rises over time, with useful messages | You get many "Hi" messages with no question |
+| The new service page brings better enquiries | Qualified enquiries among people who came from it | More are qualified | More taps, but no more qualified enquiries |
+
+Change one thing at a time. With small numbers, read the messages themselves before trusting a percentage.
+
+## Accounts still to set up
+
+- **Plausible.** Create the account, then follow the steps at the top of this file. The site counts nothing until then.
+- **Three goals in Plausible:** `whatsapp_click`, `tool_used`, `enquiry_prepared`.
+- **A Plausible plan with custom properties,** if you want taps split by `place` and `subject`. Without it you see only the total.
+- **Google Search Console.** Verify the domain and submit the sitemap.
+- **Your tracker.** Add the message kind and the step reached, if it doesn't have them.
 
 ## The first 30 days, day by day
 
@@ -67,9 +117,10 @@ Start counting on the day statistics go live. Don't compare with earlier days: t
 | Impressions, clicks and the top 10 searches | Search Console, Performance |
 | Visitors, and how many came from Google | Plausible |
 | Top 5 landing pages | Plausible |
-| `whatsapp_click`, by guide and button place | Plausible |
-| Messages received, appointments and sign-ups, by source | Your enquiry tracker |
+| `whatsapp_click`, by guide, button place and subject | Plausible |
+| Messages received, by kind: everyday, PR just asking, PR qualified | Your enquiry tracker |
+| Consultations held and agreements signed, by source | Your enquiry tracker |
 
-Then work out two numbers, with the counts beside them: WhatsApp clicks per 100 visitors, and messages received per WhatsApp click. With fewer than about 100 visitors, percentages jump around, so read the counts.
+Then work out three numbers, with the counts beside them: WhatsApp clicks per 100 visitors, messages received per WhatsApp click, and qualified PR enquiries per message received. With fewer than about 100 visitors, percentages jump around, so read the counts.
 
 At week 4 decide three things: which guide gets impressions but few clicks (improve its title), which gets visitors but no clicks (improve its next step), and which topic people search for that has no guide yet.

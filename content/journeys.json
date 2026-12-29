@@ -54,7 +54,7 @@
    }
   ],
   "ask_heading": "Planning the move?",
-  "ask_prompt": "Tell me the job, when it starts and who's coming with you. We can work out what to sort out first.",
+  "ask_prompt": "Tell me where you are with the move. We can work out what to sort out first.",
   "cta": "Discuss your move",
   "image": "bus-street"
  },
@@ -182,7 +182,7 @@
    }
   ],
   "ask_heading": "Want to talk through your own case?",
-  "ask_prompt": "Tell me your pass, how long you've been here and whether you've applied before.",
+  "ask_prompt": "One line about where things stand is enough. We'll go through your situation and work out what to do next.",
   "cta": "Discuss your PR plans",
   "image": "dragon-playground"
  }
