@@ -50,7 +50,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 ## What to eat in Toa Payoh: six stalls at two hawker centres
 
-Status: reviewed. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
