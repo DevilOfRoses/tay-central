@@ -151,7 +151,7 @@ def stall(k):
     s=STALLS.get(k) or stop(f'no stall called "{k}" in content/stalls.json')
     row=lambda a,b:f'<div><dt>{a}</dt><dd>{b}</dd></div>'
     src='; '.join(f'<a href="{E(u)}">{E(n)}</a>' for u,n in s['sources'])
-    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p>'+(f'<figure class="dishpic">{picture(s["dish_photo"],"(max-width:600px) 92vw, 260px")}<figcaption>The dish, not this stall\'s plate. <span class="cr">{credit(s["dish_photo"])}</span></figcaption></figure>' if has(s.get('dish_photo','')) else '')+f'<p>{E(s["about"])}</p><dl>'+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+row('Price',E(s['price']))+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:])} Sources: {src}.</p></section>'
+    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p>'+dish(k,s)+f'<p>{E(s["about"])}</p><dl>'+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+row('Price',E(s['price']))+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:])} Sources: {src}.</p></section>'
 STALLS=data('content/stalls.json')
 for k,s in STALLS.items():
     lack=[f for f in('name','centre','unit','dish','about','price','hours','tip','payment','portion','known','certainty','diet','map','sources','checked') if not s.get(f)]
@@ -193,12 +193,23 @@ def picture(k,sizes,alt=None,first=False,cls=''):
     ss=', '.join(f'%%IMG:images/web/{k}-{n}.webp%% {n}w' for n in x['sizes'])
     return f'<picture{cls}><source type="image/webp" srcset="{ss}" sizes="{sizes}"><img src="%%IMG:images/web/{k}-{w}.jpg%%" alt="{E(a)}" width="{w}" height="{h}" {load}></picture>'
 COL='(max-width:760px) 92vw, 680px'
+def tag(k,stall=False):
+    """The label on a photo of a dish that isn't the plate being described."""
+    return ('<p class="tag">Illustrative dish photo\u2014not from this stall.</p>' if stall else '<p class="tag">Illustrative dish photo\u2014your stall\'s version may look different.</p>') if PH[k].get('illustrative') else ''
+def dish(k,s):
+    """A stall's own photo, called <stall key>-dish, always wins. Until it exists, the general photo shows with its label."""
+    own=k+'-dish';g=s.get('dish_photo','')
+    if has(own):return f'<figure class="dishpic">{picture(own,"(max-width:600px) 92vw, 260px")}<figcaption>{E(PH[own].get("caption") or "")} <span class="cr">{credit(own)}</span></figcaption></figure>'
+    if has(g):
+        if not PH[g].get('illustrative'):stop(f'content/stalls.json: "{k}" uses the photo "{g}", which must be marked "illustrative": true. A photo of the real dish belongs in "{own}"')
+        return f'<figure class="dishpic">{picture(g,"(max-width:600px) 92vw, 260px")}{tag(g,True)}<figcaption><span class="cr">{credit(g)}</span></figcaption></figure>'
+    return f'<figure class="dishpic"><div class="need">Photo needed<span>{E(PH[own]["need"])}</span></div></figure>' if PREV and own in PH else ''
 def photo(k,first=False,note=''):
     """A photo with its caption and credit. Until there is one, the preview shows what is needed and the website shows nothing."""
     x=PH.get(k)
     if x is None:stop(f'no photo called "{k}" in content/photos.json')
     if not has(k):return f'<figure class="pic"><div class="need">Photo needed<span>{E(x["need"])}</span></div></figure>' if PREV else ''
-    return f'<figure class="pic">{picture(k,COL,first=first)}<figcaption>{E(x.get("caption") or "")} {note}<span class="cr">{credit(k)}</span></figcaption></figure>'
+    return f'<figure class="pic">{picture(k,COL,first=first)}{tag(k)}<figcaption>{E(x.get("caption") or "")} {note}<span class="cr">{credit(k)}</span></figcaption></figure>'
 def pair(ks,rents=True):
     """Two towns side by side, with the rent read from the neighbourhood guide's own table."""
     out='';tb=dict(re.findall(r'<tr><th>([^<]+)</th><td>[^<]*</td><td>(S\$[\d,]+)</td></tr>',A['choosing-a-neighbourhood']['body'])) if 'choosing-a-neighbourhood' in A else {}
@@ -266,7 +277,8 @@ def wa(msg,label='Ask Marcus on WhatsApp',cls='go',place='page'):
 def say(q,page=''):return f'Hi Marcus, I was reading "{page}" on {SITE}.\n\nMy question: {q}' if page else f'Hi Marcus, I found {SITE}.\n\nMy question: {q}'
 HELLO=say("I'm new here. Could I ask you something about living in Singapore?")
 PLANS=say("Can we talk about my plans in Singapore?")
-TALK='Discuss your plans with Marcus'
+TALK='Discuss your plans on WhatsApp'
+BUBBLE='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 4h16v12H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 def ctaof(k):
     a=A.get(k);return (a.get('cta') or TP[a['topic']]['cta']) if a else TP[k]['cta'] if k in TOP else JO[k]['cta'] if k in JO else TALK
 def msgof(k):
@@ -418,14 +430,15 @@ def pages(pub):
         nums=pair(('queenstown','woodlands'))+'<p class="note">Median monthly rent for a whole 4-room HDB flat, third quarter of 2026. Market figures. The photos show each town, not a flat at that rent.</p>'+bylines(['queenstown','woodlands']) if len(q)==2 else ''
         two=f'<div class="second"><h3><a href="@{second}">{E(A[second]["title"])}</a></h3><p>{fill(A[second]["short"])}</p>{nums}</div>'
     facts=''.join(f'<tr><th scope="row">\u201c{E(c["claim"])}\u201d</th><td>{E(c["answer"])} <a href="@{c["guide"]}">{E(c["link"])}</a></td></tr>' for c in data('content/common-claims.json') if c['guide'] in pub);nc=sum(len(A[s]['checks']) for s in pub if A[s]['status']!='draft')
-    ways=''.join(f'<div class="way">{picture(v["image"],"(max-width:820px) 92vw, 350px","") if has(v.get("image","")) else ""}<h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li><a href="@{g}">{E(A[g]["title"])}</a></li>' for g in v['home'] if g in pub)+'</ul></div>' for k,v in JO.items())
+    size=lambda v:len({g for q in v['stages'] for g in q['guides'] if g in pub})
+    ways=''.join(f'<div class="way">{picture(v["image"],"(max-width:820px) 92vw, 350px","") if has(v.get("image","")) else ""}<h2><a class="plate" href="@{k}">{E(v["name"])}</a></h2><p>{E(v["line"])}</p><ul>'+''.join(f'<li{" class=x" if i else ""}><a href="@{g}">{E(A[g]["title"])}</a></li>' for i,g in enumerate(g for g in v['home'] if g in pub))+f'<li class="all"><a href="@{k}">See all {size(v)} guides<span class="sr">: {E(v["name"])}</span></a></li></ul></div>' for k,v in JO.items())
     pick=rows(rest,pub)[:-6]+('<a class="r" href="@singapore-monthly-budget"><h3>Monthly budget calculator</h3><p>Put in your own rent, food and school costs and see what is left after tax.</p></a>' if hascalc else '')+'<a class="r" href="@checklist"><h3>PR document checklist</h3><p>Answer up to seven questions and get a list of papers to collect.</p></a></div>'
     count=lambda k:sum(A[s]['topic']==k for s in pub)
     more=''.join(f'<li><a href="@{k}">{E(v["name"])}</a><span>{count(k)} guide{"" if count(k)==1 else "s"}</span></li>' for k,v in TP.items() if count(k))
-    P['home']=(f'Living and Working in Singapore for Foreigners | {SITE}','Plan a move to Singapore, settle in, or prepare for PR. Guides and tools on salary, rent, passes, schools and food, linked to the official sources.',f"""<div class="band hero"><div class="in"><div><h1>Know the costs and rules before your next move in Singapore</h1><p class="short">For foreigners who are moving here, living here or thinking about PR. Official rules link to the agency that sets them, and my own estimates are marked.</p><div class="acts"><a class="btn" href="@guides">Explore Singapore guides</a>{wa(PLANS,TALK,"alt","homepage top")}</div></div>{hdb(N)}</div></div>
+    P['home']=(f'Living and Working in Singapore for Foreigners | {SITE}','Plan a move to Singapore, settle in, or prepare for PR. Guides and tools on salary, rent, passes, schools and food, linked to the official sources.',f"""<div class="band hero"><div class="in"><div><h1>Know the costs and rules before your next move in Singapore</h1><p class="short">For foreigners who are moving here, living here or thinking about PR. Official rules link to the agency that sets them, and my own estimates are marked.</p><div class="acts"><a class="btn" href="@guides">Explore Singapore guides</a>{wa(PLANS,BUBBLE+TALK,"soft","homepage top")}</div></div>{hdb(N)}</div></div>
 <div class="band ways"><div class="in">{ways}{bylines([v.get("image","") for v in JO.values()])}</div></div>
-<div class="band lead"><div class="in"><div><h2><a href="@{lead}">{E(A[lead]["title"])}</a></h2><p class="short">{fill(A[lead]["short"])}</p><p><a href="@{lead}">Read what is left at each salary</a></p></div>
-<div class="sums"><div class="ask"><label for="h-sal">Monthly salary (S$)</label><input id="h-sal" type="number" min="0" max="100000" step="500" inputmode="numeric" value="{S0}" autocomplete="off"></div>{money()}<p class="key"><span class="k1">Costs and tax</span><span class="k2">Over budget</span><span class="k3">Your salary</span></p><p class="note">Example budgets on one income, no CPF.{' <a href="@singapore-monthly-budget">Change the rent, food and school costs</a>' if hascalc else ''}</p></div></div></div>
+<div class="band lead"><div class="in"><h2><a href="@{lead}">{E(A[lead]["title"])}</a></h2>
+<div class="sums"><div class="ask"><label for="h-sal">Monthly salary (S$)</label><input id="h-sal" type="number" min="0" max="100000" step="500" inputmode="numeric" value="{S0}" autocomplete="off"></div>{money()}<p class="key"><span class="k1">Costs and tax</span><span class="k2">Over budget</span><span class="k3">Your salary</span></p><p class="note">Example budgets on one income, no CPF.{' <a href="@singapore-monthly-budget">Change the rent, food and school costs</a>' if hascalc else ''}</p></div><div class="say"><p class="short">{fill(A[lead]["short"])}</p><p><a href="@{lead}">Read what is left at each salary</a></p></div></div></div>
 <div class="band"><div class="in"><h2>Useful at any stage</h2><div class="duo">{two}<div>{pick}<p class="more-l"><a href="@tools">See all the tools</a></p></div></div></div></div>
 <div class="band tint mebox"><div class="in me">{PHOTO}<div><h2>I\'m Marcus, and I run this site</h2><p>I\'m a husband and father, and I\'m self-employed. I started this site to help foreigners with everyday questions about living in Singapore.</p><p>I also work with Singapore Residency Partners (SRP), an immigration consultancy. You can apply for PR without one. <a href="@help">How I can help, and what SRP does</a></p><div class="acts">{wa(PLANS,TALK,place="homepage about")}</div></div></div></div>
 <div class="band"><div class="in browse"><div><h2>Browse by topic</h2><p><a href="@guides">See all {N} guides</a></p></div><ul>{more}</ul></div></div>""")

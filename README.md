@@ -93,8 +93,12 @@ This folder lives in a public GitHub repository, so never save private files, cl
 **Photos.** Put one good JPG in `images/photos/`, fill in its entry in `content/photos.json`, then run `python3 make_photos.py` and `python3 build.py`.
 - Required: `file`, `alt`, `by`, `taken`, `licence` and `"permission": true`. For someone else's photo, also `source` and `licence_url`. The build stops if any is missing, or if the licence isn't on its list.
 - Your own photos: `"licence": "Own photo"`. Ask people's permission first if they can be recognised.
+- Dates: `published`, `updated` and `reviewed` are records of what happened. Never change them because the site is being released. Change `updated` only when the content of a guide changes, not its layout or pictures.
+- **Swap in your own dish photo:** save it as `images/photos/<stall key>-dish.jpg` (for example `chey-sua-dish.jpg`). In `content/photos.json`, fill in the entry with the same name: `file`, `alt`, `caption`, `taken`, and `"permission": true`. Run `python3 make_photos.py` and `python3 build.py`. The general photo and its "not from this stall" label go away by themselves.
+- `"illustrative": true` marks a general photo of a dish and adds the label. Never set it on a photo of the real plate.
+- **Original files:** `python3 get_originals.py` downloads the photographers' full-size files, checks each licence again and remakes the web sizes. `"copy"` in `content/photos.json` says which kind each one is.
 - `{{photo:key}}` shows one with its caption and credit. `{{photo-first:key}}` is for a photo at the very top of a page. An entry with no `file` shows a "Photo needed" box in the preview and nothing on the website.
-- `"image": "key"` in a guide's details adds a thumbnail in lists. `image` in `content/journeys.json` sets the homepage photos. `dish_photo` in `content/stalls.json` adds one beside a stall, labelled as not that stall's plate. If you photograph the real dish, use `{{photo:key}}` instead.
+- `"image": "key"` in a guide's details adds a thumbnail in lists. `image` in `content/journeys.json` sets the homepage photos. `dish_photo` in `content/stalls.json` names the general photo beside a stall.
 - The Photo credits page is made from the same file.
 
 **Drawings and charts.** All are HTML or SVG, so the words can be read aloud, translated and searched.

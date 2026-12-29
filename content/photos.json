@@ -20,7 +20,8 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "west-hall": {
   "file": "images/photos/west-hall.jpg",
@@ -43,7 +44,8 @@
    800,
    1026
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "hokkien-mee": {
   "file": "images/photos/hokkien-mee.jpg",
@@ -60,7 +62,9 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950",
+  "illustrative": true
  },
  "carrot-cake": {
   "file": "images/photos/carrot-cake.jpg",
@@ -83,7 +87,9 @@
    800,
    1157
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1394 x 780",
+  "illustrative": true
  },
  "lei-cha": {
   "file": "images/photos/lei-cha.jpg",
@@ -100,7 +106,9 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1370 x 864",
+  "illustrative": true
  },
  "kaya-breakfast": {
   "file": "images/photos/kaya-breakfast.jpg",
@@ -117,7 +125,9 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950",
+  "illustrative": true
  },
  "bus-street": {
   "file": "images/photos/bus-street.jpg",
@@ -140,7 +150,8 @@
    800,
    1068
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "dragon-playground": {
   "file": "images/photos/dragon-playground.jpg",
@@ -163,7 +174,8 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "town-centre": {
   "file": "images/photos/town-centre.jpg",
@@ -186,7 +198,8 @@
    800,
    1070
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "queenstown": {
   "file": "images/photos/queenstown.jpg",
@@ -208,7 +221,8 @@
    480,
    711
   ],
-  "fallback": 711
+  "fallback": 711,
+  "copy": "Browser capture, 711 x 950"
  },
  "woodlands": {
   "file": "images/photos/woodlands.jpg",
@@ -231,7 +245,8 @@
    800,
    1200
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1267 x 950"
  },
  "void-deck": {
   "file": "images/photos/void-deck.jpg",
@@ -248,7 +263,8 @@
    800,
    1192
   ],
-  "fallback": 800
+  "fallback": 800,
+  "copy": "Browser capture, 1394 x 795"
  },
  "lorong-8-front": {
   "file": "",
@@ -262,9 +278,69 @@
   "taken": "",
   "permission": false
  },
- "four-seasons-cendol": {
+ "chey-sua-dish": {
   "file": "",
-  "need": "A bowl of cendol at Four Seasons, close up, with the green jelly and sugar showing",
+  "need": "At Chey Sua: their white carrot cake, S$5 plate",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "come-daily-dish": {
+  "file": "",
+  "need": "At Come Daily: their Hokkien prawn mee, S$8 plate",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "hometaste-dish": {
+  "file": "",
+  "need": "At Hometaste: their lei cha, with the soup in its own bowl",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "hai-kee-noodle-dish": {
+  "file": "",
+  "need": "At Hai Kee: their wanton noodles",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "herng-dish": {
+  "file": "",
+  "need": "At HERNG Hao Chi: their Hokkien mee",
+  "alt": "",
+  "caption": "",
+  "by": "Marcus Tay",
+  "source": "",
+  "licence": "Own photo",
+  "licence_url": "",
+  "taken": "",
+  "permission": false
+ },
+ "four-seasons-cendol-dish": {
+  "file": "",
+  "need": "At Four Seasons Cendol: a bowl with the green jelly and sugar showing",
   "alt": "",
   "caption": "",
   "by": "Marcus Tay",

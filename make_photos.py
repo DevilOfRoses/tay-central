@@ -1,4 +1,5 @@
 """Makes the web sizes of every photo in content/photos.json. Run after adding or changing one:  python3 make_photos.py
+Uses the photographer's original from images/photos/originals/ when get_originals.py has fetched it.
 Needs Pillow (pip install pillow). The site build itself does not: it only uses the files this makes.
 
 Each photo needs one good JPG in images/photos/. "crop" is optional: [left, top, right, bottom] as fractions, 0 to 1.
@@ -12,7 +13,8 @@ def fit(im,r):
     n=round(w/r);y=(h-n)//2;return im.crop((0,y,w,y+n))
 for k,x in P.items():
     if not x.get('file'):continue
-    im=ImageOps.exif_transpose(Image.open(x['file'])).convert('RGB');c=x.get('crop')
+    src=f'images/photos/originals/{k}.jpg'
+    im=ImageOps.exif_transpose(Image.open(src if os.path.isfile(src) else x['file'])).convert('RGB');c=x.get('crop')
     if c:im=im.crop([round(v*im.size[i%2]) for i,v in enumerate(c)])
     im=fit(im,R);ws=[w for w in W if w<=im.width] or [im.width]
     if im.width>ws[-1]*1.15 and ws[-1]<1200:ws.append(im.width)
