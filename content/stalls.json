@@ -169,7 +169,7 @@
   "centre": "Mei Ling Market & Food Centre, Block 159 Mei Chin Road, level 2",
   "unit": "#02-17",
   "dish": "Sri Lankan briyani and appam",
-  "known": "Recently gaining attention, not new",
+  "known": "In the news in December 2026, open about a year",
   "why": "It has been at Mei Ling for about a year. HungryGoWhere reported on 2 September 2026 that its popularity jumped after it spread online. Eatbook made its own visit and queued 40 minutes, published 10 December 2026.",
   "about": "Briyani with light, separate grains of rice, achar and plenty of fried shallots, from the owner's grandmother's recipe. The stall also makes appam, a thin crisp bowl-shaped pancake.",
   "price": "Egg briyani S$5.50, fried chicken S$7.50, beef S$8.50, mutton S$9.50. Egg appam S$2.50. Reported September to December 2026.",
@@ -197,15 +197,16 @@
     "SethLui, 19 December 2026: hours and prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "10 December 2026"
  },
  "woksta": {
   "name": "Woksta",
   "centre": "ABC Brickworks Market & Food Centre, 6 Jalan Bukit Merah",
   "unit": "#01-113",
   "dish": "Wok-fried pasta",
-  "known": "New: opened about late September 2026",
-  "why": "Four food publications covered it between mid-October and 4 November 2026. Eatbook called it viral but gave no figures. Two of them say it sells out before closing.",
+  "known": "New: opened September 2026",
+  "why": "Four food publications covered it between mid-October and 4 November 2026. I found no newer review, so I can't say it's still drawing crowds.",
   "about": "Spaghetti fried in a wok by a former fine-dining cook, with a coconut and onion sauce. There are three dishes: curry fried chicken, fish and coconut, and laksa seafood.",
   "price": "S$7, S$9 or S$10. Reported October and November 2026.",
   "spend": "S$7 to S$10",
@@ -232,14 +233,15 @@
     "Eatbook, 26 October 2026: independent visit"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "4 November 2026"
  },
  "curry-popo": {
   "name": "Curry Popo",
   "centre": "Alexandra Village Food Centre, Block 120 Bukit Merah Lane 1",
   "unit": "#01-37",
   "dish": "Curry chicken",
-  "known": "New: opened early August 2026",
+  "known": "New: opened August 2026",
   "why": "Reviewed by Daniel Food Diary on 20 August and by HungryGoWhere in October 2026. That is ordinary new-stall coverage. I found no sign of a craze.",
   "about": "One man, one pot of old-school curry chicken. It is creamy and mild, with potato, and you choose rice, noodles or slices of French loaf.",
   "price": "Drumstick S$6, thigh S$6.80, both S$8.80. Rice or noodles S$0.80, bread S$1.20. Reported August to October 2026.",
@@ -263,14 +265,15 @@
     "HungryGoWhere, October 2026: review and prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "October 2026"
  },
  "jin-jin": {
   "name": "Jin Jin Hot/Cold Dessert",
   "centre": "ABC Brickworks Market & Food Centre, 6 Jalan Bukit Merah",
   "unit": "#01-21",
   "dish": "Chendol and shaved ice",
-  "known": "Established local favourite",
+  "known": "Established",
   "why": "Not new. It is here because it finishes the route.",
   "about": "The \"power chendol\" has thick palm sugar, coconut milk and green jelly over ice. There are hot desserts too.",
   "price": "Power chendol S$2.50, Gangster Ice S$3.50. From a directory updated in November 2026.",
@@ -294,15 +297,16 @@
     "Hawker directory: prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": ""
  },
  "omu-place": {
   "name": "Omu Place",
   "centre": "Hong Lim Market & Food Centre, Block 531A Upper Cross Street, level 2",
   "unit": "#02-27",
   "dish": "Japanese omelette rice and udon",
-  "known": "Opened June 2026, talked about in August and September",
-  "why": "HungryGoWhere wrote in September 2026 that it was all over social feeds. A SethLui TikTok about it showed 4,590 likes on a listing dated 21 September. I found less since then.",
+  "known": "Opened June 2026",
+  "why": "The attention was in August and September 2026, when HungryGoWhere wrote that it was all over social feeds. I found no newer reports, so it's here because it fits the route.",
   "about": "Buttered rice under a soft omelette and brown sauce, from the team behind 2 Chefs Too Many. You can add a chicken or pork cutlet, or a beef hamburg.",
   "price": "Original S$5.90, chicken cutlet S$8.90, pork cutlet S$9.90, wagyu hamburg S$11.90. Menu photographed late November 2026.",
   "spend": "S$6 to S$12",
@@ -329,14 +333,15 @@
     "MakanCents: menu photographed November 2026"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "September 2026"
  },
  "outram-park": {
   "name": "Outram Park Fried Kway Teow Mee",
   "centre": "Hong Lim Market & Food Centre, Block 531A Upper Cross Street, level 2",
   "unit": "#02-17",
   "dish": "Char kway teow",
-  "known": "Established local favourite",
+  "known": "Established",
   "why": "Not new. It holds a 2026 Bib Gourmand, the Michelin Guide's award for good food at a modest price.",
   "about": "Flat rice noodles fried plate by plate with egg, cockles and dark sweet sauce.",
   "price": "About S$6 to S$8. From a 2026 directory.",
@@ -364,19 +369,20 @@
     "Hawker directory, 2026: prices and queue"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": ""
  },
  "warmhouse": {
   "name": "Warmhouse Nasi Lemak",
   "centre": "Chinatown Complex Food Centre, Block 335 Smith Street, level 2, blue zone",
   "unit": "#02-223",
   "dish": "Nasi lemak with Taiwanese popcorn chicken",
-  "known": "New: opened around October 2026",
+  "known": "New: opened mid-October 2026",
   "why": "Covered by three food publications in late October and November 2026, then named by a SethLui writer among the team's favourite stalls of the year on 19 December.",
   "about": "Coconut rice from a Singaporean and Taiwanese couple. Set B swaps the usual wing for salt-and-pepper popcorn chicken, with a soft-centred egg and their own sambal.",
   "price": "Set A with a chicken wing S$5, Set B with popcorn chicken S$5.50, up to S$6. Reported October to December 2026.",
   "spend": "S$5 to S$6",
-  "hours": "10.30am to 2pm. Open Wednesday to Saturday in every source. They disagree about Monday and Tuesday. Closed Sunday.",
+  "hours": "10.30am to 2pm. Wednesday to Saturday in every source. Two November reviews say closed Monday, a December one says closed Tuesday. Closed Sunday.",
   "mrt": "Chinatown",
   "tip": "The centre is a maze. Look for the blue zone signs, then the unit number.",
   "payment": "Not confirmed. I couldn't find how you can pay",
@@ -399,7 +405,8 @@
     "SethLui, December 2026: Monday and Wednesday to Saturday"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "19 December 2026"
  },
  "hanbroth": {
   "name": "HanBroth",
@@ -411,7 +418,7 @@
   "about": "A milky soup of pork bones and trotters, simmered for hours, with slices of pork, rice, kimchi and condiments you add yourself.",
   "price": "Original S$9.90, seaweed or herbal S$11.90, pork bossam S$9.90. Reported November 2026.",
   "spend": "S$10 to S$12",
-  "hours": "Daily, 11am to 2.30pm and 5.30pm to 8.30pm. One visitor was told 8pm.",
+  "hours": "Daily, 11am to 2.30pm and from 5.30pm. The stall's own posts give both 8pm and 8.30pm as closing time, or earlier if sold out. Arrive before 8pm.",
   "mrt": "Beauty World, Exit B, about two minutes on foot",
   "tip": "You get a buzzer, so order first and sit down.",
   "payment": "Not confirmed. I couldn't find how you can pay",
@@ -434,7 +441,8 @@
     "Eatbook, December 2026: hours, not halal-certified"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "December 2026"
  },
  "hokkien-mee-club": {
   "name": "The Hokkien Mee Club",
@@ -469,26 +477,27 @@
     "8 Days report, copied by Top In Asia, October 2026"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "19 December 2026"
  },
  "casa-osteria": {
   "name": "Casa Osteria",
   "centre": "Chomp Chomp Food Centre, 20 Kensington Park Road",
   "unit": "#01-08",
   "dish": "Pasta cooked to order",
-  "known": "Opened August 2026, recently gaining attention",
-  "why": "The Straits Times food team named it best new hawker stall in its round-up of 2026, published in mid-December.",
+  "known": "Opened August 2026, in the news in December 2026",
+  "why": "The Straits Times food team chose it as best new hawker stall in its best of 2026 list, in mid-December.",
   "about": "Two friends who moved from home-based orders to a stall. You can build your own pasta or choose a sauce such as pesto, carbonara or chilli crab.",
   "price": "Build your own from S$6.90. Chilli crab S$12.90, pesto or carbonara S$13.90. Reported October to December 2026.",
   "spend": "S$7 to S$14",
-  "hours": "4pm to 10pm, and to 11.30pm on Friday and Saturday. Closed Monday. One review says Sunday too.",
+  "hours": "4pm to 10pm on Tuesday to Thursday and Sunday, and to 11.30pm on Friday and Saturday. Closed Monday.",
   "mrt": "Serangoon, then a bus to Serangoon Gardens",
-  "tip": "Go early in the evening. Chomp Chomp fills up at dinner.",
+  "tip": "Order at the self-service screen. Go early in the evening, because Chomp Chomp fills up at dinner.",
   "payment": "Not confirmed. I couldn't find how you can pay",
   "portion": "One plate for one person.",
-  "diet": "I found no halal information. The carbonara may contain pork, so ask.",
+  "diet": "The Straits Times reports that it uses no pork or lard. I found no halal certification.",
   "trade": "No MRT within an easy walk, and the signature sauces cost twice a normal hawker plate.",
-  "certainty": "good for price, fair for Sunday",
+  "certainty": "good. Two Straits Times reports agree on the days",
   "map": "https://www.google.com/maps/search/?api=1&query=Casa+Osteria+Singapore+557269",
   "sources": [
    [
@@ -500,7 +509,8 @@
     "HungryGoWhere, October 2026: review and prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "mid-December 2026"
  },
  "hokkien-fried-prawn-mee": {
   "name": "Hokkien Fried Prawn Mee",
@@ -531,6 +541,7 @@
     "SethLui, 19 December 2026: hours and prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "latest": "19 December 2026"
  }
 }

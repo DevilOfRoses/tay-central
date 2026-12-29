@@ -1,5 +1,7 @@
 {
 const $=i=>document.getElementById(i),CFG=window.SITE,ROOT=document.currentScript?.dataset.root||'';
+// dated notes go away once their last day has passed in Singapore, even if the site hasn't been rebuilt
+const sgt=new Date(Date.now()+288e5).toISOString().slice(0,10);document.querySelectorAll('[data-until]').forEach(e=>{if(e.dataset.until<sgt)e.remove()});
 // restarts a short CSS animation on an element. Motion is only ever feedback, so nothing waits for it
 const play=(e,c)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const wa=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
@@ -84,7 +86,7 @@ if(a.work==='no'||a.work==='ns')C.push('The work documents depend on your situat
 D.push(['pp','Passport',''],['photo','Recent passport photo','Follow ICA\u2019s photo guidelines'],['edu','Educational certificates and transcripts',''],['birth','Your birth certificate or household register','If not registered in Singapore']);
 if(a.fam==='sp'||a.fam==='all')D.push(['mar','Marriage certificate','If not registered in Singapore'],['spd','Your spouse\u2019s own documents','Passport, education and work papers']);
 if(a.fam==='all'||a.fam==='kid')D.push(['kid','Children\u2019s birth certificates and passports','For unmarried children under 21']);
-if(a.fam==='ns')C.push('Settle who would apply before you start, so everyone\u2019s papers are ready together. ICA lets eligible applicants add a spouse or child later.');
+if(a.fam==='ns')C.push('Settle who would apply before you start the online form. You can\u2019t add a person to a draft without deleting it and starting again. After you submit, ICA lets eligible applicants add a spouse or child.');
 D.push(['tr','Official translations','For anything not in English']);
 if(a.past==='re')N.push('Has enough changed since my last application?');if(a.past==='pe')N.push('What should I keep updated while I wait?');
 if(a.pass!=='ep'&&a.pass!=='sp')N.push('Which ICA category, if any, might fit me?');if(a.fam&&a.fam!=='me')N.push('Who in my family should be part of the application?');

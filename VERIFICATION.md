@@ -60,12 +60,15 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 |---|---|---|---|
 | Adult card and cash fares, feeder and express fares | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
 | Adult monthly pass S$122 for ordinary buses and trains | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
-| Break-even rides | estimate | - | S$122 divided by each fare, rounded up |
+| Break-even rides, and the 22-day example | estimate | - | - |
 | Transfer rules | confirmed | https://www.ptc.gov.sg/fares/distance-fares-and-transfer-rules/ | Page opened 29 Dec 2026 |
 | Discount before 7.45am, and the Jurong East to Bishan example | confirmed | https://www.ptc.gov.sg/fares/morning-pre-peak-fares/ | Page opened 29 Dec 2026 |
 | Cards accepted, same card or phone, S$0.60 foreign card fee | confirmed | https://simplygo.com.sg/faqs/cards-and-charms/simplygo/contactless-bank-cards/ | Page opened 29 Dec 2026 |
 | No food, drink or gum on trains or in stations, except where a place is set aside for it | confirmed | https://sso.agc.gov.sg/SL/RTSA1995-RG1 | Regulation 14, version in force on 29 Dec 2026 |
 | The 54-minute commute | estimate | - | - |
+| Only citizens and PRs can apply for the Adult Monthly Travel Card; online applications paused | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/adult/adult-monthly-travel-card/ | Page opened 29 Dec 2026 |
+| Who gets a School Smart Card | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/students/school-smart-cardnon-moe-school-smart-concession-card/ | Page opened 29 Dec 2026 |
+| Children under 0.9 m, and under 7 with a card | confirmed | https://simplygo.com.sg/concession-monthly-travel-cards/child/child-concession-card/ | Read 29 Dec 2026 |
 
 ## Hawker stalls people are talking about in Singapore, December 2026
 
@@ -76,11 +79,11 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | The Ceylonese Affair: unit, price, days and why it is listed | confirmed | https://eatbook.sg/the-ceylonese-affair/ | good. Three publications agree on the days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | Woksta: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/11/04/woksta/ | good. Five sources agree on the unit, days and prices. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | HanBroth: unit, price, days and why it is listed | confirmed | https://www.asiaone.com/lifestyle/hanbroth-busan-pork-soup-opening-masterchef-singapore-winner | good. Closing time varies by source. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Casa Osteria: unit, price, days and why it is listed | confirmed | https://sg.news.yahoo.com/st-food-team-best-food-001000573.html | good for price, fair for Sunday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
+| Casa Osteria: days, price, award and no pork or lard | confirmed | https://sg.news.yahoo.com/st-food-team-best-food-001000573.html | Passage read 29 Dec 2026. Not confirmed with the stall |
 | Warmhouse Nasi Lemak: unit, price, days and why it is listed | confirmed | https://hungrygowhere.com/critics-reviews/warmhouse-nasi-lemak-review/ | good for price and unit, uncertain for Monday and Tuesday. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | The Hokkien Mee Club: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/ | good for price, fair for days. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | Hokkien Fried Prawn Mee: unit, price, days and why it is listed | estimate | https://sethlui.com/hokkien-fried-prawn-mee-toa-payoh-singapore-dec-2026/ | fair. One publication only. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
-| Hawkers' Street at Kallang Wave Mall: opening date, hours, halal-certified stalls | confirmed | https://sethlui.com/hawkers-street-opens-kallang-singapore-dec-2026/ | Written before it opened |
+| Hawkers' Street: open since 11 December, prices and halal-certified stalls | market data | https://www.littledayout.com/hawkers-street-kallang-wave-mall-stalls-food/ | Pages opened 29 Dec 2026. One prices article, one sponsored visit |
 
 ## Singapore know-how: addresses, takeaway and sharing a block
 
@@ -92,7 +95,9 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Suggestions for less noise | confirmed | https://www.oneservice.gov.sg/past-engagements/community-advisory-panel-on-neighbourhood-noise/ | Page opened 29 Dec 2026 |
 | Clearing trays is required | confirmed | https://www.nea.gov.sg/our-services/hawker-management/clear-your-table-and-return-your-tray | Checked for the hawker guide on 28 Dec 2026, not reopened |
 | No food, drink or gum on trains or in stations, except where a place is set aside for it | confirmed | https://sso.agc.gov.sg/SL/RTSA1995-RG1 | Regulation 14, version in force on 29 Dec 2026 |
-| Address format, words and habits | estimate | - | Common usage. Marcus to confirm |
+| Floor and unit format, and one postcode for each building | confirmed | https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sgpEn.pdf | Read 29 Dec 2026, with the National Library article |
+| 1.2 m corridor space, shoe racks, clothes racks, stairs and plants | confirmed | https://www.scdf.gov.sg/home/community-and-volunteers/fire-emergency-guides/fire-safety-guidelines-for--residential-estate | Page opened 29 Dec 2026 |
+| Words, habits, takeaway charges and laundry | estimate | - | - |
 
 ## Your first 30 days in Singapore
 
@@ -275,11 +280,12 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Children's Garden at Gardens by the Bay: free, hours, ages, new entrance | confirmed | https://www.gardensbythebay.com.sg/en/things-to-do/attractions/far-east-organization-childrens-garden.html | Page opened 29 Dec 2026 |
 | Light show times, and the Supertree Grove closure to 3 January 2027 | confirmed | https://www.gardensbythebay.com.sg/en/things-to-do/attractions/far-east-organization-childrens-garden.html | Page opened 29 Dec 2026 |
 | Library fees and loans by status | confirmed | https://www.nlb.gov.sg/main/services/library-membership/types-of-membership | Page opened 29 Dec 2026 |
-| National Museum: free for citizens and PRs, opening hours, New Year's Day | confirmed | https://www.nationalmuseum.nhb.gov.sg/ | Page opened 29 Dec 2026 |
-| Anyone may read in a public library without joining | open question | https://www.nlb.gov.sg/main/services/library-membership/types-of-membership | Read in a search result. Confirm on the library site |
+| National Museum prices, hours and free entry | confirmed | https://www.nationalmuseum.nhb.gov.sg/plan-your-visit/visitor-information/admissions | Page opened 29 Dec 2026 |
+| Some self-service libraries ask for a card or day pass | confirmed | https://nlb.gov.sg/main/visit-us/public-libraries-singapore/Grab-N-Go-Libraries | Read 29 Dec 2026 |
 | S$1.88 for a 7.3 to 8.2 km ride | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
 | Hawker lunch at about S$4.50 | estimate | - | From the hawker guide |
 | What to bring and rain plans | estimate | - | - |
+| Children's Garden closing dates in 2027 | confirmed | https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html | Page opened 29 Dec 2026 |
 
 ## Can I bring my spouse and children to Singapore?
 
@@ -304,8 +310,9 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | S$755.40 for a full day | estimate | - | S$320 plus S$435.40 |
 | Registration 23 to 31 March 2026, for citizens and PRs | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/register | Page opened 29 Dec 2026 |
 | Age bands for infant care and childcare | confirmed | https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview | Page opened 29 Dec 2026 |
-| Whether a child with two foreign parents can join an MOE Kindergarten | open question | https://www.moe.gov.sg/preschool/moe-kindergarten/register | See the hold list |
+| International students with a citizen parent may be considered for leftover places | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/register | Page opened 29 Dec 2026. It says nothing about two foreign parents, and the guide says so |
 | The second-salary example | estimate | - | - |
+| Star Learners fees for citizens, PRs and foreigners | market data | https://starlearners.com.sg/admission/fees-and-subsidies/ | Operator's own page, last changed 28 Dec 2026 |
 
 ## Local vs international schools in Singapore
 
@@ -350,6 +357,8 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Categories, fees, processing time and factors | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | Page updated 25 Nov 2026 |
 | Employer letter within 3 months; 6 months of payslips | confirmed | https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf | - |
 | Changes are made in the e-Service while the application is pending | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
+| Nobody can be added to a draft | confirmed | https://ask.gov.sg/ica/questions/clxwhkixt0076dsotiyee4ol5 | Page opened 29 Dec 2026 |
+| Eligible applicants can add a spouse or child after submitting | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyi00f8dsot7lxpjzvp | Page opened 29 Dec 2026 |
 
 ## PR rejected before? What to review before applying again
 
@@ -383,6 +392,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Eligible applicants can add a spouse or child after applying | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyi00f8dsot7lxpjzvp | Page opened 29 Dec 2026 |
 | Where to update marital status | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
 | CPF of 5%, 15% and 20% from pay in years one, two and three | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | Rates for age 55 and below, checked 29 Dec 2026 |
+| Nobody can be added to a draft; delete it and start again | confirmed | https://ask.gov.sg/ica/questions/clxwhkixt0076dsotiyee4ol5 | Page opened 29 Dec 2026 |
 
 ## PR approved? What to do next
 

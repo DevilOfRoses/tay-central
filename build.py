@@ -113,6 +113,7 @@ if cmd=='publish':
     for s in pick:
         if s not in A:stop(f'no article called {s}')
         if A[s]['status']!='reviewed':stop(f'{s} is "{A[s]["status"]}". Only a reviewed article can be published')
+        if (A[s].get('review_due') or '9')<=TODAY:stop(f'{s} was due for a fact check on {A[s]["review_due"]}. Check it again and update "reviewed" and "review_due" before publishing')
         t=open(A[s]['file'],encoding='utf-8').read();i=t.index('<!--')+4;j=t.index('-->');m=json.loads(t[i:j]);m.update(status='published',published=TODAY,approved_by=who)
         p=problems(s,{**A[s],**m},A)
         if p:stop('; '.join(p))
@@ -160,7 +161,7 @@ def stall(k):
     row=lambda a,b:f'<div><dt>{a}</dt><dd>{b}</dd></div>'
     opt=lambda f,a:row(a,E(s[f])) if s.get(f) else ''
     src='; '.join(f'<a href="{E(u)}">{E(n)}</a>' for u,n in s['sources'])
-    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p>'+dish(k,s)+f'<p>{E(s["about"])}</p><dl>'+opt('why','Why it\'s here')+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+opt('mrt','Station')+row('Price',E(s['price']))+opt('spend','Allow each')+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+opt('trade','Trade-off')+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:])} Sources: {src}.</p></section>'
+    return f'<section class="stall"><h3>{E(s["name"])}</h3><p class="dish">{E(s["dish"])}<span>{E(s["known"])}</span></p>'+dish(k,s)+f'<p>{E(s["about"])}</p><dl>'+opt('why','Why it\'s here')+row('Find it',f'{E(s["centre"])}, <b>{E(s["unit"])}</b>. <a href="{E(s["map"])}" target="_blank" rel="noopener">Open in Google Maps</a>')+opt('mrt','Station')+(row('Latest report found',E(s['latest'][0].upper()+s['latest'][1:])) if s.get('latest') else '')+row('Price',E(s['price']))+opt('spend','Allow each')+row('Open',E(s['hours']))+row('Ordering',E(s['tip']))+('' if s['payment'].startswith('Not confirmed') else row('Paying',E(s['payment'])))+row('Portions',E(s['portion']))+row('Diet',E(s['diet']))+opt('trade','Trade-off')+f'</dl><p class="note">Checked {D(s["checked"])}. How sure I am: {E(s["certainty"][0].lower()+s["certainty"][1:].rstrip("."))}. Sources: {src}.</p></section>'
 STALLS=data('content/stalls.json')
 for k,s in STALLS.items():
     lack=[f for f in('name','centre','unit','dish','about','price','hours','tip','payment','portion','known','certainty','diet','map','sources','checked') if not s.get(f)]
@@ -260,6 +261,8 @@ net=lambda s,i:s-int(min(s,CPF['ordinary_wage_ceiling'])*CPF['years'][i]['employ
 def cpftable():
     return '<table data-k="example" data-c="Worked out from CPF Board rates. Take-home pay each month"><thead><tr><th>Salary</th>'+''.join(f'<th>{y["name"]}</th>' for y in CPF['years'])+'</tr></thead><tbody>'+''.join(f'<tr><th>{M(s)}</th>'+''.join(f'<td>{M(net(s,i))}</td>' for i in range(3))+'</tr>' for s in(5000,6000,8000,10000,12000))+'</tbody></table>'
 def fill(t):
+    # {{until:2027-01-03}} ... {{end}} disappears after that day: at the next build, and in the browser if nobody has rebuilt since
+    t=re.sub(r'\{\{until:(\d{4}-\d{2}-\d{2})\}\}(.*?)\{\{end\}\}',lambda m:'' if m[1]<TODAY else f'<span data-until="{m[1]}">{m[2]}</span>',t,flags=re.S)
     t=re.sub(r'\{\{photo:([a-z0-9-]+)\}\}',lambda m:photo(m[1]),t);t=re.sub(r'\{\{photo-first:([a-z0-9-]+)\}\}',lambda m:photo(m[1],True),t);t=re.sub(r'\{\{video:([a-z0-9-]+)\}\}',lambda m:video(m[1]),t);t=re.sub(r'\{\{towns:([a-z,]+)\}\}',lambda m:pair(m[1].split(','))+bylines(m[1].split(',')),t);t=re.sub(r'\{\{ticklist:([a-z0-9-]+)\}\}',lambda m:ticklist(m[1]),t);t=t.replace('{{budget_bars}}',bbars()).replace('{{cups}}',cups());t=re.sub(r'\{\{closures:([a-z0-9,-]+)\}\}',lambda m:closures(m[1]),t)
     t=re.sub(r'\{\{cpf_net:(\d+):(\d)\}\}',lambda m:M(net(int(m[1]),int(m[2]))),t).replace('{{cpf_table}}',cpftable()).replace('{{cpf_rates}}',''.join(f'<tr><th>{y["name"]}</th><td>{y["employee"]*100:.0f}%</td><td>{y["employer"]*100:.0f}%</td></tr>' for y in CPF['years']))
     t=re.sub(r'\{\{stall:([a-z-]+)\}\}',lambda m:stall(m[1]),t)

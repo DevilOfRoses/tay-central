@@ -16,6 +16,14 @@ def art(d,s,m,b='<h2>One</h2><p>Body text.</p>',l='en'):os.makedirs(f'{d}/conten
 def meta(d,s,**k):
     p=f'{d}/content/en/{s}.html';t=open(p).read();m=json.loads(t[4:t.index('-->')]);m.update(k);open(p,'w').write('<!--\n'+json.dumps(m)+'\n'+t[t.index('-->'):])
 alltext=lambda d:''.join(open(f).read() for f in glob.glob(d+'/dist/**/*.*',recursive=True) if f.endswith(('.html','.xml','.js')))
+def shut(w):
+    """Closes a browser window only after every request the test is answering has finished. Closing mid-answer printed a CancelledError."""
+    w.unroute_all(behavior='wait');w.close()
+class Srv(ThreadingHTTPServer):
+    """A browser that leaves a page drops its downloads. That is normal, so only other server errors are printed."""
+    def handle_error(s,rq,ad):
+        if not isinstance(sys.exc_info()[1],(BrokenPipeError,ConnectionResetError)):SERR.append(repr(sys.exc_info()[1]));super().handle_error(rq,ad)
+SERR=[]
 def serve(d):
     hf=[l.strip().split(': ',1) for l in open(d+'/_headers').read().split('/assets/')[0].splitlines()[1:] if ': ' in l]
     class Q(SimpleHTTPRequestHandler):
@@ -23,7 +31,7 @@ def serve(d):
             for a,b in hf:s.send_header(a,b)
             super().end_headers()
         def log_message(s,*a):0
-    h=ThreadingHTTPServer(('localhost',0),functools.partial(Q,directory=d));threading.Thread(target=h.serve_forever,daemon=True).start();return h,f'http://localhost:{h.server_port}/'
+    h=Srv(('localhost',0),functools.partial(Q,directory=d));threading.Thread(target=h.serve_forever,daemon=True).start();return h,f'http://localhost:{h.server_port}/'
 
 print('--- adding, holding and publishing articles')
 d=copy();o=build(d);chk('clean build',o[0]==0,o[1]);base=len(re.findall('<loc>',open(d+'/dist/sitemap.xml').read()))
@@ -46,6 +54,8 @@ D3=('singapore-citizenship','after-pr-approval','cpf-after-pr','food-spots-decem
 chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 11 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
 chk('the eleven drafts, their titles, stalls, photos and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t and not any(x in t for x in('Woksta','Ceylonese','HanBroth','Queenstown and Alexandra','Hong Lim','Jacob Ballas','KCare','simplygo','key employment terms','void deck is','Void deck</th>')) and not glob.glob(L+'/dist/assets/hong-lim*'))
 pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==11 and 'Draft by Claude. Not yet read by Marcus' in pv)
+UT=lambda q:re.findall(r'data-until="([\d-]+)"',q);d=copy();p_=d+'/content/en/pr-rejected.html';x_=open(p_).read();open(p_,'w').write(x_+'<p>Keep{{until:2099-01-01}} FUTURENOTE{{end}}{{until:2020-01-01}} PASTNOTE{{end}}</p>');o=build(d);t_=open(d+'/dist/guides/pr-rejected/index.html').read();chk('dated notes: shown until their day, dropped afterwards',o[0]==0 and 'FUTURENOTE' in t_ and 'PASTNOTE' not in t_ and UT(t_)==['2099-01-01'],o[1])
+meta(d,'pr-rejected',review_due='2026-12-01');o=build(d,'publish','pr-rejected','--approved-by','Tester');chk('a guide past its check date cannot be published',o[0]!=0 and 'due for a fact check' in o[1],o[1])
 d=copy();meta(d,'after-pr-approval',status='reviewed',reviewed='2026-12-29',reviewed_by='Test');o=build(d);chk('a draft with open questions cannot move on',o[0]!=0 and 'under "hold"' in o[1],o[1])
 d=copy();o=build(d,'publish','ep-vs-pr');chk('publishing without naming who read it is refused',o[0]!=0 and '--approved-by' in o[1],o[1]);build(d,'publish','ep-vs-pr','--approved-by','Real Reader');chk('and records the name given','"approved_by": "Real Reader"' in open(d+'/content/en/ep-vs-pr.html').read())
 j=json.load(open(HERE+'/content/journeys.json'));g={x for v in j.values() for q in v['stages'] for x in q['guides']};chk('every guide belongs to a journey',g=={os.path.basename(f)[:-5] for f in glob.glob(HERE+'/content/en/*.html')},g)
@@ -176,7 +186,9 @@ with sync_playwright() as p:
     for st,want in((200,'has accepted'),(500,'NOT sent'),(0,'NOT sent')):
         st!=200 and c.unroute('https://form.test/**');c.route('https://form.test/**',(lambda s:lambda r:r.fulfill(status=s,body='{}',headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}) if s else r.abort())(st));pg.goto(U2+'contact/');fill();pg.wait_for_timeout(300);chk(f'form service answer {st or "offline"}: {want}',want in pg.inner_text('#enq-out'),pg.inner_text('#enq-out'))
     chk('failed enquiry keeps what was typed',pg.input_value('#e-name')=='Test' and pg.input_value('#e-detail')=='a@b.co' and pg.is_enabled('#e-go'))
-    c.unroute('https://form.test/**');c.route('https://form.test/**',lambda r:0);pg.goto(U2+'contact/');fill();chk('sending state shows and blocks a second click',pg.inner_text('#e-go')=='Sending\u2026' and pg.is_disabled('#e-go'))
+    HELD=[];c.unroute('https://form.test/**');c.route('https://form.test/**',lambda r:HELD.append(r));pg.goto(U2+'contact/');fill();chk('sending state shows and blocks a second click',pg.inner_text('#e-go')=='Sending\u2026' and pg.is_disabled('#e-go'))
+    # the request above is left waiting on purpose, to see the button while it sends. End it here, or it is cancelled when the browser shuts and prints a CancelledError
+    [r.abort() for r in HELD];c.unroute('https://form.test/**');pg.wait_for_timeout(150)
     pg.goto(U2+'contact/');pg.evaluate("document.getElementById('e-site').value='spam'");fill();chk('hidden trap field stops bots, never claims success','was not sent' in pg.inner_text('#enq-out'))
     nj=b.new_context(java_script_enabled=False);np=nj.new_page();np.goto(U+'contact/');n1=np.inner_text('main');np.goto(U+'pr-document-checklist/');n2=np.inner_text('main');np.goto(U+'guides/pr-rejected/');chk('without JavaScript: guides read, tools explain themselves','needs JavaScript' in n1 and 'needs JavaScript' in n2 and 'ICA' in np.inner_text('article'))
     print('--- accessibility and layout, every page at seven sizes');bad={}
@@ -253,6 +265,9 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width':1280,'height':900});pg.goto(U+'how-marcus-can-help/');h2=pg.locator('main h2').all_inner_texts();chk('service page order: what we clear up, situation, who does what, engagement, fees, limits, on your own',h2==['What we can clear up first','Start with your situation','Who does what',"If you want SRP's help",'Fees',"What a consultant can and can't do",'Applying on your own','Tell me where things stand'] and pg.locator('main .btn').first.bounding_box()['y']<700,h2)
     chk('no promise of a free consultation or a reply time anywhere',not re.search(r'consultation is free|free (first )?consult|complimentary|within \d+ (hours|minutes)|reply (today|within)',alltext(d),re.I))
     chk('contact prompts ask for one thing, not a list of personal details',not [k for k,m in ((os.path.basename(f)[:-5],json.loads(open(f).read()[4:open(f).read().index('-->')])) for f in glob.glob(d+'/content/en/*.html')) if m.get('ask_prompt') and len(m['ask_prompt'])>140])
+    AR=[open(HERE+'/content/en/'+x+'.html').read().split('-->')[1] for x in('applying-with-family','singapore-pr-application')]+[open(HERE+'/site.js').read().replace('\\u2019',"'")]
+    chk('draft stage and after submission are told apart in the family guide, application guide and checklist',all(re.search(r"can't add a person",x) and re.search(r'[Ee]ligible applicants (can|add)|lets eligible applicants add',x) and re.search(r'[Ss]ubmit',x) for x in AR))
+    tr=open(HERE+'/content/en/mrt-bus-fares-and-commute.html').read().split('-->')[1];chk('monthly pass: who can apply comes before any sum',0<tr.index('Only Singapore citizens and PRs')<tr.index('S$118.80'))
     print('--- navigation and what is offered')
     NV=['PR & citizenship','Living here','Local Finds','Tools','Moving here','How I can help'];pg.set_viewport_size({'width':1280,'height':900});pg.goto(U);chk('main menu in the agreed order, All guides beside search and in the footer',pg.locator('#menu>a').all_inner_texts()==NV and pg.locator('.sec a').is_visible() and pg.locator('footer a',has_text='All guides').count()==1)
     chk('homepage sections: PR, living, Local Finds, each with its own photo',[x.lower() for x in pg.locator('.ways a.plate').all_inner_texts()]==['pr & citizenship','living in singapore','local finds'] and [x.split('/')[-1].split('-')[0] for x in pg.eval_on_selector_all('.way img','e=>e.map(x=>x.getAttribute("src"))')]==['dragon','bus','kaya'] and 'hawker-food' in pg.locator('.way-food').inner_html() and 'hawker-food' not in pg.locator('.way-live').inner_html() and pg.locator('.ways a[href*="moving-to"]').count()==0)
@@ -354,9 +369,9 @@ with sync_playwright() as p:
     g.goto(W0+'how-marcus-can-help/');g.wait_for_timeout(100);ev.clear();g.locator('.paths .btn').first.click(button='middle');g.wait_for_timeout(150);chk('from the help page it still names the last guide read, and a middle click counts',len(ev)==1 and ev[0]['p']['article']=='pr-rejected' and ev[0]['p']['page']=='/how-marcus-can-help/',ev)
     g.goto(W0+'guides/singapore-monthly-budget/');g.wait_for_timeout(100);ev.clear();g.fill('#b-sal','7654');g.fill('#bl-0','4321');g.goto(W0+'contact/');g.fill('#e-name','Tan Secret');g.select_option('#e-method','Email');g.fill('#e-detail','secret@example.com');g.select_option('#e-topic','PR rejected before');g.fill('#e-message','private words');g.check('#e-consent');g.click('#e-go');g.wait_for_timeout(200);raw=json.dumps(ev)
     chk('tool use and a prepared email are counted once each',[e['n'] for e in ev if e['n']!='pageview']==['tool_used','enquiry_prepared'] and ev[-1]['p']['topic']=='PR rejected before' and ev[-1]['p']['landing']=='/guides/salary-needed/',ev);chk('nothing typed is ever sent',not re.search('Tan|secret|private|7654|4321',raw),raw)
-    chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic','subject'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);w.close()
-    w,g,ev,hits,errs=world('deploy-preview-7--tay-central.netlify.app');g.goto('https://deploy-preview-7--tay-central.netlify.app/guides/pr-rejected/');g.wait_for_timeout(200);chk('previews and copies load and count nothing',not hits and g.evaluate("typeof window.plausible")=='undefined',hits);w.close()
-    w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.locator('.hero .btn').first.click();g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);w.close()
+    chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic','subject'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);shut(w)
+    w,g,ev,hits,errs=world('deploy-preview-7--tay-central.netlify.app');g.goto('https://deploy-preview-7--tay-central.netlify.app/guides/pr-rejected/');g.wait_for_timeout(200);chk('previews and copies load and count nothing',not hits and g.evaluate("typeof window.plausible")=='undefined',hits);shut(w)
+    w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.locator('.hero .btn').first.click();g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);shut(w)
     print('--- search')
     S=lambda x:subprocess.run([sys.executable,'seo_check.py'],cwd=x,capture_output=True,text=True)
     s1,s2=S(d6),S(d5);chk('every production page passes the search check',s1.returncode==0,s1.stdout);chk('and every staging page, which stays hidden',s2.returncode==0,s2.stdout)
@@ -366,5 +381,5 @@ with sync_playwright() as p:
     print('--- private preview');pg.set_viewport_size({'width':1200,'height':800});pg.goto(f'file://{d}/preview.html');shot('home')
     V=set(pg.eval_on_selector_all('[data-view]','e=>e.map(x=>x.dataset.view)'));ids=pg.eval_on_selector_all('[id]','e=>e.map(x=>x.id)');L=set(pg.eval_on_selector_all('a[href^="#"]','e=>e.map(x=>x.getAttribute("href").slice(1))'));chk('links',not(L-V-set(ids)),L-V-set(ids));chk('unique ids',len(ids)==len(set(ids)))
     pg.evaluate("location.hash='pr-rejected'");pg.wait_for_timeout(100);pg.click('[data-view=pr-rejected] aside a >> nth=2');pg.wait_for_timeout(100);chk('on-this-page links',pg.evaluate('scrollY')>200)
-    chk('no script errors',not er,er);b.close()
+    chk('no script errors',not er,er);chk('no errors from the test server',not SERR,SERR);b.close()
 print(f'\n{F[0]} passed, {F[1]} failed. Skipped, needs you or a live site: real email and WhatsApp delivery, a screen reader, iPhone and Safari.');sys.exit(bool(F[1]))

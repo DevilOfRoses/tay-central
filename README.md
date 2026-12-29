@@ -113,3 +113,8 @@ This folder lives in a public GitHub repository, so never save private files, cl
 - `{{ticklist:key}}`: a tick list from `content/checklists.json`.
 
 **Video.** `{{video:key}}` with an entry in `content/videos.json`: `title`, `file` (MP4), `poster`, `captions` (VTT), `transcript` (a list of paragraphs), `length`, `width`, `height`. All are required. Nothing loads until the visitor presses play. Keep files under about 15 MB.
+
+## Text that expires
+- `{{until:2027-01-03}} text {{end}}` in a guide shows the text up to and including that day. The next build drops it, and the browser hides it if nobody has rebuilt since.
+- A guide whose `review_due` date has arrived can't be published. Check its sources again, then update `reviewed` and `review_due`.
+- `latest` in `content/stalls.json` is the date of the newest report found about a stall. Leave it empty for an established stall.
