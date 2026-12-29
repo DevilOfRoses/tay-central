@@ -97,7 +97,8 @@
      "food-spots-december-2026",
      "what-to-eat-queenstown-alexandra",
      "what-to-eat-chinatown-hong-lim",
-     "choosing-a-neighbourhood"
+     "choosing-a-neighbourhood",
+     "free-family-weekends"
     ]
    },
    {
@@ -105,7 +106,8 @@
     "text": "Sort these out before you need them.",
     "guides": [
      "seeing-a-doctor",
-     "hire-a-helper"
+     "hire-a-helper",
+     "childcare-for-foreign-families"
     ]
    },
    {
@@ -113,7 +115,8 @@
     "text": "See where your salary goes each month.",
     "guides": [
      "singapore-monthly-budget",
-     "open-bank-account"
+     "open-bank-account",
+     "mrt-bus-fares-and-commute"
     ]
    },
    {
@@ -157,6 +160,7 @@
     "name": "Before you accept the job",
     "text": "Is the salary enough, and does it fit the pass?",
     "guides": [
+     "singapore-job-offer",
      "salary-needed",
      "is-6000-enough",
      "ep-vs-s-pass"
@@ -168,7 +172,8 @@
     "guides": [
      "bring-family",
      "6000-family-of-three",
-     "local-vs-international-school"
+     "local-vs-international-school",
+     "childcare-for-foreign-families"
     ]
    },
    {
@@ -176,6 +181,7 @@
     "text": "Choose the area first, then check the rental rules.",
     "guides": [
      "choosing-a-neighbourhood",
+     "mrt-bus-fares-and-commute",
      "rent-hdb-foreigner"
     ]
    },
@@ -184,7 +190,8 @@
     "text": "Three deadlines, then the small things.",
     "guides": [
      "first-30-days",
-     "open-bank-account"
+     "open-bank-account",
+     "singapore-know-how"
     ]
    }
   ],

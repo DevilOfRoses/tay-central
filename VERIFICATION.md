@@ -36,6 +36,37 @@ Status: published. Checked: 2026-12-27 by Claude, against the pages listed in ch
 | HDB quota for whole flats and six-month minimum | confirmed | https://www.hdb.gov.sg/business-partners/estate-agents-and-salespersons/guide-for-estate-agents-renting-a-flat/regulations | Checked 26 Dec 2026 |
 | How to compare areas | estimate | - | Practical suggestions |
 
+## How to read a Singapore job offer before you sign
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| What counts as fixed monthly salary | confirmed | https://wponline.mom.gov.sg/common/jsp/SalaryDefinition.htm | Page opened 29 Dec 2026 |
+| Key employment terms in writing within 14 days, for employees covered by the Employment Act | confirmed | https://www.mom.gov.sg/employment-practices/contract-of-service/what-is-a-contract-of-service | Page opened 29 Dec 2026 |
+| List of terms | confirmed | https://www.mom.gov.sg/employment-practices/contract-of-service/key-employment-terms | Page opened 29 Dec 2026 |
+| Payslip with payment or within three working days, and what it lists | confirmed | https://www.mom.gov.sg/employment-practices/salary/itemised-payslips | Page opened 29 Dec 2026 |
+| CPF is payable for citizens and PRs | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | Page opened 29 Dec 2026 |
+| S$6,000 fixed salary to bring family | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | Checked for the bring-family guide on 26 Dec 2026, not reopened |
+| 1799 ScamShield helpline, 24 hours | confirmed | https://www.scamshield.gov.sg/ | Page opened 29 Dec 2026 |
+| Both offers and the S$7,000 package | estimate | - | - |
+| Questions for HR and warning signs | estimate | - | - |
+
+## MRT and bus fares, and how to work out your real commute
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Adult card and cash fares, feeder and express fares | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
+| Adult monthly pass S$122 for ordinary buses and trains | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
+| Break-even rides | estimate | - | S$122 divided by each fare, rounded up |
+| Transfer rules | confirmed | https://www.ptc.gov.sg/fares/distance-fares-and-transfer-rules/ | Page opened 29 Dec 2026 |
+| Discount before 7.45am, and the Jurong East to Bishan example | confirmed | https://www.ptc.gov.sg/fares/morning-pre-peak-fares/ | Page opened 29 Dec 2026 |
+| Cards accepted, same card or phone, S$0.60 foreign card fee | confirmed | https://simplygo.com.sg/faqs/cards-and-charms/simplygo/contactless-bank-cards/ | Page opened 29 Dec 2026 |
+| No food, drink or gum on trains or in stations, except where a place is set aside for it | confirmed | https://sso.agc.gov.sg/SL/RTSA1995-RG1 | Regulation 14, version in force on 29 Dec 2026 |
+| The 54-minute commute | estimate | - | - |
+
 ## Hawker stalls people are talking about in Singapore, December 2026
 
 Status: draft. Checked: not yet by nobody. Published: not yet.
@@ -50,6 +81,18 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | The Hokkien Mee Club: unit, price, days and why it is listed | confirmed | https://danielfooddiary.com/2026/10/07/thehokkienmeeclub/ | good for price, fair for days. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | Hokkien Fried Prawn Mee: unit, price, days and why it is listed | estimate | https://sethlui.com/hokkien-fried-prawn-mee-toa-payoh-singapore-dec-2026/ | fair. One publication only. Read 29 Dec 2026, mostly through search results. Not confirmed with the stall |
 | Hawkers' Street at Kallang Wave Mall: opening date, hours, halal-certified stalls | confirmed | https://sethlui.com/hawkers-street-opens-kallang-singapore-dec-2026/ | Written before it opened |
+
+## Singapore know-how: addresses, takeaway and sharing a block
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Quiet hours 10.30pm to 7am, the proposal for 10pm to 8am and the government reply | confirmed | https://www.oneservice.gov.sg/past-engagements/community-advisory-panel-on-neighbourhood-noise/ | Page opened 29 Dec 2026 |
+| Suggestions for less noise | confirmed | https://www.oneservice.gov.sg/past-engagements/community-advisory-panel-on-neighbourhood-noise/ | Page opened 29 Dec 2026 |
+| Clearing trays is required | confirmed | https://www.nea.gov.sg/our-services/hawker-management/clear-your-table-and-return-your-tray | Checked for the hawker guide on 28 Dec 2026, not reopened |
+| No food, drink or gum on trains or in stations, except where a place is set aside for it | confirmed | https://sso.agc.gov.sg/SL/RTSA1995-RG1 | Regulation 14, version in force on 29 Dec 2026 |
+| Address format, words and habits | estimate | - | Common usage. Marcus to confirm |
 
 ## Your first 30 days in Singapore
 
@@ -222,6 +265,22 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | PR households need 3 years as PRs to buy resale | confirmed | https://www.hdb.gov.sg/-/media/managing-my-home/selling-a-flat/process-for-selling-a-flat/option-to-purchase/OTP-Important-Notes.pdf | - |
 | Rental scam and agreement advice | estimate | - | Practical suggestions |
 
+## Free and cheap family weekends in Singapore
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Jacob Ballas: free, hours, closing day, who may enter, Tree House closed | confirmed | https://sbg.nparks.gov.sg/attractions/jacob-ballas-childrens--garden/ | Page opened 29 Dec 2026 |
+| Children's Garden at Gardens by the Bay: free, hours, ages, new entrance | confirmed | https://www.gardensbythebay.com.sg/en/things-to-do/attractions/far-east-organization-childrens-garden.html | Page opened 29 Dec 2026 |
+| Light show times, and the Supertree Grove closure to 3 January 2027 | confirmed | https://www.gardensbythebay.com.sg/en/things-to-do/attractions/far-east-organization-childrens-garden.html | Page opened 29 Dec 2026 |
+| Library fees and loans by status | confirmed | https://www.nlb.gov.sg/main/services/library-membership/types-of-membership | Page opened 29 Dec 2026 |
+| National Museum: free for citizens and PRs, opening hours, New Year's Day | confirmed | https://www.nationalmuseum.nhb.gov.sg/ | Page opened 29 Dec 2026 |
+| Anyone may read in a public library without joining | open question | https://www.nlb.gov.sg/main/services/library-membership/types-of-membership | Read in a search result. Confirm on the library site |
+| S$1.88 for a 7.3 to 8.2 km ride | confirmed | https://www.ptc.gov.sg/fares/public-transport-fares-and-passes/ | Page opened 29 Dec 2026 |
+| Hawker lunch at about S$4.50 | estimate | - | From the hawker guide |
+| What to bring and rain plans | estimate | - | - |
+
 ## Can I bring my spouse and children to Singapore?
 
 Status: published. Checked: 2026-12-26 by Claude, against the pages listed in checks. Published: 2026-12-28.
@@ -231,6 +290,22 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Fixed salary of S$6,000; household income not counted; EP or S Pass | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | - |
 | Parents need S$12,000; other Long-Term Visit Pass relatives | confirmed | https://www.mom.gov.sg/passes-and-permits/long-term-visit-pass/eligibility | - |
 | Working on a Dependant's Pass needs a work pass; Letter of Consent for some business owners | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/working-in-singapore | Page updated 25 Mar 2026 |
+
+## Childcare and preschool in Singapore if your child is not a citizen
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Subsidies are for citizen children in ECDA-licensed centres | confirmed | https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview | Page opened 29 Dec 2026 |
+| Subsidy depends on income and the mother's work | confirmed | https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview | Page opened 29 Dec 2026 |
+| S$160 and S$320 a month in 2027; KCare up to S$435.40 | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/fees | Page opened 29 Dec 2026 |
+| Full-day pilot at Rivervale and West View, S$735 for PRs | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/fees | Page opened 29 Dec 2026 |
+| S$755.40 for a full day | estimate | - | S$320 plus S$435.40 |
+| Registration 23 to 31 March 2026, for citizens and PRs | confirmed | https://www.moe.gov.sg/preschool/moe-kindergarten/register | Page opened 29 Dec 2026 |
+| Age bands for infant care and childcare | confirmed | https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview | Page opened 29 Dec 2026 |
+| Whether a child with two foreign parents can join an MOE Kindergarten | open question | https://www.moe.gov.sg/preschool/moe-kindergarten/register | See the hold list |
+| The second-salary example | estimate | - | - |
 
 ## Local vs international schools in Singapore
 
@@ -274,6 +349,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 |---|---|---|---|
 | Categories, fees, processing time and factors | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | Page updated 25 Nov 2026 |
 | Employer letter within 3 months; 6 months of payslips | confirmed | https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf | - |
+| Changes are made in the e-Service while the application is pending | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
 
 ## PR rejected before? What to review before applying again
 
@@ -304,6 +380,9 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 |---|---|---|---|
 | S$100 per applicant; aged parents of citizens only | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | - |
 | Sponsored sons liable for National Service | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
+| Eligible applicants can add a spouse or child after applying | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyi00f8dsot7lxpjzvp | Page opened 29 Dec 2026 |
+| Where to update marital status | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
+| CPF of 5%, 15% and 20% from pay in years one, two and three | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | Rates for age 55 and below, checked 29 Dec 2026 |
 
 ## PR approved? What to do next
 
@@ -312,12 +391,12 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Claim | Result | Source | Note |
 |---|---|---|---|
 | Approval in principle is not an immigration pass | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Read 29 Dec 2026 |
-| S$20, S$50 and S$50 fees | confirmed | https://www.ica.gov.sg/reside/PR | Read through a search result |
-| PR is granted after the formalities are complete | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Read through a search result |
+| S$20, S$50 and S$50 fees | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Page opened 29 Dec 2026 |
+| PR is granted after the formalities are complete | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Page opened 29 Dec 2026 |
 | No need to cancel an Employment Pass when the holder becomes a PR | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/cancel-a-pass | Read through a search result |
 | CPF payable from the day PR status starts | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
 | MediShield Life is compulsory for PRs | confirmed | https://www.cpf.gov.sg/service/article/can-i-cancel-or-terminate-my-medishield-life-cover | Read through a search result |
-| Whether you must attend in person | open question | https://www.ica.gov.sg/reside/PR | See the hold list |
+| A letter after payment says whether you must go in person | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Settled 29 Dec 2026. Page last updated 25 Nov 2026 |
 
 ## How CPF changes your take-home pay after PR
 
@@ -330,7 +409,7 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Employee 20%, employer 17% from the third year | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | - |
 | When each year starts and ends, and the example dates | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
 | Joint application for higher rates | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | - |
-| Ceiling of S$8,000 a month in 2027 | open question | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | See the hold list |
+| Ceiling of S$8,000 a month in 2027 | open question | https://www.cpf.gov.sg/employer/employer-obligations/what-constitutes-wages-for-cpf-contributions | S$8,000 in CPF Board's own example, October 2026. 2027 table still to be opened |
 | Take-home figures | estimate | - | Worked out from the rates and the ceiling |
 
 ## Singapore citizenship: who can apply and what happens
@@ -346,4 +425,4 @@ Status: draft. Checked: not yet by nobody. Published: not yet.
 | Do not renounce before the Final Outcome Letter | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | - |
 | Dual citizenship not allowed for adults | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-renunciation | Read through a search result |
 | Children keep more than one citizenship until 21 and must decide before 22 | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | - |
-| Time allowed to prove renunciation | open question | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | Sources disagree, see the hold list |
+| 6 months to start giving up the other citizenship, 15 months to prove it is done | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | Settled 29 Dec 2026. They are two separate steps on the same ICA page, last updated 25 Nov 2026 |

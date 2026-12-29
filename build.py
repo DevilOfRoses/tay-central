@@ -88,6 +88,7 @@ def problems(s,m,every):
             elif c['result']!='estimate' and not c.get('source'):p.append(f'check without a source: {c["claim"]}')
     if m.get('updated') and (not isdate(m['updated']) or m['updated']>TODAY):p.append('"updated" needs a real date, not in the future')
     if m.get('review_due') and not isdate(m['review_due']):p.append('"review_due" needs a real date')
+    if m.get('update_note') and not m.get('updated'):p.append('"update_note" needs the real "updated" date of that change')
     if st=='published':
         if not isdate(m.get('published')) or m['published']>TODAY:p.append('"published" needs a real date. Use the publish command')
         if not m.get('approved_by'):p.append('"approved_by" is missing. Use the publish command')
@@ -97,7 +98,8 @@ LANGS=C.get('languages',['en']);ALLA={l:read(l) for l in LANGS};A=ALLA['en']
 bad=[f'{m["file"]}: {x}' for l in LANGS for s,m in ALLA[l].items() for x in problems(s,m,A)]+[f'content/journeys.json: "{k}" points to "{g}", which does not exist' for k,v in JO.items() for g in v['home']+[g for q in v['stages'] for g in q['guides']] if g not in A]
 cmd=sys.argv[1] if len(sys.argv)>1 else 'build'
 if cmd=='check':
-    for s,m in A.items():print(f'{m["status"]:10}{s}')
+    for s,m in A.items():
+        n=m.get('review_due');print(f'{m["status"]:10}{s:42}'+(('OVERDUE since ' if n<=TODAY else 'check again by ')+n if n else 'no check date set'))
     print('\n'.join(bad) or 'No problems found.');sys.exit(bool(bad))
 if bad:stop('\n  '+'\n  '.join(bad))
 # "review_due" is a reminder for you. It changes no date on the site
@@ -325,6 +327,10 @@ def rows(ks,pub,h='h3'):
         im=A[k].get('image');im=picture(im,'132px','',cls=' class="th"') if im and has(im) else ''
         return f'<a class="r{" has" if im else ""}" href="@{k}">{im}<{h}>{E(A[k]["title"])}</{h}><p>{E(A[k]["description"])}</p></a>'
     return '<div class="rows">'+''.join(one(k) for k in ks if k in pub)+'</div>'
+def recent(pub):
+    """Guides whose words really changed after they went live: the date and note a person wrote in the guide's details, never the build date."""
+    ks=sorted([k for k in pub if A[k].get('update_note') and (A[k].get('updated') or '')>(A[k].get('published') or '9')],key=lambda k:A[k]['updated'],reverse=True)[:3]
+    return '<section class="recent" id="recent"><h2>Recently updated</h2><ul>'+''.join(f'<li><span>{D(A[k]["updated"])}</span><p><a href="@{k}">{E(A[k]["title"])}</a> {E(A[k]["update_note"])}</p></li>' for k in ks)+'</ul></section>' if ks else ''
 def bylines(ks):
     ks=[k for k in ks if has(k)];n=list(dict.fromkeys(PH[k]['by'] for k in ks))
     return f'<p class="cr-line">Photos: {E(", ".join(n))}. <a href="@credits">Credits and licences</a></p>' if n else ''
@@ -337,8 +343,8 @@ def after(s,pub):
     return n,why,[x for x in pool if x!=n][:2]
 def bars(tb):
     """Adds a bar under the last S$ figure in each row, drawn from zero."""
-    v=[int(x.replace(',','')) for x in re.findall(r'<td>S\$([\d,]+)</td></tr>',tb)];top=max(v)
-    return re.sub(r'<td>S\$([\d,]+)</td></tr>',lambda m:f'<td>S${m[1]}<i class="bar" style="width:{int(m[1].replace(",",""))/top*100:.0f}%"></i></td></tr>',tb)
+    v=[float(x.replace(',','')) for x in re.findall(r'<td>S\$([\d,.]+)</td></tr>',tb)];top=max(v)
+    return re.sub(r'<td>S\$([\d,.]+)</td></tr>',lambda m:f'<td>S${m[1]}<i class="bar" style="width:{float(m[1].replace(",",""))/top*100:.0f}%"></i></td></tr>',tb)
 KIND={'rule':'Official','mine':'Suggestion','example':'Example','care':'Important'}
 def wide(b):
     """Captions, bars and scroll areas for tables; labels for rule, suggestion, example and caution blocks."""
@@ -486,7 +492,7 @@ def pages(pub):
         P[k]=(v['name'],v['search_description'],f'<div class="band page"><div class="in">{crumb(E(v["name"]))}<h1 class="plate big">{E(v["name"])}</h1><p class="short">{E(v["short"])}</p>{stages(k,pub)}<section class="stage"><div><h2>Look by topic</h2></div><ul class="tl2">{tl}</ul></section>{askbox(k,"journey page")}{bylines([A[g].get("image","") for q in v["stages"] for g in q["guides"] if g in pub])}</div></div>')
     for s in pub:P[s]=(A[s]['title'],A[s]['description'],article(s,pub))
     item=lambda s:f'<a class="r" data-t="{A[s]["topic"]}" data-w="{E((A[s]["title"]+" "+A[s]["description"]+" "+A[s]["keywords"]).lower())}" href="@{s}"><h2>{E(A[s]["title"])}</h2><p>{E(A[s]["description"])}</p><p class="meta"><span>{E(TOP[A[s]["topic"]][0])}</span>'+(f'<span>Checked {D(A[s]["reviewed"])}</span>' if A[s]['status']!='draft' else '<span>Draft</span>')+'</p></a>'
-    P['guides']=('All guides',f'Every guide on {SITE}, by topic: working in Singapore, living costs, housing, food, family, schools and PR.',f'<div class="band page"><div class="in">{crumb("All guides")}<h1>All guides</h1><p class="short">Choose a topic, or type a word such as rent, helper or appeal.</p><div class="fbar"><div class="opts" id="g-top"><label><input type="radio" name="gt" id="gt-all" value="" checked><span>All</span></label>'+''.join(f'<label><input type="radio" name="gt" id="gt-{k}" value="{k}"><span>{E(x[0])}</span></label>' for k,x in TOP.items())+'</div><div class="fld"><label for="g-q">Find a word</label><input id="g-q" type="search" autocomplete="off"></div></div><p id="g-n" class="note" role="status"></p><div class="rows wide" id="g-list">'+''.join(map(item,pub))+'</div></div></div>')
+    P['guides']=('All guides',f'Every guide on {SITE}, by topic: working in Singapore, living costs, housing, food, family, schools and PR.',f'<div class="band page"><div class="in">{crumb("All guides")}<h1>All guides</h1><p class="short">Choose a topic, or type a word such as rent, helper or appeal.</p><div class="fbar"><div class="opts" id="g-top"><label><input type="radio" name="gt" id="gt-all" value="" checked><span>All</span></label>'+''.join(f'<label><input type="radio" name="gt" id="gt-{k}" value="{k}"><span>{E(x[0])}</span></label>' for k,x in TOP.items())+'</div><div class="fld"><label for="g-q">Find a word</label><input id="g-q" type="search" autocomplete="off"></div></div><p id="g-n" class="note" role="status"></p>'+recent(pub)+'<div class="rows wide" id="g-list">'+''.join(map(item,pub))+'</div></div></div>')
     P['checklist']=('PR document checklist','Answer a few questions and get a starting list of documents for a Singapore PR application.',f'<div class="band page"><div class="in"><div class="crumbs"><a href="@home">Home</a> / <a href="@pr">{E(TOP["pr"][0])}</a> / PR document checklist</div><h1>PR document checklist</h1><p class="short">Answer up to seven questions to get a list of papers to collect. It can\'t tell you if you qualify or how ICA will decide.</p><div class="two tl"><form id="f"><noscript><p class="flag">This checklist needs JavaScript. You can read the <a href="@singapore-pr-application">PR document guide</a> instead.</p></noscript></form><div class="res" id="res" aria-live="polite"></div></div></div></div>')
     P['tools']=('Tools','Free Singapore tools for foreigners: a monthly budget calculator, a PR document checklist, and tables of salaries and rents by town.',tools(pub))
     P['credits']=('Photo credits','Who took the photos on '+SITE+', where they came from and the licence each one is shared under.','%%CREDITS%%')

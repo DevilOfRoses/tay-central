@@ -43,7 +43,7 @@ B.forEach(b=>b.checked=on.includes(b.id));show();u.addEventListener('change',()=
 document.addEventListener('click',e=>{const a=e.target.closest('a.play');if(!a||e.ctrlKey||e.metaKey||e.button)return;e.preventDefault();const v=document.createElement('video'),c=document.createElement('track');v.controls=v.playsInline=true;v.width=a.dataset.w;v.height=a.dataset.h;v.poster=a.querySelector('img').src;c.kind='captions';c.src=a.dataset.cap;c.srclang='en';c.label='English';c.default=true;v.src=a.href;v.append(c);a.replaceWith(v);v.focus();v.play().catch(()=>{})});
 // all-guides filter
 let list=()=>{};if($('g-list')){const L=[...$('g-list').children],q=$('g-q');
-list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));if(ok&&a.hidden)play(a,'in-now');a.hidden=!ok;n+=ok}$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};
+list=()=>{q.value=st.g.q;$('gt-'+(st.g.t||'all')).checked=true;const w=st.g.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const a of L){const ok=(!st.g.t||a.dataset.t===st.g.t)&&w.every(x=>a.dataset.w.includes(x));if(ok&&a.hidden)play(a,'in-now');a.hidden=!ok;n+=ok}if($('recent'))$('recent').hidden=!!(w.length||st.g.t);$('g-n').textContent=n?n+(n===1?' guide':' guides'):'No guides match. Clear the word or choose All.'};
 $('g-top').addEventListener('change',e=>{st.g.t=e.target.value;list();save()});q.addEventListener('input',()=>{st.g.q=q.value;list();save()});const u=new URLSearchParams(location.search).get('q');if(u)st.g.q=u}
 // search
 document.querySelectorAll('.search').forEach(s=>{const i=s.querySelector('input'),h=s.querySelector('.hits');
@@ -84,7 +84,7 @@ if(a.work==='no'||a.work==='ns')C.push('The work documents depend on your situat
 D.push(['pp','Passport',''],['photo','Recent passport photo','Follow ICA\u2019s photo guidelines'],['edu','Educational certificates and transcripts',''],['birth','Your birth certificate or household register','If not registered in Singapore']);
 if(a.fam==='sp'||a.fam==='all')D.push(['mar','Marriage certificate','If not registered in Singapore'],['spd','Your spouse\u2019s own documents','Passport, education and work papers']);
 if(a.fam==='all'||a.fam==='kid')D.push(['kid','Children\u2019s birth certificates and passports','For unmarried children under 21']);
-if(a.fam==='ns')C.push('Decide who would apply before you start. You can\u2019t add someone after you begin the online form without starting again.');
+if(a.fam==='ns')C.push('Settle who would apply before you start, so everyone\u2019s papers are ready together. ICA lets eligible applicants add a spouse or child later.');
 D.push(['tr','Official translations','For anything not in English']);
 if(a.past==='re')N.push('Has enough changed since my last application?');if(a.past==='pe')N.push('What should I keep updated while I wait?');
 if(a.pass!=='ep'&&a.pass!=='sp')N.push('Which ICA category, if any, might fit me?');if(a.fam&&a.fam!=='me')N.push('Who in my family should be part of the application?');

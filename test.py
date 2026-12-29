@@ -42,10 +42,10 @@ os.remove(d+'/content/en/temp-test.html');o=build(d);chk('removing it returns to
 meta(d,'pr-rejected',status='draft');o=build(d);chk('links to a held article become plain text',o[0]==0 and 'guides/pr-rejected' not in alltext(d),o[1])
 
 print('--- drafts, approval, closures and photos')
-D3=('singapore-citizenship','after-pr-approval','cpf-after-pr','food-spots-december-2026','what-to-eat-queenstown-alexandra','what-to-eat-chinatown-hong-lim');L=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,L,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'));o=build(L);t=alltext(L)
-chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 6 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
-chk('the six drafts, their titles, stalls, photos and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t and not any(x in t for x in('Woksta','Ceylonese','HanBroth','Queenstown and Alexandra','Hong Lim')) and not glob.glob(L+'/dist/assets/hong-lim*'))
-pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==6 and 'Draft by Claude. Not yet read by Marcus' in pv)
+D3=('singapore-citizenship','after-pr-approval','cpf-after-pr','food-spots-december-2026','what-to-eat-queenstown-alexandra','what-to-eat-chinatown-hong-lim','singapore-job-offer','childcare-for-foreign-families','mrt-bus-fares-and-commute','singapore-know-how','free-family-weekends');L=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,L,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'));o=build(L);t=alltext(L)
+chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 11 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
+chk('the eleven drafts, their titles, stalls, photos and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t and not any(x in t for x in('Woksta','Ceylonese','HanBroth','Queenstown and Alexandra','Hong Lim','Jacob Ballas','KCare','simplygo','key employment terms','void deck is','Void deck</th>')) and not glob.glob(L+'/dist/assets/hong-lim*'))
+pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==11 and 'Draft by Claude. Not yet read by Marcus' in pv)
 d=copy();meta(d,'after-pr-approval',status='reviewed',reviewed='2026-12-29',reviewed_by='Test');o=build(d);chk('a draft with open questions cannot move on',o[0]!=0 and 'under "hold"' in o[1],o[1])
 d=copy();o=build(d,'publish','ep-vs-pr');chk('publishing without naming who read it is refused',o[0]!=0 and '--approved-by' in o[1],o[1]);build(d,'publish','ep-vs-pr','--approved-by','Real Reader');chk('and records the name given','"approved_by": "Real Reader"' in open(d+'/content/en/ep-vs-pr.html').read())
 j=json.load(open(HERE+'/content/journeys.json'));g={x for v in j.values() for q in v['stages'] for x in q['guides']};chk('every guide belongs to a journey',g=={os.path.basename(f)[:-5] for f in glob.glob(HERE+'/content/en/*.html')},g)
@@ -264,7 +264,7 @@ with sync_playwright() as p:
             if set(c_)!={n}:bad.append((w,u,c_))
         if pg.evaluate("[...document.querySelectorAll('#menu>a')].some((a,i,l)=>innerWidth>900&&i&&a.getBoundingClientRect().left<l[i-1].getBoundingClientRect().right)"):bad.append((w,'overlap'))
     chk('one menu item is marked on every kind of page, and items never overlap',not bad,bad);pg.goto(U);pg.click('.mb');chk('phone menu: same order, then All guides',pg.locator('#menu>a').all_inner_texts()==NV and pg.locator('#menu .more a').first.inner_text()=='All guides' and pg.locator('#menu a.svc').is_visible())
-    BAD=re.compile(r"discuss your (move|budget|job)|help you (move|find)|what to sort out first\?|before you sign a lease|ask about (your (job|first month)|choosing|life here|settling|getting set up|budgeting|bringing|costs)|look at your numbers|relocation (service|package from me)|viewings?\b.{0,30}\bI\b|property (service|agent)|coming soon",re.I);hit=[];wrong=[];PRM=re.compile(r'\bPR\b|citizenship',re.I)
+    BAD=re.compile(r"discuss your (move|budget|job)|help you (move|find)|what to sort out first\?|before you sign a lease|ask about (your (job|first month)|choosing|life here|settling|getting set up|budgeting|bringing|costs)|look at your numbers|second pair of eyes|send me your salary|relocation (service|package from me)|viewings?\b.{0,30}\bI\b|property (service|agent)|coming soon",re.I);hit=[];wrong=[];PRM=re.compile(r'\bPR\b|citizenship',re.I)
     for u in seen:
         pg.goto(u);x=pg.inner_text('body')
         for m_ in BAD.finditer(x):
@@ -273,6 +273,12 @@ with sync_playwright() as p:
             if not PRM.search(unquote(a[0])):wrong.append((u[len(U):],a[2]))
             if '/guides/' in u and u!=U+'guides/' and u.split('/')[-2] not in PRG+('national-service-for-sons',) and(a[1]!='plain-link' or a[2]!='PR line'):wrong.append((u[len(U):],a[1:]))
     chk('no offer to help with moving, renting, budgets or property anywhere',not hit,hit[:6]);chk('every WhatsApp message is about PR or citizenship, and other guides have one text link at most',not wrong,wrong[:6])
+    h2,U2=serve(L+'/dist');pg.goto(U2+'guides/');it=pg.locator('#recent li').count();bad=[]
+    for a in pg.eval_on_selector_all('#recent li','e=>e.map(x=>[x.querySelector("a").href,x.querySelector("span").textContent])'):
+        s_=a[0].rstrip('/').split('/')[-1];m_=json.loads(open(HERE+f'/content/en/{s_}.html').read().split('-->')[0][4:])
+        if not m_.get('update_note') or not m_['updated']>m_['published'] or str(int(m_['updated'][8:]))+' ' not in a[1]:bad.append(s_)
+    pg.fill('#g-q','rent');hid=pg.locator('#recent').is_hidden();pg.fill('#g-q','');chk('recently updated: up to three guides, each with a recorded change after it was published; hidden while filtering',1<=it<=3 and not bad and hid and pg.locator('#recent').is_visible(),(it,bad,hid));h2.shutdown()
+    chk('an update note without a real update date is refused, and overdue checks are flagged',(lambda x:(meta(x,'ep-vs-pr',update_note='x',updated=None),build(x)[0]!=0,meta(x,'ep-vs-pr',updated='2026-12-29',review_due='2026-12-01'),'OVERDUE since 2026-12-01' in build(x,'check')[1]))(copy())[1::2]==(True,True))
     n=[];
     for u in('guides/hawker-food/','guides/what-to-eat-toa-payoh/','local-finds/','guides/seeing-a-doctor/','everyday-life/','tools/','guides/'):
         pg.goto(U+u);pg.locator('a[href*="wa.me"]').count() and n.append(u)

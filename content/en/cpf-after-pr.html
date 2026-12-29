@@ -42,10 +42,14 @@
   [
    "https://www.iras.gov.sg/taxes/individual-income-tax/employers/understanding-the-tax-treatment/central-provident-fund-(cpf)-contributions",
    "IRAS: CPF salary ceilings"
+  ],
+  [
+   "https://www.cpf.gov.sg/employer/employer-obligations/what-constitutes-wages-for-cpf-contributions",
+   "CPF Board: ordinary wages and the ceiling"
   ]
  ],
  "hold": [
-  "The monthly salary ceiling. IRAS gives S$8,000 from 1 January 2026. CPF Board's page on 2027 rates says the ceiling is being raised, without a figure, while payroll guides say it stays at S$8,000. Open CPF Board's 2027 rate table and confirm. Change it in content/cpf.json if needed.",
+  "The monthly salary ceiling for 2027. CPF Board's page on wages, updated 6 October 2026, uses S$8,000 in its worked example, and payroll guides say it stays there in 2027. CPF Board's 2027 rate table is a PDF I couldn't open here. Open it once and confirm. If it differs, change content/cpf.json.",
   "The first- and second-year percentages were read from CPF Board's 2025 table. Its 2027 page says those rates don't change. Confirm against the 2027 table.",
   "Marcus: read it and decide whether to publish."
  ],
@@ -83,8 +87,8 @@
   {
    "claim": "Ceiling of S$8,000 a month in 2027",
    "result": "open question",
-   "source": "https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates",
-   "note": "See the hold list"
+   "source": "https://www.cpf.gov.sg/employer/employer-obligations/what-constitutes-wages-for-cpf-contributions",
+   "note": "S$8,000 in CPF Board's own example, October 2026. 2027 table still to be opened"
   },
   {
    "claim": "Take-home figures",
@@ -93,7 +97,8 @@
    "note": "Worked out from the rates and the ceiling"
   }
  ],
- "featured": 0
+ "featured": 0,
+ "review_due": "2027-01-31"
 }
 -->
 <h2>What you take home at each salary</h2>{{cpf_table}}<p class="note">Before income tax, with no bonus. CPF is worked out on the first S$8,000 of monthly pay.</p>

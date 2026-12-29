@@ -76,6 +76,8 @@ This folder lives in a public GitHub repository, so never save private files, cl
 - Never write that Marcus visited or tasted something unless he has said so.
 - Guides outside PR use an `action` (a link to a useful next page) instead of the WhatsApp button. Without one they use the topic's `browse` link.
 - `"review_due": "2027-01-29"` in a guide makes the build remind you when that day comes. It changes no date on the site.
+- `python3 build.py check` lists every guide with its next check date and marks the late ones OVERDUE. Nothing is checked for you: read the sources, then change `reviewed` and `review_due` yourself.
+- `"update_note": "One line on what changed"` puts a guide in "Recently updated" on the All guides page. It needs a real `updated` date later than `published`. Use it only when the words changed, not for a new button, a new design or a release.
 - Optional stall details: `why` (dated evidence), `mrt`, `spend` and `trade`. In `known`, say plainly whether a stall is new, gaining attention or long established.
 - Closing dates live in `content/centres.json`. `{{closures:toa-payoh-west}}` shows the ones still to come. Past ones drop off by themselves.
 - Photos: see "Photos, drawings and video" below.
