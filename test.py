@@ -55,7 +55,7 @@ chk('live build contains only the published article',o[0]==0 and os.listdir(d+'/
 chk('live build drops noindex, opens robots, adds real dates','content=noindex' not in open(d+'/dist/index.html').read() and 'Allow: /' in open(d+'/dist/robots.txt').read() and 'datePublished' in t and 'Private preview' not in t)
 chk('canonical addresses use the domain',all(f'rel="canonical" href="https://site.test/{os.path.relpath(os.path.dirname(f),d+"/dist")+"/" if os.path.dirname(f)!=d+"/dist" else ""}"' in open(f).read() for f in glob.glob(d+'/dist/**/index.html',recursive=True)))
 
-d=copy();o=build(d,'publish','all');o=build(d);chk('publish all works','21 published' in o[1],o[1])
+d=copy();o=build(d,'publish','all');o=build(d);chk('publish all works','22 published' in o[1],o[1])
 d=copy();build(d);stage=open(d+'/dist/privacy/index.html').read();d=copy();conf(d,email='me@mine.test');build(d);t=open(d+'/dist/privacy/index.html').read();chk('company email notice shows only with the company email','Residency Partners account' not in t and 'Residency Partners account' in stage)
 print('--- photo and translation')
 d=copy();from PIL import Image;Image.new('RGB',(400,400),'#789').save(d+'/images/me.jpg');conf(d,photo='images/me.jpg',photo_small='',languages=['en','zh'])
@@ -96,10 +96,10 @@ with sync_playwright() as p:
         pg.goto(u)
         if '92328361' in re.sub(r'\D','',pg.inner_text('body')):vis.append(u)
     chk('WhatsApp number is never shown as text',not vis,vis)
-    pg.goto(U);chk('homepage actions','See all 21 guides' in pg.inner_text('.hero') and 'Ask Marcus on WhatsApp' in pg.inner_text('.hero'));home=pg.inner_text('.sums')
+    pg.goto(U);chk('homepage actions','See all 22 guides' in pg.inner_text('.hero') and 'Ask Marcus on WhatsApp' in pg.inner_text('.hero'));home=pg.inner_text('.sums')
     pg.fill('#s-hero','rent');pg.keyboard.press('ArrowDown');a1=pg.evaluate('document.activeElement.closest(".hits")!=null');pg.keyboard.press('Escape');chk('search works by keyboard and announces results',a1 and pg.evaluate('document.activeElement.id')=='s-hero' and not pg.locator('.hero .hits').is_visible() and 'found' in pg.text_content('.hero .search .sr'))
     pg.goto(U);pg.keyboard.press('Tab');chk('first Tab reaches "Skip to content"',pg.evaluate('document.activeElement.className')=='skip');pg.fill('#s-hero','zzz');chk('search, nothing found','No guide on that' in pg.inner_text('.hero .hits'));pg.fill('#s-hero','school');pg.click('.hero .hits a >> nth=0');chk('search opens a guide','/guides/' in pg.url)
-    pg.goto(U+'guides/');n=lambda:pg.inner_text('#g-n');r=[n()];pg.check('#gt-pr',force=True);r.append(n());pg.fill('#g-q','reject');r.append(n());pg.fill('#g-q','xyz');r.append(n());chk('category and word filters',(r[0],r[1],r[2])==('21 guides','5 guides','1 guide') and r[3] not in r[:3],r)
+    pg.goto(U+'guides/');n=lambda:pg.inner_text('#g-n');r=[n()];pg.check('#gt-pr',force=True);r.append(n());pg.fill('#g-q','reject');r.append(n());pg.fill('#g-q','xyz');r.append(n());chk('category and word filters',(r[0],r[1],r[2])==('22 guides','5 guides','1 guide') and r[3] not in r[:3],r)
     pg.goto(U+'guides/pr-rejected/');chk('checked box opens and lists sources',pg.locator('.chk ul').is_visible()==False and (pg.click('.chk summary'),pg.locator('.chk li a').count()>3)[1] and pg.locator('.chk ul').is_visible())
     pg.goto(U+'guides/salary-needed/');six=pg.locator('article table >> nth=0').locator('tr',has_text='S$6,000').inner_text();shot('salary')
     for u,q in((U,'.me img'),(U+'about/','.me img'),(U+'guides/pr-rejected/','.face img')):
@@ -148,10 +148,10 @@ with sync_playwright() as p:
             pg.goto(u)
             for x in pg.evaluate(AUD):bad.setdefault(x,(w,u))
     chk('contrast, labels, heading order, tap size, overflow, cut-off menus',not bad,list(bad.items())[:5])
-    for w in(1001,1024):
+    for w in(1181,1280):
         pg.set_viewport_size({'width':w,'height':900});pg.goto(U);chk(f'full menu fits at {w}px',pg.evaluate("[...document.querySelectorAll('#menu a')].every(a=>a.offsetHeight&&a.getBoundingClientRect().right<=innerWidth-16)&&!document.querySelector('.mb').offsetHeight"))
-    for w in(768,1000):
-        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==8 and all(n.nth(i).is_visible() for i in range(8)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');pg.wait_for_timeout(300);chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
+    for w in(768,1180):
+        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==10 and all(n.nth(i).is_visible() for i in range(10)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');pg.wait_for_timeout(300);chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
     pg.goto(U);shot('t-home');print('--- phone');pg.set_viewport_size({'width':390,'height':800});W=[]
     for u in seen:
         pg.goto(u)
@@ -176,7 +176,16 @@ with sync_playwright() as p:
             if v>.05:shift[(w,u)]=round(v,3)
     chk('pages do not jump while loading',not shift,shift)
     rm=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':800});rp=rm.new_page();rp.goto(U);chk('reduced motion switches every transition and animation off',rp.evaluate("[...document.querySelectorAll('*')].every(e=>{const c=getComputedStyle(e);return c.transitionProperty==='none'&&c.animationName==='none'})"));rp.click('.mb');chk('menu still works with reduced motion',rp.locator('#menu a').first.is_visible());rm.close()
-    bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-hero','rent');bp.press('#s-hero','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==21);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
+    bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-hero','rent');bp.press('#s-hero','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==22);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
+    lab={'pr-rejected':'Discuss your next application','singapore-pr-application':'Ask about preparing your application','applying-with-family':"Discuss your family's plans"};pg.set_viewport_size({'width':1280,'height':900})
+    chk('buttons match the article, on the page and on the phone bar',all((pg.goto(U+f'guides/{k}/'),v in pg.inner_text('.who .btn') and v in pg.text_content('.mob a'))[1] for k,v in lab.items()))
+    pg.goto(U+'guides/what-to-eat-toa-payoh/');S=json.load(open(d+'/content/stalls.json'));x=pg.inner_text('article');chk('every stall shows unit, price, hours, diet, map, sources and check date',pg.locator('.stall').count()==6 and all(s['unit'] in x and s['price'] in x and s['hours'] in x and s['diet'] in x for s in S.values()) and pg.locator('.stall a[href*="google.com/maps"]').count()==6 and x.count('Checked 29 Dec 2026')==6)
+    chk('food guides carry no sales button and no phone bar',pg.locator('.mob').count()==0 and pg.locator('article .btn').count()==1 and 'Explore this neighbourhood' in pg.inner_text('article .btn') and 'consultancy' not in x)
+    pg.goto(U+'how-marcus-can-help/');x=pg.inner_text('main');chk('help page states who is paid, that you can apply yourself, and no guarantee',all(w in x for w in('directly with ICA','commission','No consultant can guarantee','own Singpass','refund terms')) and not re.search(r'S\$2,500|S\$4,800|success rate|\d+%',x))
+    pg.add_init_script("window.EV=[];window.plausible=(n,o)=>EV.push([n,o.props])");pg.goto(U+'guides/pr-rejected/');pg.evaluate("document.querySelector('.who .btn').addEventListener('click',e=>e.preventDefault());document.querySelector('.who .btn').click()");e1=pg.evaluate('EV');pg.goto(U+'guides/singapore-monthly-budget/');pg.fill('#b-sal','7654');pg.fill('#b-sal','7655');e2=pg.evaluate('EV')
+    chk('tracking records the page, place and tool once, never what was typed',e1==[['whatsapp_click',{'page':'/guides/pr-rejected/','place':'end of guide'}]] and e2==[['tool_used',{'tool':'budget calculator'}]],(e1,e2));pg.evaluate('sessionStorage.clear()')
+    for f,a0,b0,w in(('content/stalls.json','"unit": "#02-30"','"unit": ""','needs unit'),('content/stalls.json','"checked": "2026-12-29"','"checked": "2099-01-01"','in the future')):
+        d3=copy();y=open(d3+'/'+f).read();open(d3+'/'+f,'w').write(y.replace(a0,b0,1));o3=build(d3);chk(f'a stall that {w.replace("needs unit","has no unit number").replace("in the future","has a future date")} stops the build',o3[0]!=0 and w in o3[1],o3[1])
     pg.set_viewport_size({'width':390,'height':844});sc=[]
     for u in seen:
         if '/guides/' not in u:continue

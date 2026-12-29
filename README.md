@@ -67,3 +67,15 @@ This folder lives in a private GitHub repository. Netlify is linked to it and se
 - Label a block in an article: `<div data-k="rule" data-l="MOM rule"><p>...</p></div>`. Label a table: `<table data-k="example" data-c="Caption">`. Kinds are `rule`, `mine`, `example` and `care`. Any other word stops the build with a message.
 - A table with four or more columns scrolls sideways on phones and says so.
 - All motion stops when a visitor's device asks for reduced motion.
+
+## Food guides
+
+- Stall details live in `content/stalls.json`. Put `{{stall:its-key}}` in an article to show one. Every field is required; write "I couldn't find ..." rather than guessing. After 120 days the build reminds you to check a stall again.
+- Never write that Marcus visited or tasted something unless he has said so.
+- Food guides use an `action` (a link to a useful next page) instead of the WhatsApp button.
+
+## Buttons, search and visitor statistics
+
+- `cta`, `ask_heading` and `ask_prompt` in an article change its WhatsApp button and the words above it.
+- `search_console` in `config.json` takes the code from Google Search Console's "HTML tag" method.
+- `plausible_domain` turns on visitor statistics. Events: `whatsapp_click` (page, place), `tool_used` (tool), `enquiry_prepared` (topic). A click is not an enquiry. Record real enquiries by hand in the enquiry tracker.

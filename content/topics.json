@@ -3,11 +3,22 @@
   "name": "Everyday life",
   "nav": "Everyday life",
   "folder": "everyday-life",
-  "description": "Choosing an area, eating cheaply, seeing a doctor, banking and hiring help at home.",
-  "search_description": "Everyday life in Singapore for newcomers: choosing a neighbourhood, hawker food, seeing a doctor, opening a bank account and hiring a helper.",
+  "description": "Choosing an area, seeing a doctor, banking and hiring help at home.",
+  "search_description": "Everyday life in Singapore for newcomers: choosing a neighbourhood, seeing a doctor, opening a bank account and hiring a helper.",
   "enquiry_topic": "Everyday life",
   "ask_heading": "Still settling in?",
   "ask_prompt": "Tell me when you arrived, or when you're coming, and what you're stuck on.",
+  "tool": ""
+ },
+ "food": {
+  "name": "Local finds",
+  "nav": "Local finds",
+  "folder": "local-finds",
+  "description": "Hawker dishes and stalls worth a trip, with unit numbers, prices and opening days.",
+  "search_description": "Hawker food and neighbourhood guides for people living in Singapore: what to order, which stall, the unit number, price and opening days.",
+  "enquiry_topic": "Food and neighbourhoods",
+  "ask_heading": "New to Singapore?",
+  "ask_prompt": "If you're stuck on something about settling in, you can ask me.",
   "tool": ""
  },
  "working": {

@@ -1,0 +1,140 @@
+{
+ "chey-sua": {
+  "name": "Chey Sua Carrot Cake",
+  "centre": "Toa Payoh West Market and Food Centre, Block 127 Lorong 1, level 2",
+  "unit": "#02-30",
+  "dish": "White carrot cake",
+  "about": "Many stalls cut the cake into cubes and toss it. Here it is fried flat, so one side turns brown and crisp while the middle stays soft. The Michelin Guide lists it as a Bib Gourmand for 2026, its award for good food at a modest price.",
+  "price": "S$3, S$4 or S$5",
+  "hours": "Wednesday to Sunday, 6.30am to 1pm. Closed Monday and Tuesday.",
+  "tip": "Each plate is fried to order and waits of 20 to 45 minutes are reported. Order first, then look for a seat.",
+  "diet": "Contains egg. No halal certification found.",
+  "map": "https://www.google.com/maps/search/?api=1&query=Chey+Sua+Carrot+Cake+Toa+Payoh+Singapore+310127",
+  "sources": [
+   [
+    "https://guide.michelin.com/sg/en/singapore-region/singapore/restaurant/chey-sua-carrot-cake",
+    "Michelin Guide: unit, hours and 2026 listing"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-toa-payoh-west-market-food-centre/",
+    "Hawker directory: prices and waiting time"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "come-daily": {
+  "name": "Come Daily Fried Hokkien Prawn Mee",
+  "centre": "Toa Payoh West Market and Food Centre, Block 127 Lorong 1, level 2",
+  "unit": "#02-27",
+  "dish": "Fried Hokkien prawn mee",
+  "about": "The family business dates from 1968 and sells only this dish. It uses yellow noodles with thick rice vermicelli, cooked in prawn stock until most of it soaks in, so the plate is moist rather than dry.",
+  "price": "S$5, S$8 or S$10",
+  "hours": "Wednesday to Sunday, 8.30am to 2pm. Closed Monday and Tuesday.",
+  "tip": "A reviewer reported waits of 30 to 60 minutes at busy times. Go early.",
+  "diet": "Made with pork lard. Not halal-certified.",
+  "map": "https://www.google.com/maps/search/?api=1&query=Come+Daily+Fried+Hokkien+Prawn+Mee+Toa+Payoh+Singapore+310127",
+  "sources": [
+   [
+    "https://eatbook.sg/come-daily-hokkien-mee/",
+    "Eatbook review, April 2026: prices, hours, waiting time"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-toa-payoh-west-market-food-centre/",
+    "Hawker directory: unit, prices and history"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hometaste": {
+  "name": "Hometaste Hakka Lei Cha",
+  "centre": "Toa Payoh West Market and Food Centre, Block 127 Lorong 1, level 2",
+  "unit": "#02-39",
+  "dish": "Lei cha (thunder tea rice)",
+  "about": "A bowl of rice topped with chopped vegetables, tofu and peanuts, with a green soup of ground tea and herbs on the side. The stall says it cooks with less oil and salt and no MSG.",
+  "price": "From S$6.50 on the stall's own site. Older reviews say S$5.",
+  "hours": "Tuesday to Sunday, 7am to 2pm. Closed Monday.",
+  "tip": "The soup comes in its own bowl. If you're new to it, pour in a little first and taste.",
+  "diet": "The stall offers a vegan version if you ask for no dried shrimp. Contains peanuts. No halal certification found.",
+  "map": "https://www.google.com/maps/search/?api=1&query=Hometaste+Hakka+Lei+Cha+Toa+Payoh+Singapore+310127",
+  "sources": [
+   [
+    "https://hometasteleicha.com/",
+    "The stall's own website: price, hours, vegan option"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "herng": {
+  "name": "HERNG Hao Chi Hokkien Mee",
+  "centre": "Toa Payoh Lorong 8 Market and Food Centre, Block 210 Lorong 8",
+  "unit": "#01-52",
+  "dish": "Fried Hokkien prawn mee",
+  "about": "A newer stall, reviewed in June 2026. It uses thin rice vermicelli with the yellow noodles, in a sauce between wet and dry, with pork belly, squid, prawns and a shrimp-paste chilli. The reviewer liked the noodles and found the stock a little salty.",
+  "price": "S$5, S$8 or S$10",
+  "hours": "11am to 8.30pm, or until sold out. I couldn't find a published closing day.",
+  "tip": "Useful if Come Daily is shut, or if you want the dish for dinner.",
+  "diet": "Made with pork lard. No halal certification found.",
+  "map": "https://www.google.com/maps/search/?api=1&query=HERNG+Hao+Chi+Hokkien+Mee+Toa+Payoh+Singapore+310210",
+  "sources": [
+   [
+    "https://danielfooddiary.com/2026/06/17/hernghaochi/",
+    "Daniel Food Diary review, June 2026: prices, hours, ingredients"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-toa-payoh-lorong-8-market-hawker-centre/",
+    "Hawker directory: unit, prices and hours"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "hai-kee-noodle": {
+  "name": "Hai Kee Noodle",
+  "centre": "Toa Payoh Lorong 8 Market and Food Centre, Block 210 Lorong 8",
+  "unit": "#01-59",
+  "dish": "Wanton noodles",
+  "about": "Thin egg noodles in a light sauce with sliced roast pork, greens and pork dumplings, called wantons. You get a small bowl of soup with it. For S$1 more there is a version with larger dumplings.",
+  "price": "S$4, or S$5 with larger dumplings",
+  "hours": "8am to 3pm. Closed Tuesday. One listing says Wednesday too, so go from Thursday to Monday to be safe.",
+  "tip": "It comes with chilli. If you don't eat spicy food, say so when you order.",
+  "diet": "Contains pork.",
+  "map": "https://www.google.com/maps/search/?api=1&query=Hai+Kee+Noodle+Toa+Payoh+Singapore+310210",
+  "sources": [
+   [
+    "https://kopitiam.com.sg/2026/08/01/toa-payoh-lor-8-market-food-centre-12-must-try-hawker-stalls/",
+    "Stall guide, August 2026: prices, hours"
+   ],
+   [
+    "https://singaporehawkercentres.com/best-stalls-toa-payoh-lorong-8-market-hawker-centre/",
+    "Hawker directory: prices and hours"
+   ],
+   [
+    "https://wheretoeat.com.sg/best-stalls-at-toa-payoh-lorong-8-food-centre/",
+    "Second directory: lists Wednesday as closed"
+   ]
+  ],
+  "checked": "2026-12-29"
+ },
+ "four-seasons-cendol": {
+  "name": "Four Seasons Cendol",
+  "centre": "Toa Payoh Lorong 8 Market and Food Centre, Block 210 Lorong 8",
+  "unit": "#01-56",
+  "dish": "Cendol",
+  "about": "Shaved ice with green rice-flour jelly, coconut milk, red beans and dark palm sugar. One reviewer describes the ice here as fine and powdery, so the coconut milk and sugar spread through it.",
+  "price": "About S$2.20 to S$3. Sources differ.",
+  "hours": "9.30am to 8.45pm. Closed Thursday.",
+  "tip": "Eat it quickly, because the ice melts fast. Stir from the bottom, where the sugar sits.",
+  "diet": "Contains coconut milk. No halal certification found.",
+  "map": "https://www.google.com/maps/search/?api=1&query=Four+Seasons+Cendol+Toa+Payoh+Singapore+310210",
+  "sources": [
+   [
+    "https://kopitiam.com.sg/2026/08/01/toa-payoh-lor-8-market-food-centre-12-must-try-hawker-stalls/",
+    "Stall guide, August 2026: price, hours"
+   ],
+   [
+    "https://singaporehawkercentres.com/four-seasons-cendol/",
+    "Hawker directory: hours and prices"
+   ]
+  ],
+  "checked": "2026-12-29"
+ }
+}

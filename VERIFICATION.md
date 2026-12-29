@@ -13,6 +13,19 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Quota, levy, insurance and pass length | confirmed | https://www.mom.gov.sg/passes-and-permits/s-pass/key-facts | EP key facts page also checked |
 | S$6,000 to bring spouse and children on either pass | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility | - |
 
+## Hawker centres: what it costs, what to order and how it works
+
+Status: published. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: 2026-12-28.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Average prices of cooked food and drinks, October 2026 | confirmed | https://tablebuilder.singstat.gov.sg/table/TS/M213761 | Read from the SingStat Table Builder data |
+| Diners must return trays and crockery at hawker centres, coffee shops and food courts, with enforcement | confirmed | https://www.nea.gov.sg/media/news/advisories/index/stepped-up-enforcement-against-table-littering-from-1-june-2023 | Page read 28 Dec 2026 |
+| Monthly food examples | estimate | - | Worked out from the average prices |
+| What goes into Singapore fried Hokkien mee | confirmed | https://biblioasia.nlb.gov.sg/all-sections/vol-18-issue-1-apr-to-jun-2022-evolution-chinese-food-singapore/ | Read through a search result, 29 Dec 2026 |
+| Katong laksa has a coconut broth; Penang laksa is sour with tamarind | confirmed | https://www.visitsingapore.com/dining-drinks-singapore/local-dishes/laksa | Read through a search result, 29 Dec 2026 |
+| White and black carrot cake; how a kaya toast set is eaten | confirmed | https://nsman.safra.sg/?p=2116 | Read through a search result, 29 Dec 2026 |
+
 ## Where should you live in Singapore?
 
 Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
@@ -22,16 +35,6 @@ Status: published. Checked: 2026-12-27 by Claude, against the pages listed in ch
 | Median 4-room rents by town, third quarter of 2026 | market data | https://dollarsandsense.sg/hdb-rental-guide-cheapest-and-most-expensive-estates-to-rent-an-hdb-flat-in-2026/ | Article credits HDB rental statistics |
 | HDB quota for whole flats and six-month minimum | confirmed | https://www.hdb.gov.sg/business-partners/estate-agents-and-salespersons/guide-for-estate-agents-renting-a-flat/regulations | Checked 26 Dec 2026 |
 | How to compare areas | estimate | - | Practical suggestions |
-
-## Hawker centres: what it costs and how it works
-
-Status: published. Checked: 2026-12-28 by Claude, against the pages listed in checks. Published: 2026-12-28.
-
-| Claim | Result | Source | Note |
-|---|---|---|---|
-| Average prices of cooked food and drinks, October 2026 | confirmed | https://tablebuilder.singstat.gov.sg/table/TS/M213761 | Read from the SingStat Table Builder data |
-| Diners must return trays and crockery at hawker centres, coffee shops and food courts, with enforcement | confirmed | https://www.nea.gov.sg/media/news/advisories/index/stepped-up-enforcement-against-table-littering-from-1-june-2023 | Page read 28 Dec 2026 |
-| Monthly food examples | estimate | - | Worked out from the average prices |
 
 ## Your first 30 days in Singapore
 
@@ -44,6 +47,21 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Singpass for FIN holders aged 15 and above | confirmed | https://www.tech.gov.sg/products-and-services/for-citizens/digital-services/singpass/ | - |
 | Medical insurance required for S Pass, not EP | confirmed | https://www.mom.gov.sg/faq/employment-pass/are-employers-required-to-buy-medical-insurance-for-employment-pass-holders | - |
 | First-week tips | estimate | - | Practical suggestions |
+
+## What to eat in Toa Payoh: six stalls at two hawker centres
+
+Status: reviewed. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Chey Sua: unit, hours and 2026 Bib Gourmand listing | confirmed | https://guide.michelin.com/sg/en/singapore-region/singapore/restaurant/chey-sua-carrot-cake | Copy of the page dated 8 Dec 2026 |
+| Come Daily: prices, hours, not halal-certified | confirmed | https://eatbook.sg/come-daily-hokkien-mee/ | Review published 29 Apr 2026 |
+| Hometaste: price from S$6.50, hours, vegan option | confirmed | https://hometasteleicha.com/ | The stall's own site. Read through a search result |
+| HERNG Hao Chi: prices and hours | confirmed | https://danielfooddiary.com/2026/06/17/hernghaochi/ | No closing day published |
+| Hai Kee Noodle and Four Seasons Cendol: units, prices and hours | market data | https://kopitiam.com.sg/2026/08/01/toa-payoh-lor-8-market-food-centre-12-must-try-hawker-stalls/ | Listings only. No page by the stalls was found. Sources differ on one closing day and one price |
+| Cleaning closures on 11 and 12 January and 15 March 2027 | confirmed | https://numbers.sg/singapore/hawker-centre-cleaning/ | The site takes these from NEA's dataset, updated 21 Dec 2026 |
+| Walking times from Braddell MRT | market data | https://eatbook.sg/come-daily-hokkien-mee/ | Lorong 8 time from a hawker centre listing |
+| Which stalls to include | estimate | - | My selection from published sources, not from a tasting visit |
 
 ## Can I change jobs before or during a PR application?
 
@@ -137,7 +155,7 @@ Status: published. Checked: 2026-12-28 by Claude, against the pages listed in ch
 | Employer pays 25% of insured claims above S$15,000 | confirmed | https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/eligibility-and-requirements/insurance-requirements | Page updated 18 Sep 2026 |
 | Sleeping arrangements | confirmed | https://www.mom.gov.sg/fdw-accommodation-guidelines | Page updated 16 Jan 2026 |
 
-## Singapore monthly budget: single, couple and family
+## Singapore monthly budget calculator: single, couple or family
 
 Status: published. Checked: 2026-12-27 by Claude, against the pages listed in checks. Published: 2026-12-28.
 

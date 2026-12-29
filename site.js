@@ -8,7 +8,8 @@ let st={b:{h:0,s:CFG.budget.salary,v:{}},a:{},have:[],f:{},g:{t:'',q:''}};
 const save=()=>{window.claude?.hot?.snapshot?.(()=>st);try{sessionStorage.setItem('tools',JSON.stringify({b:st.b,a:st.a,have:st.have}))}catch{}};
 // Measurement: records nothing unless an analytics provider is set in config.json
 const track=(n,p)=>{try{window.plausible?.(n,{props:p||{}})}catch{}};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{from:document.title})});
+const where=()=>location.pathname,once=new Set(),used=n=>{if(!once.has(n)){once.add(n);track('tool_used',{tool:n})}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{page:where(),place:a.dataset.place||'tool'})});
 // phone and tablet menu. Without JavaScript the Menu link jumps to the links in the footer
 const mb=document.querySelector('.mb'),mn=$('menu'),setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 if(mb){mb.setAttribute('role','button');mb.setAttribute('aria-controls','menu');setMenu(false);
@@ -80,8 +81,8 @@ const tally=n=>{const k=$('res').querySelectorAll('.doc').length;$('d-n').textCo
 draw=()=>{for(const q of Q){const o=on(q);const fs=$('q-'+q[0]);if(o&&fs.hidden&&ready)play(fs,'in-now');fs.hidden=!o;if(!o)delete st.a[q[0]];for(const v in q[2])$(q[0]+'-'+v).checked=st.a[q[0]]===v}
 const L=live(),left=L.filter(q=>!st.a[q[0]]).length,was=done;done=!left;
 if(left){$('res').innerHTML=`<h2>Your list will appear here</h2><p>${left===L.length?'Answer the questions to start. Choose \u201cNot sure\u201d if you need to.':left+(left===1?' question':' questions')+' to go.'}</p><p class="note">Nothing is saved or sent.</p>`;return}
-const r=calc(),n=r.D.filter(d=>st.have.includes(d[0])).length,m=msg(r);
-$('res').innerHTML=`<div class="${ready&&!was?'fresh':''}"><h2>What to check first</h2><ul>${r.C.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Documents to start collecting</h3><p style="margin:0">Tick what you have: <b id="d-n"></b></p><div class="meter"><i id="d-m" style="transform:scaleX(${n/r.D.length})"></i></div>${r.D.map(d=>`<label class="doc"><input type="checkbox" id="d-${d[0]}" ${st.have.includes(d[0])?'checked':''}><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('')}<p class="note">This is a starting list based on <a href="https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf">ICA\u2019s checklist</a>, not a decision on whether you qualify. ICA may ask for more. Checked 26 Dec 2026.</p><h3>Ask about your list</h3><p>This message includes only the answers you chose. You can edit it before you send.</p><div class="msg" id="msg"></div><div class="acts">${CFG.wa?`<a class="btn go" data-ev="whatsapp_click" target="_blank" rel="noopener" href="${wa(m)}">Ask Marcus on WhatsApp</a>`:''}<button class="btn alt" type="button" id="copy">Copy message</button></div></div>`;$('msg').textContent=m;tally(n)};
+if(ready&&!was)used('PR checklist finished');const r=calc(),n=r.D.filter(d=>st.have.includes(d[0])).length,m=msg(r);
+$('res').innerHTML=`<div class="${ready&&!was?'fresh':''}"><h2>What to check first</h2><ul>${r.C.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Documents to start collecting</h3><p style="margin:0">Tick what you have: <b id="d-n"></b></p><div class="meter"><i id="d-m" style="transform:scaleX(${n/r.D.length})"></i></div>${r.D.map(d=>`<label class="doc"><input type="checkbox" id="d-${d[0]}" ${st.have.includes(d[0])?'checked':''}><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('')}<p class="note">This is a starting list based on <a href="https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf">ICA\u2019s checklist</a>, not a decision on whether you qualify. ICA may ask for more. Checked 26 Dec 2026.</p><h3>Ask about your list</h3><p>This message includes only the answers you chose. You can edit it before you send.</p><div class="msg" id="msg"></div><div class="acts">${CFG.wa?`<a class="btn go" data-ev="whatsapp_click" data-place="PR checklist" target="_blank" rel="noopener" href="${wa(m)}">Ask Marcus on WhatsApp</a>`:''}<button class="btn alt" type="button" id="copy">Copy message</button></div></div>`;$('msg').textContent=m;tally(n)};
 $('f').addEventListener('change',e=>{st.a[e.target.name]=e.target.value;draw();save()});$('f').addEventListener('submit',e=>e.preventDefault());
 $('f-reset').addEventListener('click',()=>{st.a={};st.have=[];draw();save();$('pass-ep').focus({preventScroll:true});$('f').scrollIntoView({block:'nearest'})});
 queueMicrotask(()=>ready=true);
@@ -93,15 +94,15 @@ const tax=m=>{const c=Math.max(0,m*12-B.earned_income_relief);let t=0,p=0;for(co
 let chart=()=>{};if($('h-sal')){const R=[...document.querySelectorAll('.sums .b')];
 chart=()=>{const s=st.b.s,x=tax(s),T=H.map(h=>h.amounts.reduce((a,c)=>a+c,0)+x),top=Math.max(s,...T)*1.04;if(document.activeElement!==$('h-sal'))$('h-sal').value=s;
 R.forEach((r,i)=>{const l=s-T[i];r.querySelector('b').textContent=M(l)+(l>=0?' left':' short');r.querySelector('.c').style.transform=`scaleX(${Math.min(T[i],s)/top})`;r.querySelector('.over').style.transform=`translateX(${s/top*100}%) scaleX(${Math.max(0,-l)/top})`;r.querySelector('.mk').style.transform=`translateX(${s/top*100}%)`})};
-$('h-sal').addEventListener('input',e=>{st.b.s=val(e);chart();save()});$('h-sal').addEventListener('change',()=>bud())}
+$('h-sal').addEventListener('input',e=>{st.b.s=val(e);chart();save();used('homepage salary')});$('h-sal').addEventListener('change',()=>bud())}
 if($('b-sal')){
 const vals=()=>st.b.v[st.b.h]||H[st.b.h].amounts;
 let seen=null;const sum=()=>{const x=tax(st.b.s),l=st.b.s-x-vals().reduce((a,c)=>a+c,0);$('b-tax').textContent=M(x);const bt=$('bt'),neg=l<0;bt.textContent=M(l)+(neg?' short each month':' left each month');if(seen!=null&&seen!==neg)play(bt,'flash');seen=neg;bt.classList.toggle('neg',neg);$('bn').textContent='The example assumes '+H[st.b.h].home+'. Tax resident, one income, no CPF.';$('b-people').textContent=H[st.b.h].people+'.';$('b-home').textContent='The rent example is for '+H[st.b.h].home+'.'};
 bud=()=>{$('bh').innerHTML=H.map((h,i)=>`<label><input type="radio" name="bh" id="bh-${i}" ${i===st.b.h?'checked':''}><span>${h.label}</span></label>`).join('');$('b-sal').value=st.b.s;
 $('bl').innerHTML=B.lines.map((n,i)=>`<div class="row"><label for="bl-${i}">${n}</label><input id="bl-${i}" type="number" min="0" step="10" inputmode="numeric" value="${vals()[i]}"></div>`).join('')+'<div class="row"><span>Income tax to set aside (estimate)</span><b id="b-tax"></b></div>';sum()};
 $('bh').addEventListener('change',e=>{st.b.h=+e.target.id.slice(3);bud();$('bh-'+st.b.h).focus();save()});
-$('b-sal').addEventListener('input',e=>{st.b.s=val(e);sum();chart();save()});
-$('bl').addEventListener('input',e=>{const v=[...vals()];v[+e.target.id.slice(3)]=val(e);st.b.v[st.b.h]=v;sum();save()});
+$('b-sal').addEventListener('input',e=>{st.b.s=val(e);sum();chart();save();used('budget calculator')});
+$('bl').addEventListener('input',e=>{const v=[...vals()];v[+e.target.id.slice(3)]=val(e);st.b.v[st.b.h]=v;sum();save();used('budget calculator')});
 $('b-reset').addEventListener('click',()=>{st.b={h:st.b.h,s:B.salary,v:{}};bud();chart();save()})}
 if($('enq')){const F=$('enq'),ids=['name','method','detail','topic','message'],out=$('enq-out');
 fill=()=>{for(const k of ids)if(st.f[k]!=null)$('e-'+k).value=st.f[k];hint()};
