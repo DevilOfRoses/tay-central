@@ -1,0 +1,22 @@
+{
+ "_note": "For pay above S$750 a month, age 55 and below. See the draft guide cpf-after-pr for sources and open questions",
+ "checked": "2026-12-29",
+ "ordinary_wage_ceiling": 8000,
+ "years": [
+  {
+   "name": "First year",
+   "employee": 0.05,
+   "employer": 0.04
+  },
+  {
+   "name": "Second year",
+   "employee": 0.15,
+   "employer": 0.09
+  },
+  {
+   "name": "Third year on",
+   "employee": 0.2,
+   "employer": 0.17
+  }
+ ]
+}

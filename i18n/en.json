@@ -9,12 +9,13 @@
  "on_page": "On this page",
  "sources": "Sources",
  "sources_note": "Rules and fees change, so check the official page before you act.",
- "draft": "Draft. Not fact-checked yet.",
+ "draft": "Draft, held back. It is not on the website and search engines cannot see it.",
  "who": "I run this site. I also work with Singapore Residency Partners, an immigration consultancy.",
- "cta": "Ask Marcus on WhatsApp",
  "or_email": "Prefer email?",
  "or_email_link": "Send an enquiry",
  "other_lang": "Read this in",
  "next": "A short message opens for you to edit. You don't need to send documents.",
- "updated": "Updated"
+ "updated": "Updated",
+ "scope": "Written for:",
+ "not_read": "Draft by Claude. Not yet read by Marcus"
 }

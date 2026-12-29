@@ -38,11 +38,24 @@ Then submit `https://taycentral.com/sitemap.xml` under Sitemaps. A sitemap does 
 | `page` | Where it happened |
 | `landing` | The first page opened in that browser tab |
 | `article` | The guide being read, or the last one read in that tab, or `none` |
-| `place` | `page`, `end of guide`, `phone button`, `help page`, `PR checklist` or `contact form` |
+| `place` | `homepage top`, `homepage about`, `journey page`, `topic page`, `end of guide`, `phone button`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
 | `tool` | Which tool |
 | `topic` | The choice made in the contact form's list |
 
 Never recorded: names, contact details, messages, search words typed on the site, salary, budget or checklist answers. Previews, copies on other addresses and the "Page not found" page load nothing.
+
+## The first 30 days, day by day
+
+| When | Do this |
+|---|---|
+| Day 1 | Note the release date. Open the homepage, one PR guide, Toa Payoh and the calculator on your phone. Send yourself one WhatsApp from each |
+| Day 2 | In Search Console, submit the sitemap and ask for the homepage and the two new journey pages to be indexed |
+| Day 7 | Pages indexed, crawl errors, first searches. Compare WhatsApp taps with real messages in your tracker |
+| Day 14 | Which journey gets the most visits? Do people reach a guide from it? |
+| Day 21 | Read ten real messages. Do they match the question the button wrote for them? |
+| Day 30 | Make the three decisions at the end of this page |
+
+Google's Core Web Vitals report needs enough real visitors before it shows anything. Until then only lab tests exist, and they are not the same thing.
 
 ## Baseline: first four weeks
 

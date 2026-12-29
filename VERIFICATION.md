@@ -48,7 +48,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Medical insurance required for S Pass, not EP | confirmed | https://www.mom.gov.sg/faq/employment-pass/are-employers-required-to-buy-medical-insurance-for-employment-pass-holders | - |
 | First-week tips | estimate | - | Practical suggestions |
 
-## What to eat in Toa Payoh: six stalls at two hawker centres
+## What to eat in Toa Payoh: six stalls and three routes
 
 Status: published. Checked: 2026-12-29 by Claude, against the pages listed in checks. Published: 2026-12-29.
 
@@ -59,8 +59,14 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 | Hometaste: price from S$6.50, hours, vegan option | confirmed | https://hometasteleicha.com/ | The stall's own site. Read through a search result |
 | HERNG Hao Chi: prices and hours | confirmed | https://danielfooddiary.com/2026/06/17/hernghaochi/ | No closing day published |
 | Hai Kee Noodle and Four Seasons Cendol: units, prices and hours | market data | https://kopitiam.com.sg/2026/08/01/toa-payoh-lor-8-market-food-centre-12-must-try-hawker-stalls/ | Listings only. No page by the stalls was found. Sources differ on one closing day and one price |
-| Cleaning closures on 11 and 12 January and 15 March 2027 | confirmed | https://numbers.sg/singapore/hawker-centre-cleaning/ | The site takes these from NEA's dataset, updated 21 Dec 2026 |
-| Walking times from Braddell MRT | market data | https://eatbook.sg/come-daily-hokkien-mee/ | Lorong 8 time from a hawker centre listing |
+| Cleaning closures on 11 and 12 January and 15 March 2027 | confirmed | https://numbers.sg/singapore/hawker-centre-cleaning/ | The site takes these from NEA's dataset, updated 21 Dec 2026. The dates drop off the page once they pass |
+| Walking times from Braddell MRT | market data | https://eatbook.sg/come-daily-hokkien-mee/ | Six minutes to West from this review; eleven to Lorong 8 from a hawker centre listing |
+| Walking time between the two centres | estimate | - | The two published times added together, plus a margin. Nobody has walked it for this guide yet |
+| HERNG Hao Chi closed on Tuesday; how stalls take payment | market data | https://www.google.com/maps/search/?api=1&query=HERNG+Hao+Chi+Hokkien+Mee+Toa+Payoh+Singapore+310210 | Map listings and recent customer comments, read 29 Dec 2026. Not confirmed with the stalls |
+| Polyclinic address and hours | confirmed | https://www.nhghealth.com.sg/find-care/clinic/nhg-polyclinics-toa-payoh | Read through a search result, 29 Dec 2026 |
+| Library address and hours | confirmed | https://www.nlb.gov.sg/main/visit-us/our-libraries-and-locations?library-types=PL | Read through a search result, 29 Dec 2026 |
+| Polyclinic and library planned to move to Lorong 6 | confirmed | https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26FEBBTO_pdf_selection/kim_keat_crest.pdf | HDB brochure, February 2026. No moving date given there |
+| Spending per person on each route | estimate | - | Added up from the listed prices |
 | Which stalls to include | estimate | - | My selection from published sources, not from a tasting visit |
 
 ## Can I change jobs before or during a PR application?
@@ -261,3 +267,46 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 |---|---|---|---|
 | S$100 per applicant; aged parents of citizens only | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | - |
 | Sponsored sons liable for National Service | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
+
+## PR approved? What to do next
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Approval in principle is not an immigration pass | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Read 29 Dec 2026 |
+| S$20, S$50 and S$50 fees | confirmed | https://www.ica.gov.sg/reside/PR | Read through a search result |
+| PR is granted after the formalities are complete | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Read through a search result |
+| No need to cancel an Employment Pass when the holder becomes a PR | confirmed | https://www.mom.gov.sg/passes-and-permits/employment-pass/cancel-a-pass | Read through a search result |
+| CPF payable from the day PR status starts | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
+| MediShield Life is compulsory for PRs | confirmed | https://www.cpf.gov.sg/service/article/can-i-cancel-or-terminate-my-medishield-life-cover | Read through a search result |
+| Whether you must attend in person | open question | https://www.ica.gov.sg/reside/PR | See the hold list |
+
+## How CPF changes your take-home pay after PR
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Employee 5%, employer 4% in the first year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPF_contribution_rates_from_1_Jan_2025.pdf | 2025 table. CPF Board says no change for 2027 |
+| Employee 15%, employer 9% in the second year | confirmed | https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPF_contribution_rates_from_1_Jan_2025.pdf | As above |
+| Employee 20%, employer 17% from the third year | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | - |
+| When each year starts and ends, and the example dates | confirmed | https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status | - |
+| Joint application for higher rates | confirmed | https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay | - |
+| Ceiling of S$8,000 a month in 2027 | open question | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | See the hold list |
+| Take-home figures | estimate | - | Worked out from the rates and the ceiling |
+
+## Singapore citizenship: who can apply and what happens
+
+Status: draft. Checked: not yet by nobody. Published: not yet.
+
+| Claim | Result | Source | Note |
+|---|---|---|---|
+| Five routes, ages and sponsors | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | Read 29 Dec 2026 |
+| S$100 to apply, S$70 certificate, S$10 identity card | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | Same figures on the completion page |
+| Generally within 12 months | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | - |
+| Citizenship Journey for ages 16 to 60 | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | - |
+| Do not renounce before the Final Outcome Letter | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | - |
+| Dual citizenship not allowed for adults | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-renunciation | Read through a search result |
+| Children keep more than one citizenship until 21 and must decide before 22 | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | - |
+| Time allowed to prove renunciation | open question | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/completion-of-formalities-for-citizenship | Sources disagree, see the hold list |

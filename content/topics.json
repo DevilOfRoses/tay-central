@@ -8,7 +8,10 @@
   "enquiry_topic": "Everyday life",
   "ask_heading": "Still settling in?",
   "ask_prompt": "Tell me when you arrived, or when you're coming, and what you're stuck on.",
-  "tool": ""
+  "tool": "",
+  "journey": "live",
+  "cta": "Ask about settling in",
+  "question": "I have a question about settling in."
  },
  "food": {
   "name": "Local finds",
@@ -19,7 +22,11 @@
   "enquiry_topic": "Food and neighbourhoods",
   "ask_heading": "New to Singapore?",
   "ask_prompt": "If you're stuck on something about settling in, you can ask me.",
-  "tool": ""
+  "tool": "",
+  "journey": "live",
+  "cta": "Message Marcus on WhatsApp",
+  "question": "I'm new here. Could I ask you something about settling in?",
+  "ask_style": "light"
  },
  "working": {
   "name": "Working in Singapore",
@@ -30,7 +37,10 @@
   "enquiry_topic": "Working in Singapore",
   "ask_heading": "Not sure what your next step is?",
   "ask_prompt": "Tell me your pass type and what's changing.",
-  "tool": ""
+  "tool": "",
+  "journey": "move",
+  "cta": "Ask about your job or pass",
+  "question": "I have a question about working in Singapore."
  },
  "living": {
   "name": "Living costs & housing",
@@ -41,7 +51,10 @@
   "enquiry_topic": "Living costs and housing",
   "ask_heading": "Want me to look at your numbers?",
   "ask_prompt": "Send me your salary, who's coming with you and the rent you've been quoted.",
-  "tool": "budget"
+  "tool": "budget",
+  "journey": "move",
+  "cta": "Ask about costs and housing",
+  "question": "I have a question about costs and housing."
  },
  "family": {
   "name": "Family & education",
@@ -52,7 +65,11 @@
   "enquiry_topic": "Family and education",
   "ask_heading": "Moving with family?",
   "ask_prompt": "Tell me who would come, their ages, and when you hope to move.",
-  "tool": ""
+  "tool": "",
+  "journey": "move",
+  "cta": "Discuss your family's plans",
+  "question": "I have a question about moving with my family.",
+  "help_link": true
  },
  "pr": {
   "name": "PR & citizenship",
@@ -63,6 +80,10 @@
   "enquiry_topic": "PR application",
   "ask_heading": "Want to talk through your own case?",
   "ask_prompt": "Tell me when you last applied, if you have, and what's different now.",
-  "tool": "checklist"
+  "tool": "checklist",
+  "journey": "pr",
+  "cta": "Discuss your PR plans",
+  "question": "I have a question about PR or citizenship.",
+  "help_link": true
  }
 }

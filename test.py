@@ -29,7 +29,7 @@ print('--- adding, holding and publishing articles')
 d=copy();o=build(d);chk('clean build',o[0]==0,o[1]);base=len(re.findall('<loc>',open(d+'/dist/sitemap.xml').read()))
 N=dict(title='Temporary test article',description='A test.',topic='living',short='Short answer.',status='draft',sources=[['https://www.mom.gov.sg','MOM']])
 art(d,'temp-test',N);o=build(d);chk('new draft builds with no other file changed',o[0]==0,o[1])
-chk('draft is out of the website, search, sitemap and related links','temp-test' not in alltext(d) and not os.path.exists(d+'/dist/guides/temp-test'));chk('draft shows in the private preview, labelled','Draft. Not fact-checked yet.' in open(d+'/preview.html').read())
+chk('draft is out of the website, search, sitemap and related links','temp-test' not in alltext(d) and not os.path.exists(d+'/dist/guides/temp-test'));chk('draft shows in the private preview, labelled','Draft, held back.' in open(d+'/preview.html').read())
 art(d,'temp-test',{**N,'status':'reviewed','reviewed':'2026-12-26','reviewed_by':'Test'});o=build(d);chk('a source link alone does not count as a check',o[0]!=0 and 'does not count' in o[1],o[1])
 R={**N,'status':'reviewed','reviewed':'2026-12-26','reviewed_by':'Test','checks':[dict(claim='x',result='confirmed',source='https://www.mom.gov.sg')]}
 art(d,'temp-test',R);o=build(d);h=open(d+'/dist/guides/temp-test/index.html').read() if o[0]==0 else '';chk('reviewed article builds, with fallback next and related guides',h.count('class="nx"')==1 and 'Also useful' in h,o[1])
@@ -41,6 +41,19 @@ art(d,'temp-test',{**R,'reviewed':'2099-01-01'});chk('future dates are refused',
 os.remove(d+'/content/en/temp-test.html');o=build(d);chk('removing it returns to the original site',o[0]==0 and len(re.findall('<loc>',open(d+'/dist/sitemap.xml').read()))==base and 'temp-test' not in alltext(d))
 meta(d,'pr-rejected',status='draft');o=build(d);chk('links to a held article become plain text',o[0]==0 and 'guides/pr-rejected' not in alltext(d),o[1])
 
+print('--- drafts, approval, closures and photos')
+D3=('singapore-citizenship','after-pr-approval','cpf-after-pr');L=tempfile.mkdtemp()+'/s';shutil.copytree(HERE,L,ignore=shutil.ignore_patterns('dist','z','*.zip','__pycache__','.git'));o=build(L);t=alltext(L)
+chk('the site as set up today builds with exactly the published guides',o[0]==0 and '22 published, 0 reviewed, 3 draft' in o[1] and len(os.listdir(L+'/dist/guides'))==23,o[1])
+chk('the three new drafts, their titles and open questions are nowhere in the website',not any('guides/'+x in t for x in D3) and 'Draft by Claude' not in t and 'How CPF changes your take-home pay' not in t and 'What to do next' not in t and 'Photo needed' not in t)
+pv=open(L+'/preview.html').read();chk('they are in the private preview, with what must be settled first',all(f'data-view="{x}"' in pv for x in D3) and pv.count('Before this can be published:')==3 and 'Draft by Claude. Not yet read by Marcus' in pv)
+d=copy();meta(d,'after-pr-approval',status='reviewed',reviewed='2026-12-29',reviewed_by='Test');o=build(d);chk('a draft with open questions cannot move on',o[0]!=0 and 'under "hold"' in o[1],o[1])
+d=copy();o=build(d,'publish','ep-vs-pr');chk('publishing without naming who read it is refused',o[0]!=0 and '--approved-by' in o[1],o[1]);build(d,'publish','ep-vs-pr','--approved-by','Real Reader');chk('and records the name given','"approved_by": "Real Reader"' in open(d+'/content/en/ep-vs-pr.html').read())
+j=json.load(open(HERE+'/content/journeys.json'));g={x for v in j.values() for q in v['stages'] for x in q['guides']};chk('every guide belongs to a journey',g=={os.path.basename(f)[:-5] for f in glob.glob(HERE+'/content/en/*.html')},g)
+B0=json.load(open(HERE+'/content/cpf.json'));exp=[[s-int(min(s,8000)*y+1e-9) for y in(.05,.15,.2)] for s in(5000,6000,8000,10000,12000)];chk('CPF take-home table adds up',all(f'<td>S${n:,}</td>' in pv.split('data-view="cpf-after-pr"')[1].split('</section>')[0] for r_ in exp for n in r_) and exp[1]==[5700,5100,4800] and exp[3]==[9600,8800,8400],exp)
+d=copy();c=json.load(open(d+'/content/centres.json'));c['toa-payoh-lorong-8']['closures']=[{'from':'2020-01-01','to':'2020-01-02','why':'cleaning'}];json.dump(c,open(d+'/content/centres.json','w'));build(d);h=open(d+'/dist/guides/what-to-eat-toa-payoh/index.html').read();chk('a closing date that has passed is dropped at the next build','2020' not in h and 'data-none><b>Lorong 8' in h and '15 Mar 2027' in h)
+from PIL import Image as Im
+d=copy();Im.new('RGB',(1200,800),'#789').save(d+'/images/hall.jpg');q=json.load(open(d+'/content/photos.json'));q['toa-payoh-west-hall'].update(file='images/hall.jpg',alt='Hall',by='Marcus Tay',taken='2026-12-20');json.dump(q,open(d+'/content/photos.json','w'));o=build(d);chk('a photo without permission stops the build',o[0]!=0 and 'permission' in o[1],o[1])
+q['toa-payoh-west-hall']['permission']=True;json.dump(q,open(d+'/content/photos.json','w'));o=build(d);h=open(d+'/dist/guides/what-to-eat-toa-payoh/index.html').read();chk('a complete photo appears with its credit and date',o[0]==0 and 'Photo: Marcus Tay, 20 Dec 2026' in h and '../../assets/hall.jpg' in h and os.path.exists(d+'/dist/assets/hall.jpg'),o[1])
 print('--- settings and data errors')
 for k,v,w in(('whatsapp','+65 9232','digits only'),('base_url','taycentral.com','base_url'),('email','marcus','valid address'),('form_endpoint','http://x.y','https://'),('live','no','true or false'),('whatsap','1','not a setting')):
     d=copy();conf(d,**{k:v});o=build(d);chk(f'wrong "{k}" gives a clear message',o[0]!=0 and w in o[1] and 'Traceback' not in o[1],o[1])
@@ -49,13 +62,13 @@ for f,a,b,w in(('config.json','{','{,','not valid JSON'),('budget.json','[1300,'
 d=copy();conf(d,site_name='Another Name');o=build(d);chk('site name lives in one place','Tay Central' not in alltext(d)+open(d+'/preview.html').read(),o[1])
 print('--- live settings')
 d=copy();conf(d,live=True,base_url='https://example.com');o=build(d);chk('live is refused until setup is complete',o[0]!=0 and all(w in o[1] for w in('base_url','privacy','publish')),o[1])
-o=build(d,'publish','ep-vs-pr');chk('publish command works',o[0]==0,o[1])
+o=build(d,'publish','ep-vs-pr','--approved-by','Tester');chk('publish command works',o[0]==0,o[1])
 conf(d,base_url='https://site.test',privacy_reviewed=True);o=build(d);t=alltext(d)
 chk('live build contains only the published article',o[0]==0 and os.listdir(d+'/dist/guides').__len__()==2 and 'guides/pr-rejected' not in t,o[1])
 chk('live build drops noindex, opens robots, adds real dates','content=noindex' not in open(d+'/dist/index.html').read() and 'Allow: /' in open(d+'/dist/robots.txt').read() and 'datePublished' in t and 'Private preview' not in t)
 chk('canonical addresses use the domain',all(f'rel="canonical" href="https://site.test/{os.path.relpath(os.path.dirname(f),d+"/dist")+"/" if os.path.dirname(f)!=d+"/dist" else ""}"' in open(f).read() for f in glob.glob(d+'/dist/**/index.html',recursive=True)))
 
-d=copy();o=build(d,'publish','all');o=build(d);chk('publish all works','22 published' in o[1],o[1])
+d=copy();o=build(d,'publish','all','--approved-by','Tester');o=build(d);chk('publish all works','22 published' in o[1],o[1])
 d=copy();build(d);stage=open(d+'/dist/privacy/index.html').read();d=copy();conf(d,email='me@mine.test');build(d);t=open(d+'/dist/privacy/index.html').read();chk('company email notice shows only with the company email','Residency Partners account' not in t and 'Residency Partners account' in stage)
 print('--- photo and translation')
 d=copy();from PIL import Image;Image.new('RGB',(400,400),'#789').save(d+'/images/me.jpg');conf(d,photo='images/me.jpg',photo_small='',languages=['en','zh'])
@@ -72,7 +85,8 @@ d=copy();o=build(d);h,U=serve(d+'/dist')
 HDR=[l.strip().split(': ',1) for l in open(d+'/dist/_headers').read().split('/assets/')[0].splitlines()[1:] if ': ' in l]
 chk('security headers are written, with noindex while not live',{'Content-Security-Policy','X-Robots-Tag'}<=dict(HDR).keys())
 with sync_playwright() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':1200,'height':800});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url or r.request.url.startswith(('file','data')) else r.abort());pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)));pg.on('console',lambda m:er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text and 'status of' not in m.text else 0)
+    b=p.chromium.launch();c=b.new_context(viewport={'width':1200,'height':800});c.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url or r.request.url.startswith(('file','data')) else r.abort());pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)) if 'ViewTransition opt-in disabled' not in str(e) else 0)  # Chromium reports this when a test leaves a page mid-fade; no page script is involved
+    pg.on('console',lambda m:er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text and 'status of' not in m.text else 0)
     shot=lambda n,full=True:SHOT and pg.screenshot(path=f'{SHOT}/{n}.png',full_page=full)
     print('--- website pages');seen=set();todo=[U];bad=[];T={};noc=[];an=[];wal=[]
     while todo:
@@ -96,9 +110,9 @@ with sync_playwright() as p:
         pg.goto(u)
         if '92328361' in re.sub(r'\D','',pg.inner_text('body')):vis.append(u)
     chk('WhatsApp number is never shown as text',not vis,vis)
-    pg.goto(U);chk('homepage actions','See all 22 guides' in pg.inner_text('.hero') and 'Ask Marcus on WhatsApp' in pg.inner_text('.hero'));home=pg.inner_text('.sums')
-    pg.fill('#s-hero','rent');pg.keyboard.press('ArrowDown');a1=pg.evaluate('document.activeElement.closest(".hits")!=null');pg.keyboard.press('Escape');chk('search works by keyboard and announces results',a1 and pg.evaluate('document.activeElement.id')=='s-hero' and not pg.locator('.hero .hits').is_visible() and 'found' in pg.text_content('.hero .search .sr'))
-    pg.goto(U);pg.keyboard.press('Tab');chk('first Tab reaches "Skip to content"',pg.evaluate('document.activeElement.className')=='skip');pg.fill('#s-hero','zzz');chk('search, nothing found','No guide on that' in pg.inner_text('.hero .hits'));pg.fill('#s-hero','school');pg.click('.hero .hits a >> nth=0');chk('search opens a guide','/guides/' in pg.url)
+    pg.goto(U);chk('homepage: browsing first, contact second, three journeys',pg.locator('.hero .btn').all_inner_texts()[0]=='Explore Singapore guides' and 'Discuss your plans with Marcus' in pg.locator('.hero .btn').nth(1).inner_text() and pg.locator('.ways .way').count()==3 and pg.locator('.ways a.plate').count()==3);home=pg.inner_text('.sums')
+    pg.fill('#s-top','rent');pg.keyboard.press('ArrowDown');a1=pg.evaluate('document.activeElement.closest(".hits")!=null');pg.keyboard.press('Escape');chk('search works by keyboard and announces results',a1 and pg.evaluate('document.activeElement.id')=='s-top' and not pg.locator('header .hits').is_visible() and 'found' in pg.text_content('header .search .sr'))
+    pg.goto(U);pg.keyboard.press('Tab');chk('first Tab reaches "Skip to content"',pg.evaluate('document.activeElement.className')=='skip');pg.fill('#s-top','zzz');chk('search, nothing found','No guide on that' in pg.inner_text('header .hits'));pg.fill('#s-top','school');pg.click('header .hits a >> nth=0');chk('search opens a guide','/guides/' in pg.url)
     pg.goto(U+'guides/');n=lambda:pg.inner_text('#g-n');r=[n()];pg.check('#gt-pr',force=True);r.append(n());pg.fill('#g-q','reject');r.append(n());pg.fill('#g-q','xyz');r.append(n());chk('category and word filters',(r[0],r[1],r[2])==('22 guides','5 guides','1 guide') and r[3] not in r[:3],r)
     pg.goto(U+'guides/pr-rejected/');chk('checked box opens and lists sources',pg.locator('.chk ul').is_visible()==False and (pg.click('.chk summary'),pg.locator('.chk li a').count()>3)[1] and pg.locator('.chk ul').is_visible())
     pg.goto(U+'guides/salary-needed/');six=pg.locator('article table >> nth=0').locator('tr',has_text='S$6,000').inner_text();shot('salary')
@@ -121,7 +135,7 @@ with sync_playwright() as p:
     print('--- checklist');pg.goto(U+'pr-document-checklist/');chk('nothing chosen at the start',pg.locator('#f input:checked').count()==0 and pg.locator('.doc').count()==0 and 'will appear here' in pg.inner_text('#res'));shot('check0')
     pg.check('#pass-ep',force=True);chk('no guidance from part answers',pg.locator('.doc').count()==0 and 'to go' in pg.inner_text('#res'));pg.check('#past-re',force=True);chk('follow-up question appears',pg.locator('#q-when').is_visible())
     pg.check('#when-ns',force=True);pg.check('#work-em',force=True);pg.check('#job-lt',force=True);pg.check('#fam-all',force=True);chk('still waits for the last answer',pg.locator('.doc').count()==0);pg.check('#son-ns',force=True);x=pg.inner_text('#res');chk('not sure gives a next step, not a verdict','Find your rejection letter' in x and 'National Service' in x and 'not a decision on whether you qualify' in x);shot('check1')
-    pg.check('#past-no',force=True);chk('hidden answers are dropped','Rejection letter' not in pg.inner_text('#msg'))
+    pg.check('#past-no',force=True);chk('message leaves the answers out until you add them','Pass:' not in pg.inner_text('#msg') and 'Pass' not in unquote(pg.get_attribute('#go-wa','href')) and 'My question:' in pg.inner_text('#msg'));pg.check('#inc');chk('ticking the box adds them, to the link as well','Pass: Employment Pass' in pg.inner_text('#msg') and 'Pass: Employment Pass' in unquote(pg.get_attribute('#go-wa','href')));chk('hidden answers are dropped','Rejection letter' not in pg.inner_text('#msg'))
     allt=pg.evaluate("""()=>{const O={pass:['ep','sp','dp','ot','ns'],past:['no','re','pe','ns'],when:['in','out','ns'],work:['em','se','no','ns'],job:['lt','ge'],fam:['me','sp','all','kid','ns'],son:['no','yes','ns']};let out='',n=0,miss=0;const c=(k,v)=>{const e=document.getElementById(k+'-'+v);if(!document.getElementById('q-'+k).hidden){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}};
       for(const a of O.pass)for(const b of O.past)for(const w of b==='re'?O.when:['ns'])for(const k of O.work)for(const f of O.fam)for(const s of(f==='all'||f==='kid')?O.son:['no']){c('pass',a);c('past',b);c('when',w);c('work',k);c('job','ge');c('fam',f);c('son',s);const t=document.getElementById('res').textContent;n++;if(!document.querySelector('.doc'))miss++;if(/undefined|NaN/.test(t)||/you (are|'re) eligible|you qualify for|you should appeal|will be approved|you can appeal/i.test(t))out+=[a,b,w,k,f,s]+'; '}return[n,miss,out]}""");chk(f'all {allt[0]} answer combinations: complete, no eligibility or appeal verdict',allt[1]==0 and not allt[2],allt)
     c.grant_permissions(['clipboard-read','clipboard-write'],origin=U[:-1]);pg.click('#copy');pg.wait_for_timeout(100);chk('copy message works',pg.inner_text('#copy')=='Copied' and pg.evaluate('navigator.clipboard.readText()').strip()==pg.inner_text('#msg').strip())
@@ -141,22 +155,22 @@ with sync_playwright() as p:
     c.unroute('https://form.test/**');c.route('https://form.test/**',lambda r:0);pg.goto(U2+'contact/');fill();chk('sending state shows and blocks a second click',pg.inner_text('#e-go')=='Sending\u2026' and pg.is_disabled('#e-go'))
     pg.goto(U2+'contact/');pg.evaluate("document.getElementById('e-site').value='spam'");fill();chk('hidden trap field stops bots, never claims success','was not sent' in pg.inner_text('#enq-out'))
     nj=b.new_context(java_script_enabled=False);np=nj.new_page();np.goto(U+'contact/');n1=np.inner_text('main');np.goto(U+'pr-document-checklist/');n2=np.inner_text('main');np.goto(U+'guides/pr-rejected/');chk('without JavaScript: guides read, tools explain themselves','needs JavaScript' in n1 and 'needs JavaScript' in n2 and 'ICA' in np.inner_text('article'))
-    print('--- accessibility and layout, every page at five sizes');bad={}
-    for w,hh in((320,700),(390,844),(768,1024),(1024,768),(1280,800)):
+    print('--- accessibility and layout, every page at seven sizes');bad={}
+    for w,hh in((320,700),(360,740),(390,844),(768,1024),(1024,768),(1280,800),(1440,900)):
         pg.set_viewport_size({'width':w,'height':hh})
         for u in seen:
             pg.goto(u)
             for x in pg.evaluate(AUD):bad.setdefault(x,(w,u))
     chk('contrast, labels, heading order, tap size, overflow, cut-off menus',not bad,list(bad.items())[:5])
-    for w in(1181,1280):
-        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);chk(f'full menu fits at {w}px',pg.evaluate("[...document.querySelectorAll('#menu a')].every(a=>a.offsetHeight&&a.getBoundingClientRect().right<=innerWidth-16)&&!document.querySelector('.mb').offsetHeight"))
-    for w in(768,1180):
-        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==10 and all(n.nth(i).is_visible() for i in range(10)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');pg.wait_for_timeout(300);chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
+    for w in(901,1280,1440):
+        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);chk(f'full menu fits at {w}px',pg.evaluate("[...document.querySelectorAll('#menu a')].every(a=>(a.closest('.more')||a.offsetHeight)&&a.getBoundingClientRect().right<=innerWidth-16)&&!document.querySelector('.mb').offsetHeight"))
+    for w in(768,900):
+        pg.set_viewport_size({'width':w,'height':900});pg.goto(U);pg.click('.mb');n=pg.locator('#menu a');chk(f'tablet menu at {w}px shows every link',n.count()==13 and all(n.nth(i).is_visible() for i in range(13)));w==768 and shot('t-menu',False);pg.keyboard.press('Escape');pg.wait_for_timeout(300);chk(f'Escape closes it and returns focus at {w}px',not pg.locator('#menu').is_visible() and pg.evaluate('document.activeElement.className')=='mb')
     pg.goto(U);shot('t-home');print('--- phone');pg.set_viewport_size({'width':390,'height':800});W=[]
     for u in seen:
         pg.goto(u)
         if pg.evaluate('document.documentElement.scrollWidth')>390:W.append(u)
-    chk('no page scrolls sideways',not W,W);pg.goto(U);chk('budget amounts stay inside the box on small phones',all((pg.set_viewport_size({'width':w,'height':800}),pg.evaluate("[...document.querySelectorAll('.sums .l b')].every(e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1)"))[1] for w in(320,360,390)));shot('m-home');shot('m-top',False);chk('menu starts closed',not pg.locator('#menu').is_visible());pg.click('.mb');chk('menu opens',pg.locator('#menu').is_visible() and pg.get_attribute('.mb','aria-expanded')=='true');shot('m-menu',False);pg.click('#menu a[data-nav=family]');chk('menu link works','family-education' in pg.url and not pg.locator('#menu').is_visible())
+    chk('no page scrolls sideways',not W,W);pg.goto(U);chk('budget amounts stay inside the box on small phones',all((pg.set_viewport_size({'width':w,'height':800}),pg.evaluate("[...document.querySelectorAll('.sums .l b')].every(e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1)"))[1] for w in(320,360,390)));shot('m-home');shot('m-top',False);chk('menu starts closed',not pg.locator('#menu').is_visible());pg.click('.mb');chk('menu opens',pg.locator('#menu').is_visible() and pg.get_attribute('.mb','aria-expanded')=='true');shot('m-menu',False);pg.click('#menu a[href*=family]');chk('menu link works','family-education' in pg.url and not pg.locator('#menu').is_visible())
     pg.goto(U+'guides/is-6000-enough/');shot('m-article');pg.goto(U+'contact/');chk('no floating button on contact',pg.locator('.mob').count()==0);shot('m-contact');pg.goto(U+'pr-document-checklist/');shot('m-check')
     print('--- motion, reading and failure cases')
     pg.set_viewport_size({'width':1280,'height':900});pg.goto(U);pg.evaluate('document.fonts.ready');chk('both fonts load from this site, nothing from Google',pg.evaluate("[...document.fonts].filter(f=>/Fira Sans|Gelasio/.test(f.family)&&f.status==='loaded').length>=3") and 'googleapis' not in alltext(d)+open(d+'/dist/_headers').read())
@@ -176,8 +190,8 @@ with sync_playwright() as p:
             if v>.05:shift[(w,u)]=round(v,3)
     chk('pages do not jump while loading',not shift,shift)
     rm=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':800});rp=rm.new_page();rp.goto(U);chk('reduced motion switches every transition and animation off',rp.evaluate("[...document.querySelectorAll('*')].every(e=>{const c=getComputedStyle(e);return c.transitionProperty==='none'&&c.animationName==='none'})"));rp.click('.mb');chk('menu still works with reduced motion',rp.locator('#menu a').first.is_visible());rm.close()
-    bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-hero','rent');bp.press('#s-hero','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==22);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
-    lab={'pr-rejected':'Discuss your next application','singapore-pr-application':'Ask about preparing your application','applying-with-family':"Discuss your family's plans"};pg.set_viewport_size({'width':1280,'height':900})
+    bl=b.new_context(viewport={'width':390,'height':800});bp=bl.new_page();bp.route('**/*.js*',lambda r:r.abort());bp.goto(U);bp.click('.mb');chk('if the script fails to load, Menu leads to the footer links',bp.url.endswith('#site-links') and bp.locator('footer nav a').count()>=10 and bp.locator('.sums').is_visible());bp.fill('#s-top','rent');bp.press('#s-top','Enter');bp.wait_for_load_state();chk('and search opens the list of guides',bp.url.split('?')[0]==U+'guides/' and bp.locator('.r').count()==22);bp.goto(U+'guides/pr-rejected/');chk('and articles are fully visible',bp.evaluate("[...document.querySelectorAll('article *')].every(e=>getComputedStyle(e).opacity==='1')"));bl.close()
+    lab={'pr-rejected':'Discuss what has changed','singapore-pr-application':'Ask about preparing your application','applying-with-family':"Discuss your family's plans"};pg.set_viewport_size({'width':1280,'height':900})
     chk('buttons match the article, on the page and on the phone bar',all((pg.goto(U+f'guides/{k}/'),v in pg.inner_text('.who .btn') and v in pg.text_content('.mob a'))[1] for k,v in lab.items()))
     pg.goto(U+'guides/what-to-eat-toa-payoh/');S=json.load(open(d+'/content/stalls.json'));x=pg.inner_text('article');chk('every stall shows unit, price, hours, diet, map, sources and check date',pg.locator('.stall').count()==6 and all(s['unit'] in x and s['price'] in x and s['hours'] in x and s['diet'] in x for s in S.values()) and pg.locator('.stall a[href*="google.com/maps"]').count()==6 and x.count('Checked 29 Dec 2026')==6)
     chk('food guides carry no sales button and no phone bar',pg.locator('.mob').count()==0 and pg.locator('article .btn').count()==1 and 'Explore this neighbourhood' in pg.inner_text('article .btn') and 'consultancy' not in x)
@@ -195,11 +209,33 @@ with sync_playwright() as p:
     chk('phone tables: 15px or larger, captioned, and any wide one says it scrolls and takes the keyboard',not sc,sc)
     pg.goto(U+'guides/salary-needed/');pg.focus('.scroll');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowRight');pg.wait_for_timeout(250);chk('arrow keys scroll a wide table',pg.evaluate("document.querySelector('.scroll').scrollLeft")>0)
     pg.goto(U+'guides/pr-rejected/');a0=pg.locator('.mob a').is_visible();pg.evaluate('scrollTo(0,1500)');pg.wait_for_timeout(400);a1=pg.locator('.mob a').is_visible();pg.locator('.who .btn').scroll_into_view_if_needed();pg.wait_for_timeout(400);chk('phone WhatsApp button waits, appears, then steps aside for the one in the page',(a0,a1,pg.locator('.mob a').is_visible())==(False,True,False),(a0,a1))
+    print('--- journeys, buttons and messages')
+    pg.set_viewport_size({'width':1280,'height':900});MM={os.path.basename(f)[:-5]:json.loads(open(f).read()[4:open(f).read().index('-->')]) for f in glob.glob(d+'/content/en/*.html')};MM={k:v for k,v in MM.items() if v['status']!='draft'};bad=[]
+    for k,m in MM.items():
+        pg.goto(U+f'guides/{k}/');w=pg.locator('.who [data-ev=whatsapp_click]');h=unquote(w.get_attribute('href'))
+        if w.count()!=1 or not h.endswith('My question: '+m['question']) or f'"{m["title"]}"' not in h or not m.get('scope') or (m['topic']!='food' and m['cta'] not in w.inner_text()):bad.append(k)
+    chk('all 22 guides: own button, own question, named in the message, says who it is for',len(MM)==22 and not bad,bad)
+    chk('no contact button promises or hurries',not re.search(r'guarantee|today only|limited|hurry|free quote|apply now',' '.join(m.get('cta','')+m.get('ask_heading','')+m.get('ask_prompt','') for m in MM.values()),re.I))
+    pg.goto(U+'guides/singapore-monthly-budget/');pg.fill('#b-sal','7654');pg.fill('#bl-0','4321');h=''.join(unquote(x) for x in pg.eval_on_selector_all('a[href*="wa.me"]','e=>e.map(x=>x.href)'));chk('numbers typed in the calculator never enter a message','7654' not in h and '4321' not in h)
+    tr=pg.evaluate("[...document.querySelectorAll('#bs i')].map(e=>{const m=e.style.transform.match(/translateX\\(([\\d.]+)%\\) scaleX\\(([\\d.]+)\\)/);return [m[1]/100,+m[2]]})");chk('calculator bar: parts follow on and match the figures',abs(tr[0][1]-4321/7654)<.002 and abs(tr[1][0]-tr[0][1])<.002 and abs(tr[2][0]-tr[1][0]-tr[1][1])<.002,tr);pg.click('#b-reset')
+    hid=[]
+    for w in(390,1280):
+        pg.set_viewport_size({'width':w,'height':700});pg.evaluate('scrollTo(0,0)');pg.focus('#b-sal')
+        for i in range(8):
+            v=pg.evaluate("(()=>{const e=document.activeElement.getBoundingClientRect(),s=document.querySelector('.sum').getBoundingClientRect();return [document.activeElement.id,e.bottom<=s.top+1||e.top>=s.bottom-1]})()");v[1] or hid.append((w,v[0]));pg.keyboard.press('Tab')
+    chk('the result bar never covers the box you are typing in',not hid,hid);pg.set_viewport_size({'width':390,'height':844});pg.evaluate("document.querySelector('.bud').scrollIntoView()");pg.wait_for_timeout(400);chk('no WhatsApp button over the calculator on a phone',not pg.locator('.mob a').is_visible())
+    pg.set_viewport_size({'width':1280,'height':900});nof=[]
+    for u in('','moving-to-singapore/','tools/','pr-document-checklist/','contact/'):
+        pg.goto(U+u);pg.keyboard.press('Tab')
+        for i in range(45):
+            pg.keyboard.press('Tab');v=pg.evaluate("(()=>{const e=document.activeElement;if(e===document.body)return 0;const c=getComputedStyle(e),s=e.nextElementSibling&&e.type==='radio'?getComputedStyle(e.nextElementSibling):c;return parseFloat(s.outlineWidth)>=2&&s.outlineStyle!=='none'?0:(e.id||e.textContent.slice(0,30))})()");v and nof.append((u,v))
+    chk('every stop on the Tab key shows a focus outline',not nof,nof[:4])
+    ck=b.new_context(viewport={'width':1200,'height':900});cp=ck.new_page();cp.clock.install(time='2027-01-13T02:00:00Z');cp.goto(U+'guides/what-to-eat-toa-payoh/');x=cp.inner_text('.shut');chk('a closing date that passes between builds hides itself','11 and 12' not in x and '15 Mar 2027' in x and 'no later closing dates' in x,x);ck.close()
     print('--- visitor statistics, with a stand-in for Plausible')
     PLS='https://plausible.io/js/pa-Test_123.js';d5=copy();chk('statistics off: nothing from Plausible anywhere','plausible.io' not in alltext(d5)+open(d5+'/dist/_headers').read()+open(d5+'/dist/assets/data.js').read()) if build(d5)[0]==0 else 0
     for k,w in(({'plausible_domain':'taycentral.com'},'plausible_script'),({'plausible_script':PLS},'plausible_domain must be exactly'),({'plausible_domain':'taycentral.com','plausible_script':'https://plausible.io/js/pa-XXXXX.js'},'example XXXXX'),({'plausible_domain':'taycentral.com','plausible_script':'https://evil.example/pa-1.js'},'your own Plausible snippet'),({'search_console':'<meta name="google-site-verification" content="abc">'},'only the code'),({'netlify_host':'taycentral.com'},'netlify_host')):
         dd=copy();conf(dd,**k);o=build(dd);chk(f'half-finished setting is refused: {w}',o[0]!=0 and w in o[1],o[1])
-    d6=copy();build(d6,'publish','all');conf(d6,live=True,privacy_reviewed=True,plausible_domain='taycentral.com',plausible_script=PLS,search_console='Abc_123-abc_123-abc_123');o=build(d6);H6=open(d6+'/dist/_headers').read();csp=re.search('Content-Security-Policy: (.*)',H6)[1]
+    d6=copy();build(d6,'publish','all','--approved-by','Tester');conf(d6,live=True,privacy_reviewed=True,plausible_domain='taycentral.com',plausible_script=PLS,search_console='Abc_123-abc_123-abc_123');o=build(d6);H6=open(d6+'/dist/_headers').read();csp=re.search('Content-Security-Policy: (.*)',H6)[1]
     chk('statistics on: policy allows only that script and that address',o[0]==0 and "script-src 'self' "+PLS+';' in csp and "connect-src 'self' https://plausible.io/api/event;" in csp and 'unsafe-inline' not in csp.split('script-src')[1].split(';')[0],csp)
     pv=re.sub('<[^>]+>',' ',open(d6+'/dist/privacy/index.html').read());chk('privacy notice describes it only when on','uses Plausible' in pv and 'So does Plausible' in pv and "doesn't currently use analytics" not in pv and "doesn't currently use analytics" in re.sub('<[^>]+>',' ',open(d5+'/dist/privacy/index.html').read()))
     chk('Search Console code is on the homepage','name="google-site-verification" content="Abc_123-abc_123-abc_123"' in open(d6+'/dist/index.html').read())
@@ -228,7 +264,7 @@ with sync_playwright() as p:
     chk('tool use and a prepared email are counted once each',[e['n'] for e in ev if e['n']!='pageview']==['tool_used','enquiry_prepared'] and ev[-1]['p']['topic']=='PR rejected before' and ev[-1]['p']['landing']=='/guides/salary-needed/',ev);chk('nothing typed is ever sent',not re.search('Tan|secret|private|7654|4321',raw),raw)
     chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);w.close()
     w,g,ev,hits,errs=world('deploy-preview-7--tay-central.netlify.app');g.goto('https://deploy-preview-7--tay-central.netlify.app/guides/pr-rejected/');g.wait_for_timeout(200);chk('previews and copies load and count nothing',not hits and g.evaluate("typeof window.plausible")=='undefined',hits);w.close()
-    w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.click('.hero .btn.alt');g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);w.close()
+    w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.locator('.hero .btn').first.click();g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);w.close()
     print('--- search')
     S=lambda x:subprocess.run([sys.executable,'seo_check.py'],cwd=x,capture_output=True,text=True)
     s1,s2=S(d6),S(d5);chk('every production page passes the search check',s1.returncode==0,s1.stdout);chk('and every staging page, which stays hidden',s2.returncode==0,s2.stdout)

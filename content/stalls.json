@@ -20,7 +20,11 @@
     "Hawker directory: prices and waiting time"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "Well known and long established",
+  "payment": "Recent customers mention PayNow and a buzzer. Bring cash as well.",
+  "portion": "The S$5 plate suits two people who are also having another dish.",
+  "certainty": "Good. The Michelin Guide and a directory agree on the opening days."
  },
  "come-daily": {
   "name": "Come Daily Fried Hokkien Prawn Mee",
@@ -43,7 +47,11 @@
     "Hawker directory: unit, prices and history"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "Well known and long established",
+  "payment": "A recent customer reports cash only.",
+  "portion": "The S$8 plate suits two to share. S$5 is for one.",
+  "certainty": "Good. A dated review and a directory agree."
  },
  "hometaste": {
   "name": "Hometaste Hakka Lei Cha",
@@ -62,7 +70,11 @@
     "The stall's own website: price, hours, vegan option"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "Specialist stall",
+  "payment": "Not confirmed. Bring cash.",
+  "portion": "One bowl is a full meal, so this one is less suited to sharing.",
+  "certainty": "Good for hours, which come from the stall. Prices differ by source."
  },
  "herng": {
   "name": "HERNG Hao Chi Hokkien Mee",
@@ -71,7 +83,7 @@
   "dish": "Fried Hokkien prawn mee",
   "about": "A newer stall, reviewed in June 2026. It uses thin rice vermicelli with the yellow noodles, in a sauce between wet and dry, with pork belly, squid, prawns and a shrimp-paste chilli. The reviewer liked the noodles and found the stock a little salty.",
   "price": "S$5, S$8 or S$10",
-  "hours": "11am to 8.30pm, or until sold out. I couldn't find a published closing day.",
+  "hours": "11am to 8.30pm, or until sold out. A map listing shows it closed on Tuesday.",
   "tip": "Useful if Come Daily is shut, or if you want the dish for dinner.",
   "diet": "Made with pork lard. No halal certification found.",
   "map": "https://www.google.com/maps/search/?api=1&query=HERNG+Hao+Chi+Hokkien+Mee+Toa+Payoh+Singapore+310210",
@@ -85,7 +97,11 @@
     "Hawker directory: unit, prices and hours"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "New in 2026",
+  "payment": "Not confirmed. Bring cash.",
+  "portion": "S$8 to share, or S$5 for one.",
+  "certainty": "Fair. Hours come from one review and a map listing."
  },
  "hai-kee-noodle": {
   "name": "Hai Kee Noodle",
@@ -112,7 +128,11 @@
     "Second directory: lists Wednesday as closed"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "Less written about",
+  "payment": "A customer mentions PayNow. Bring cash as well.",
+  "portion": "One bowl for one person.",
+  "certainty": "Fair. Listings only, and they disagree about Wednesday."
  },
  "four-seasons-cendol": {
   "name": "Four Seasons Cendol",
@@ -135,6 +155,10 @@
     "Hawker directory: hours and prices"
    ]
   ],
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "known": "Less written about",
+  "payment": "Not confirmed. Bring cash.",
+  "portion": "One bowl each, or one between two after a meal.",
+  "certainty": "Fair. Listings only, and prices differ."
  }
 }

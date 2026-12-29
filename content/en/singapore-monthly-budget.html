@@ -40,7 +40,6 @@
   "is-6000-enough",
   "local-vs-international-school"
  ],
- "whatsapp": "Hi Marcus, I found {site}. I tried your budget calculator and have a question about living in Singapore.",
  "drafted": "2026-12-26",
  "reviewed_by": "Claude, against the pages listed in checks",
  "approved_by": "Marcus Tay",
@@ -69,10 +68,15 @@
    "source": "",
    "note": "Labelled as examples"
   }
- ]
+ ],
+ "scope": "Tax residents on one income who don't pay CPF. Every line is an example you can change.",
+ "question": "I've used the budget calculator. Can we talk through my plans using my own numbers?",
+ "cta": "Discuss your plans with your numbers",
+ "ask_heading": "Want to talk it through?",
+ "ask_prompt": "Tell me what the calculator left you with, and which costs you're least sure about. You choose which numbers to share."
 }
 -->
-<div class="bud"><h2>Work out your own</h2><noscript><p class="flag">The calculator needs JavaScript. These are the examples it starts from.</p>{{budget_table}}</noscript><div class="opts" id="bh"></div><div class="row"><label for="b-sal"><b>Monthly salary (S$)</b></label><input id="b-sal" type="number" min="0" max="100000" step="100" inputmode="numeric"></div><div id="bl"></div><div class="left" id="bt" role="status"></div><p id="bn"></p><button class="btn alt" type="button" id="b-reset">Reset to the example</button></div>
+<div class="bud" data-quiet><h2>Work out your own</h2><noscript><p class="flag">The calculator needs JavaScript. These are the examples it starts from.</p>{{budget_table}}</noscript><div class="opts" id="bh"></div><div class="calc"><div class="row"><label for="b-sal"><b>Monthly salary (S$)</b></label><input id="b-sal" type="number" min="0" max="100000" step="100" inputmode="numeric"></div><div id="bl"></div><div class="sum"><div class="left" id="bt" role="status"></div><div class="split" id="bs" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div><p class="key dark"><span class="k1">Rent</span><span class="k2">Other costs</span><span class="k3">Tax</span></p></div></div><p id="bn"></p><button class="btn alt" type="button" id="b-reset">Reset to the example</button></div>
 <h2>What the calculator assumes</h2><table data-k="mine" data-c="Behind the numbers"><thead><tr><th>Item</th><th>Assumption</th></tr></thead><tbody><tr><th>Tax residency</th><td>You are a tax resident, usually at least 183 days in the year. Non-residents can pay more.</td></tr><tr><th>Tax</th><td>12 months of the same salary, under age 55, earned income relief of S$1,000 and no bonus or other relief.</td></tr><tr><th>Household</th><td id="b-people">Changes with the option you choose. One income in every case.</td></tr><tr><th>Home</th><td id="b-home">Changes with the option you choose.</td></tr><tr><th>CPF</th><td>None, because work pass holders don't contribute. As a PR, your own CPF contribution would lower your take-home pay. The calculator doesn't cover that.</td></tr></tbody></table>
 <h2>Where these figures come from</h2><ul><li><b>Rent</b> uses recent market medians: about S$2,800 for a whole 3-room HDB flat and S$3,300 for a 4-room. Rooms vary widely, often S$900 to S$1,700.</li><li><b>School</b> uses MOE's maximum monthly fee for a non-ASEAN child in a government primary school.</li><li><b>Tax</b> uses IRAS resident rates.</li><li><b>Food, transport, insurance and everything else</b> are my own working estimates. Replace them with yours.</li></ul>
 <h2>The cash you need before your first payday</h2><p>The monthly figure isn't your biggest problem at the start. This is:</p><table data-k="example" data-c="Example: moving into a whole flat"><thead><tr><th>Renting a S$2,800 flat for two years</th><th>Allow</th></tr></thead><tbody><tr><th>Deposit, two months</th><td>S$5,600</td></tr><tr><th>First month's rent</th><td>S$2,800</td></tr><tr><th>Stamp duty</th><td>S$269</td></tr><tr><th>Total before you buy a single pillow</th><td><b>S$8,669</b></td></tr></tbody></table><p class="note">One month's deposit for each year of the lease is common practice, not a law. Agent fees, furniture and utilities deposits are extra. A room usually needs much less.</p>

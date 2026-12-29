@@ -1,0 +1,32 @@
+{
+ "toa-payoh-west": {
+  "name": "Toa Payoh West Market and Food Centre",
+  "closures": [
+   {
+    "from": "2027-03-15",
+    "to": "2027-03-15",
+    "why": "cleaning"
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ },
+ "toa-payoh-lorong-8": {
+  "name": "Lorong 8 Market and Food Centre",
+  "closures": [
+   {
+    "from": "2027-01-11",
+    "to": "2027-01-12",
+    "why": "cleaning"
+   }
+  ],
+  "source": [
+   "https://numbers.sg/singapore/hawker-centre-cleaning/",
+   "Numbers.sg, from NEA's dataset"
+  ],
+  "checked": "2026-12-29"
+ }
+}

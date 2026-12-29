@@ -20,25 +20,27 @@ Create one file, `content/en/my-article.html`. Nothing else needs editing.
     <h2>First heading</h2>
     <p>Text. Link to another guide with <a href="@bring-family">this</a>.</p>
 
-Topics: `daily`, `working`, `living`, `family`, `pr`.
-Optional: `read_next` ({"guide", "why"}), `related` (list), `whatsapp` (opening message), `order`, `featured` (1 to 5 for the homepage), `keywords`. Without them, the site picks guides from the same topic and writes a message using the title.
+Topics: `daily`, `food`, `working`, `living`, `family`, `pr`. Also add the file name to a stage in `content/journeys.json`; the tests fail if a guide belongs to no journey.
+Optional: `read_next` ({"guide", "why"}), `related` (list), `question` (the editable line in the WhatsApp message), `scope` (who the guide is for), `cta`, `order`, `featured` (1 is the homepage's green panel, 2 the large link, 3 and 4 the list), `keywords`. Without them, the site picks guides from the same topic and writes a message using the title.
 
 ## Article states
 | State | Needs | Where it shows |
 |---|---|---|
 | draft | title, description, topic, short | Private preview only |
+| draft with `hold` | a list of open questions. It cannot move on until the list is settled and removed | Private preview only, with the questions shown |
 | reviewed | sources, `reviewed` date, `reviewed_by`, and a `checks` list | Preview and staging build |
 | published | all of that, plus a publish date | The only state on the live site |
 
 Each check is `{"claim", "result", "source", "note"}`. Result is `confirmed`, `market data` or `estimate`. Anything else stops the build. `VERIFICATION.md` is made from these.
 
 After you have read a reviewed article yourself:
-`python3 build.py publish my-article` or `python3 build.py publish all`
+`python3 build.py publish my-article --approved-by "Your Name"`, or `publish all --approved-by "Your Name"`. Use only the name of the person who read it.
 
 ## Settings
 - **config.json**: domain, WhatsApp, email, form service, analytics, photo, languages.
-- **content/topics.json**: section names, menu labels, search descriptions and the question at the end of each guide.
-- **content/common-claims.json**: the three claims on the homepage.
+- **content/journeys.json**: the three journeys: menu label, homepage links, stages and contact wording.
+- **content/topics.json**: topic names, which journey each belongs to, search descriptions, and the default button and question for its guides. `"ask_style": "light"` gives a topic a text link instead of a button and no phone bar.
+- **content/common-claims.json**: the three claims on the About page.
 - **budget.json**: every budget figure and tax rate. The homepage, article table and calculator all use it.
 - **Photo**: put a JPG, PNG or WebP in `images/` and set `"photo"`. `"photo_small"` is an optional close-up square for the box at the end of each guide.
 - **Contact form**: with `form_endpoint` empty, it prepares an email in the visitor's own app. With an address, it posts there and confirms only if the service accepts it.
@@ -73,10 +75,14 @@ This folder lives in a public GitHub repository, so never save private files, cl
 - Stall details live in `content/stalls.json`. Put `{{stall:its-key}}` in an article to show one. Every field is required; write "I couldn't find ..." rather than guessing. After 120 days the build reminds you to check a stall again.
 - Never write that Marcus visited or tasted something unless he has said so.
 - Food guides use an `action` (a link to a useful next page) instead of the WhatsApp button.
+- Closing dates live in `content/centres.json`. `{{closures:toa-payoh-west}}` shows the ones still to come. Past ones drop off by themselves.
+- Photos live in `content/photos.json`. `{{photo:its-key}}` shows a placeholder in the preview and nothing on the website until `file`, `alt`, `by`, `taken` and `"permission": true` are filled in.
+- See `NEIGHBOURHOOD-GUIDE.md` before starting a new area.
 
 ## Buttons, search and visitor statistics
 
-- `cta`, `ask_heading` and `ask_prompt` in an article change its WhatsApp button and the words above it.
+- `cta`, `ask_heading`, `ask_prompt` and `question` in an article change its WhatsApp button, the words above it and the message. The message names the guide and asks the question. It never includes calculator numbers, and checklist answers go in only if the visitor ticks a box.
+- Solid green is the main action, an outline is another way on, and yellow always means WhatsApp.
 - Visitor statistics and Search Console: see `MEASUREMENT.md`.
 - `python3 seo_check.py` checks the finished pages for search problems. Run it after every build.
 - `updated` in an article's details is the date you last added or changed something real in it. Leave it out for wording fixes. It sets the "Updated" date on the page and in the sitemap.

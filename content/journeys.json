@@ -1,0 +1,186 @@
+{
+ "move": {
+  "name": "Moving to Singapore",
+  "nav": "Moving here",
+  "folder": "moving-to-singapore",
+  "line": "The offer, your family, a home and your first month.",
+  "short": "Work through these in order. The first two decide whether the move makes sense, so read them before you sign anything.",
+  "search_description": "Moving to Singapore for work, in order: check the salary and pass, plan for your family, choose a home and get through your first month.",
+  "home": [
+   "salary-needed",
+   "bring-family",
+   "rent-hdb-foreigner"
+  ],
+  "topics": [
+   "working",
+   "living",
+   "family"
+  ],
+  "question": "I'm planning a move to Singapore. What should I sort out first?",
+  "stages": [
+   {
+    "name": "Before you accept the job",
+    "text": "Is the salary enough, and does it fit the pass?",
+    "guides": [
+     "salary-needed",
+     "is-6000-enough",
+     "ep-vs-s-pass"
+    ]
+   },
+   {
+    "name": "If your family is coming",
+    "text": "Passes, one income and school places.",
+    "guides": [
+     "bring-family",
+     "6000-family-of-three",
+     "local-vs-international-school"
+    ]
+   },
+   {
+    "name": "Find a home",
+    "text": "Choose the area first, then check the rental rules.",
+    "guides": [
+     "choosing-a-neighbourhood",
+     "rent-hdb-foreigner"
+    ]
+   },
+   {
+    "name": "Your first month",
+    "text": "Three deadlines, then the small things.",
+    "guides": [
+     "first-30-days",
+     "open-bank-account"
+    ]
+   }
+  ],
+  "ask_heading": "Planning the move?",
+  "ask_prompt": "Tell me the job, when it starts and who's coming with you. We can work out what to sort out first.",
+  "cta": "Discuss your move"
+ },
+ "live": {
+  "name": "Living in Singapore",
+  "nav": "Living here",
+  "folder": "living-in-singapore",
+  "line": "Food, healthcare, help at home and what it all costs.",
+  "short": "For people who already live here. Pick what you need this week.",
+  "search_description": "Living in Singapore as a foreigner: hawker food and neighbourhoods, seeing a doctor, hiring a helper, monthly costs, schools and changing jobs.",
+  "home": [
+   "hawker-food",
+   "seeing-a-doctor",
+   "changing-jobs"
+  ],
+  "topics": [
+   "daily",
+   "food",
+   "living"
+  ],
+  "question": "I live in Singapore and have a question about settling in.",
+  "stages": [
+   {
+    "name": "Eat and explore",
+    "text": "What to order, and where to go on which day.",
+    "guides": [
+     "hawker-food",
+     "what-to-eat-toa-payoh",
+     "choosing-a-neighbourhood"
+    ]
+   },
+   {
+    "name": "Health and help at home",
+    "text": "Sort these out before you need them.",
+    "guides": [
+     "seeing-a-doctor",
+     "hire-a-helper"
+    ]
+   },
+   {
+    "name": "Money",
+    "text": "See where your salary goes each month.",
+    "guides": [
+     "singapore-monthly-budget",
+     "open-bank-account"
+    ]
+   },
+   {
+    "name": "When things change",
+    "text": "A new job, or a child starting school.",
+    "guides": [
+     "changing-jobs",
+     "local-vs-international-school"
+    ]
+   }
+  ],
+  "ask_heading": "Stuck on something here?",
+  "ask_prompt": "Tell me what you're trying to sort out. If an official page already answers it, I'll point you there.",
+  "cta": "Ask about life here"
+ },
+ "pr": {
+  "name": "PR & citizenship",
+  "nav": "PR & citizenship",
+  "folder": "",
+  "line": "Whether it suits you, how to apply, and what comes after.",
+  "short": "",
+  "search_description": "",
+  "home": [
+   "ep-vs-pr",
+   "singapore-pr-application",
+   "pr-rejected"
+  ],
+  "topics": [
+   "pr"
+  ],
+  "question": "I'm thinking about PR. Where should I start?",
+  "stages": [
+   {
+    "name": "Decide if it suits you",
+    "text": "What you gain and what you take on.",
+    "guides": [
+     "ep-vs-pr",
+     "cpf-after-pr",
+     "national-service-for-sons"
+    ]
+   },
+   {
+    "name": "Check who can apply",
+    "text": "By pass, and with or without family.",
+    "guides": [
+     "s-pass-pr",
+     "applying-with-family"
+    ]
+   },
+   {
+    "name": "Prepare and apply",
+    "text": "Papers first, form second.",
+    "guides": [
+     "singapore-pr-application",
+     "changing-jobs"
+    ],
+    "tool": "checklist"
+   },
+   {
+    "name": "After a rejection",
+    "text": "What has changed matters more than how long you wait.",
+    "guides": [
+     "pr-rejected"
+    ]
+   },
+   {
+    "name": "After approval",
+    "text": "Approval in principle isn't PR yet.",
+    "guides": [
+     "after-pr-approval"
+    ]
+   },
+   {
+    "name": "Becoming a citizen",
+    "text": "",
+    "guides": [
+     "singapore-citizenship"
+    ]
+   }
+  ],
+  "ask_heading": "Want to talk through your own case?",
+  "ask_prompt": "Tell me your pass, how long you've been here and whether you've applied before.",
+  "cta": "Discuss your PR plans"
+ }
+}
