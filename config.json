@@ -13,5 +13,7 @@
   "en"
  ],
  "photo_small": "images/marcus-small.jpg",
- "search_console": ""
+ "search_console": "",
+ "plausible_script": "",
+ "netlify_host": "tay-central.netlify.app"
 }

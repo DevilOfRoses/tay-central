@@ -89,7 +89,7 @@ with sync_playwright() as p:
                 todo.append(a.split('#')[0])
             if 'wa.me' in a:wal.append((u,a))
     chk(f'all {len(seen)} pages open',not bad,bad);chk('anchors',not an,an);chk('unique titles',all(len(x)==1 for x in T.values()));chk('canonical, description, sharing tags, noindex, one h1',not noc,noc)
-    sm=set(re.findall('<loc>(.*?)</loc>',open(d+'/dist/sitemap.xml').read()));chk('sitemap equals the pages',sm=={u.replace(U,'https://taycentral.com/') for u in seen});chk('robots blocks search while not live','Disallow: /' in open(d+'/dist/robots.txt').read())
+    sm=set(re.findall('<loc>(.*?)</loc>',open(d+'/dist/sitemap.xml').read()));chk('sitemap equals the pages',sm=={u.replace(U,'https://taycentral.com/') for u in seen});chk('staging robots lets crawlers read the noindex, and names no sitemap','Allow: /' in open(d+'/dist/robots.txt').read() and 'Disallow' not in open(d+'/dist/robots.txt').read() and 'Sitemap' not in open(d+'/dist/robots.txt').read())
     chk('WhatsApp number on every link',wal and all(a.startswith('https://wa.me/6592328361?text=') for _,a in wal));gm={u:{unquote(a) for v,a in wal if v==u} for u in seen if '/guides/' in u and u!=U+'guides/'};chk('each guide has its own single opening message',all(len(x)==1 for x in gm.values()) and len({tuple(x) for x in gm.values()})==len(gm))
     vis=[]
     for u in seen:
@@ -184,7 +184,7 @@ with sync_playwright() as p:
     pg.goto(U+'how-marcus-can-help/');x=pg.inner_text('main');chk('help page states who is paid, that you can apply yourself, and no guarantee',all(w in x for w in('directly with ICA','More about me and SRP','No consultant can guarantee','own Singpass','refund terms')) and not re.search(r'S\$2,500|S\$4,800|success rate|\d+%',x))
     pg.goto(U+'about/');chk('the commission is stated once, on the About page','commission' in pg.inner_text('main') and "how I'm paid" not in alltext(d))
     pg.add_init_script("window.EV=[];window.plausible=(n,o)=>EV.push([n,o.props])");pg.goto(U+'guides/pr-rejected/');pg.evaluate("document.querySelector('.who .btn').addEventListener('click',e=>e.preventDefault());document.querySelector('.who .btn').click()");e1=pg.evaluate('EV');pg.goto(U+'guides/singapore-monthly-budget/');pg.fill('#b-sal','7654');pg.fill('#b-sal','7655');e2=pg.evaluate('EV')
-    chk('tracking records the page, place and tool once, never what was typed',e1==[['whatsapp_click',{'page':'/guides/pr-rejected/','place':'end of guide'}]] and e2==[['tool_used',{'tool':'budget calculator'}]],(e1,e2));pg.evaluate('sessionStorage.clear()')
+    chk('tracking records the page, place and tool once, never what was typed',len(e1)==1 and e1[0][0]=='whatsapp_click' and e1[0][1]['page']=='/guides/pr-rejected/' and e1[0][1]['place']=='end of guide' and len(e2)==1 and e2[0][0]=='tool_used' and e2[0][1]['tool']=='budget calculator',(e1,e2));pg.evaluate('sessionStorage.clear()')
     for f,a0,b0,w in(('content/stalls.json','"unit": "#02-30"','"unit": ""','needs unit'),('content/stalls.json','"checked": "2026-12-29"','"checked": "2099-01-01"','in the future')):
         d3=copy();y=open(d3+'/'+f).read();open(d3+'/'+f,'w').write(y.replace(a0,b0,1));o3=build(d3);chk(f'a stall that {w.replace("needs unit","has no unit number").replace("in the future","has a future date")} stops the build',o3[0]!=0 and w in o3[1],o3[1])
     pg.set_viewport_size({'width':390,'height':844});sc=[]
@@ -195,6 +195,46 @@ with sync_playwright() as p:
     chk('phone tables: 15px or larger, captioned, and any wide one says it scrolls and takes the keyboard',not sc,sc)
     pg.goto(U+'guides/salary-needed/');pg.focus('.scroll');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowRight');pg.wait_for_timeout(250);chk('arrow keys scroll a wide table',pg.evaluate("document.querySelector('.scroll').scrollLeft")>0)
     pg.goto(U+'guides/pr-rejected/');a0=pg.locator('.mob a').is_visible();pg.evaluate('scrollTo(0,1500)');pg.wait_for_timeout(400);a1=pg.locator('.mob a').is_visible();pg.locator('.who .btn').scroll_into_view_if_needed();pg.wait_for_timeout(400);chk('phone WhatsApp button waits, appears, then steps aside for the one in the page',(a0,a1,pg.locator('.mob a').is_visible())==(False,True,False),(a0,a1))
+    print('--- visitor statistics, with a stand-in for Plausible')
+    PLS='https://plausible.io/js/pa-Test_123.js';d5=copy();chk('statistics off: nothing from Plausible anywhere','plausible.io' not in alltext(d5)+open(d5+'/dist/_headers').read()+open(d5+'/dist/assets/data.js').read()) if build(d5)[0]==0 else 0
+    for k,w in(({'plausible_domain':'taycentral.com'},'plausible_script'),({'plausible_script':PLS},'plausible_domain must be exactly'),({'plausible_domain':'taycentral.com','plausible_script':'https://plausible.io/js/pa-XXXXX.js'},'example XXXXX'),({'plausible_domain':'taycentral.com','plausible_script':'https://evil.example/pa-1.js'},'your own Plausible snippet'),({'search_console':'<meta name="google-site-verification" content="abc">'},'only the code'),({'netlify_host':'taycentral.com'},'netlify_host')):
+        dd=copy();conf(dd,**k);o=build(dd);chk(f'half-finished setting is refused: {w}',o[0]!=0 and w in o[1],o[1])
+    d6=copy();build(d6,'publish','all');conf(d6,live=True,privacy_reviewed=True,plausible_domain='taycentral.com',plausible_script=PLS,search_console='Abc_123-abc_123-abc_123');o=build(d6);H6=open(d6+'/dist/_headers').read();csp=re.search('Content-Security-Policy: (.*)',H6)[1]
+    chk('statistics on: policy allows only that script and that address',o[0]==0 and "script-src 'self' "+PLS+';' in csp and "connect-src 'self' https://plausible.io/api/event;" in csp and 'unsafe-inline' not in csp.split('script-src')[1].split(';')[0],csp)
+    pv=re.sub('<[^>]+>',' ',open(d6+'/dist/privacy/index.html').read());chk('privacy notice describes it only when on','uses Plausible' in pv and 'So does Plausible' in pv and "doesn't currently use analytics" not in pv and "doesn't currently use analytics" in re.sub('<[^>]+>',' ',open(d5+'/dist/privacy/index.html').read()))
+    chk('Search Console code is on the homepage','name="google-site-verification" content="Abc_123-abc_123-abc_123"' in open(d6+'/dist/index.html').read())
+    FAKE="(()=>{const p=window.plausible,q=p.q||[],o=p.o;const send=(n,x)=>fetch('https://plausible.io/api/event',{method:'POST',body:JSON.stringify({n,u:location.href,p:(x&&x.props)||{}})});window.plausible=(n,x)=>send(n,x);if(o)send('pageview');q.forEach(a=>send(a[0],a[1]))})()"
+    import mimetypes
+    def world(host,scripts=True):
+        w=b.new_context(viewport={'width':1200,'height':900});ev=[];hits=[];errs=[]
+        def go(r):
+            u=r.request.url
+            if u.startswith('https://plausible.io/'):
+                hits.append(u)
+                if u==PLS:return r.fulfill(status=200,content_type='application/javascript',body=FAKE) if scripts else r.abort()
+                if r.request.method=='POST':ev.append(json.loads(r.request.post_data))
+                return r.fulfill(status=202,body='ok',headers={'Access-Control-Allow-Origin':'*'})
+            if '://'+host+'/' not in u:return r.abort()
+            f=u.split(host,1)[1].split('?')[0].split('#')[0].lstrip('/');f=d6+'/dist/'+f+('index.html' if f=='' or f.endswith('/') else '');st=200
+            if not os.path.isfile(f):f=d6+'/dist/404.html';st=404
+            r.fulfill(status=st,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream',body=open(f,'rb').read(),headers={'Content-Security-Policy':csp})
+        w.route('**/*',go);g=w.new_page();g.on('console',lambda m:errs.append(m.text) if 'Content Security' in m.text else 0);g.on('pageerror',lambda e:errs.append(str(e)));return w,g,ev,hits,errs
+    W0='https://taycentral.com/';w,g,ev,hits,errs=world('taycentral.com');stop_="addEventListener('click',e=>{if(e.target.closest('[data-ev],a[href^=mailto]'))e.preventDefault()},true);HTMLAnchorElement.prototype.click=()=>{}"
+    g.add_init_script(stop_);g.goto(W0+'guides/salary-needed/?q=my+name+is+Tan&utm_source=x');g.wait_for_timeout(150);chk('a page visit is counted under the real security policy',[e['n'] for e in ev]==['pageview'] and not errs,(ev,errs))
+    g.goto(W0+'guides/pr-rejected/');g.wait_for_timeout(100);ev.clear();g.locator('.who .btn').click();g.wait_for_timeout(150)
+    chk('WhatsApp click carries page, landing page, article and button place',len(ev)==1 and ev[0]['n']=='whatsapp_click' and ev[0]['p']=={'page':'/guides/pr-rejected/','landing':'/guides/salary-needed/','article':'pr-rejected','place':'end of guide'},ev)
+    g.goto(W0+'how-marcus-can-help/');g.wait_for_timeout(100);ev.clear();g.locator('.paths .btn').first.click(button='middle');g.wait_for_timeout(150);chk('from the help page it still names the last guide read, and a middle click counts',len(ev)==1 and ev[0]['p']['article']=='pr-rejected' and ev[0]['p']['page']=='/how-marcus-can-help/',ev)
+    g.goto(W0+'guides/singapore-monthly-budget/');g.wait_for_timeout(100);ev.clear();g.fill('#b-sal','7654');g.fill('#bl-0','4321');g.goto(W0+'contact/');g.fill('#e-name','Tan Secret');g.select_option('#e-method','Email');g.fill('#e-detail','secret@example.com');g.select_option('#e-topic','PR rejected before');g.fill('#e-message','private words');g.check('#e-consent');g.click('#e-go');g.wait_for_timeout(200);raw=json.dumps(ev)
+    chk('tool use and a prepared email are counted once each',[e['n'] for e in ev if e['n']!='pageview']==['tool_used','enquiry_prepared'] and ev[-1]['p']['topic']=='PR rejected before' and ev[-1]['p']['landing']=='/guides/salary-needed/',ev);chk('nothing typed is ever sent',not re.search('Tan|secret|private|7654|4321',raw),raw)
+    chk('only fixed fields are sent',all(set(e['p'])<={'page','landing','article','place','tool','topic'} for e in ev));hits.clear();g.goto(W0+'nope/tan-ah-kow/');g.wait_for_timeout(150);chk('mistyped addresses are not sent',not hits,hits);w.close()
+    w,g,ev,hits,errs=world('deploy-preview-7--tay-central.netlify.app');g.goto('https://deploy-preview-7--tay-central.netlify.app/guides/pr-rejected/');g.wait_for_timeout(200);chk('previews and copies load and count nothing',not hits and g.evaluate("typeof window.plausible")=='undefined',hits);w.close()
+    w,g,ev,hits,errs=world('taycentral.com',False);g.goto(W0);g.click('.hero .btn.alt');g.wait_for_load_state();chk('the site works when Plausible is blocked',g.url==W0+'guides/' and g.locator('.r').count()==22 and not errs,errs);w.close()
+    print('--- search')
+    S=lambda x:subprocess.run([sys.executable,'seo_check.py'],cwd=x,capture_output=True,text=True)
+    s1,s2=S(d6),S(d5);chk('every production page passes the search check',s1.returncode==0,s1.stdout);chk('and every staging page, which stays hidden',s2.returncode==0,s2.stdout)
+    rd=open(d6+'/dist/_redirects').read();chk('the netlify.app copy redirects to the domain; staging has no redirects','https://tay-central.netlify.app/* https://taycentral.com/:splat 301!' in rd and not os.path.exists(d5+'/dist/_redirects'))
+    import tomllib
+    nt=tomllib.load(open(d6+'/netlify.toml','rb'));subprocess.run(['sh','-c',nt['context']['deploy-preview']['command']],cwd=d5+'/..' if 0 else d6);hh=open(d6+'/dist/_headers').read();chk('preview builds add noindex, production does not',hh.rstrip().endswith('/*\n  X-Robots-Tag: noindex') and 'X-Robots-Tag' not in H6 and nt['build']['command']=='',hh[-80:])
     print('--- private preview');pg.set_viewport_size({'width':1200,'height':800});pg.goto(f'file://{d}/preview.html');shot('home')
     V=set(pg.eval_on_selector_all('[data-view]','e=>e.map(x=>x.dataset.view)'));ids=pg.eval_on_selector_all('[id]','e=>e.map(x=>x.id)');L=set(pg.eval_on_selector_all('a[href^="#"]','e=>e.map(x=>x.getAttribute("href").slice(1))'));chk('links',not(L-V-set(ids)),L-V-set(ids));chk('unique ids',len(ids)==len(set(ids)))
     pg.evaluate("location.hash='pr-rejected'");pg.wait_for_timeout(100);pg.click('[data-view=pr-rejected] aside a >> nth=2');pg.wait_for_timeout(100);chk('on-this-page links',pg.evaluate('scrollY')>200)

@@ -6,10 +6,18 @@ const wa=m=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m);
 let st={b:{h:0,s:CFG.budget.salary,v:{}},a:{},have:[],f:{},g:{t:'',q:''}};
 // tool answers last until the tab is closed. Contact details are never stored
 const save=()=>{window.claude?.hot?.snapshot?.(()=>st);try{sessionStorage.setItem('tools',JSON.stringify({b:st.b,a:st.a,have:st.have}))}catch{}};
-// Measurement: records nothing unless an analytics provider is set in config.json
-const track=(n,p)=>{try{window.plausible?.(n,{props:p||{}})}catch{}};
-const where=()=>location.pathname,once=new Set(),used=n=>{if(!once.has(n)){once.add(n);track('tool_used',{tool:n})}};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(a)track(a.dataset.ev,{page:where(),place:a.dataset.place||'tool'})});
+// Measurement. Off unless config.json holds a Plausible script AND the page is on the real domain, so previews and
+// copies load nothing and count nothing. Only page addresses and fixed labels are sent, never anything typed.
+const HERE=document.querySelector('[data-view]')||document.title.startsWith('Page not found')?'':location.pathname,STATS=!!CFG.stats&&location.hostname===CFG.stats.host&&HERE!=='';
+const okPath=p=>/^\/[a-z0-9/-]{0,120}$/.test(p||'')?p:'other',guide=(/^\/(?:[a-z]{2}\/)?guides\/([a-z0-9-]+)\/$/.exec(HERE)||[])[1];
+const tab=(k,v)=>{try{if(v)sessionStorage.setItem(k,v);return sessionStorage.getItem(k)}catch{return v||null}};
+if(STATS){if(!tab('tc-landing'))tab('tc-landing',okPath(HERE));if(guide)tab('tc-guide',guide);
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init({logging:false});
+const s=document.createElement('script');s.async=true;s.src=CFG.stats.src;document.head.append(s)}
+const from=()=>({page:okPath(HERE||location.pathname),landing:okPath(STATS?tab('tc-landing'):HERE),article:guide||(STATS&&tab('tc-guide'))||'none'});
+const track=(n,p)=>{try{window.plausible?.(n,{props:{...from(),...p}})}catch{}};
+const once=new Set(),used=n=>{if(!once.has(n)){once.add(n);track('tool_used',{tool:n})}};
+for(const ev of['click','auxclick'])document.addEventListener(ev,e=>{const a=e.target.closest('[data-ev]');if(a&&(ev==='click'||e.button===1))track(a.dataset.ev,{place:a.dataset.place||'tool'})});
 // phone and tablet menu. Without JavaScript the Menu link jumps to the links in the footer
 const mb=document.querySelector('.mb'),mn=$('menu'),setMenu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 if(mb){mb.setAttribute('role','button');mb.setAttribute('aria-controls','menu');setMenu(false);
@@ -115,12 +123,12 @@ if(ok.includes(false)){F.querySelector('[aria-invalid=true]').focus();return}
 const say=(t,good)=>{out.textContent=t;out.className='out'+(good?' ok':'');out.hidden=false;out.focus()};
 if(!CFG.form){const text='Name: '+v('name')+'\nContact me by: '+v('method')+'\nContact details: '+v('detail')+'\nTopic: '+v('topic')+(v('message')?'\n\n'+v('message'):'')+'\n\nI agree that Marcus Tay may contact me about this enquiry.';
 const box=$('enq-text');box.value=text;$('enq-cp').textContent='Copy enquiry';$('enq-cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('enq-cp').textContent='Copied'}catch{box.focus();box.select();$('enq-cp').textContent='Selected, now copy it'}};$('enq-copy').hidden=false;
-say('Not sent yet. Your email app should open with your enquiry typed in. Press Send there to finish.');track('enquiry_prepared',{topic:v('topic')});
+say('Not sent yet. Your email app should open with your enquiry typed in. Press Send there to finish.');track('enquiry_prepared',{topic:v('topic'),place:'contact form'});
 const a=document.createElement('a');a.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Enquiry from '+CFG.name+': '+v('topic'))+'&body='+encodeURIComponent(text);a.click();return}
 if($('e-site').value){say('Your enquiry was not sent. Please use WhatsApp or email.');return}
 const go=$('e-go'),label=go.textContent,stopper=new AbortController(),timer=setTimeout(()=>stopper.abort(),15000);go.disabled=true;go.textContent='Sending\u2026';
 try{const r=await fetch(CFG.form,{method:'POST',signal:stopper.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),method:v('method'),contact:v('detail'),topic:v('topic'),message:v('message'),consent:true,page:location.href})});if(!r.ok)throw 0;
-track('enquiry_accepted',{topic:v('topic')});F.reset();st.f={};hint();say('Thank you. The form service has accepted your enquiry and will pass it to me. If you don\u2019t hear back, message me on WhatsApp.',true)}
+track('enquiry_accepted',{topic:v('topic'),place:'contact form'});F.reset();st.f={};hint();say('Thank you. The form service has accepted your enquiry and will pass it to me. If you don\u2019t hear back, message me on WhatsApp.',true)}
 catch{say('Your enquiry was NOT sent. What you typed is still here. Please try again, or use WhatsApp or email.')}finally{clearTimeout(timer);go.disabled=false;go.textContent=label}});}
 const boot=d=>{if(d?.a){st={...st,...d};for(const k in st.a)if(typeof st.a[k]!=='string')delete st.a[k]}draw();bud();chart();fill();list()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data||(()=>{try{return JSON.parse(sessionStorage.getItem('tools'))}catch{}})());

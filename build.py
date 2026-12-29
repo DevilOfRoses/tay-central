@@ -19,7 +19,7 @@ def data(f):
     except ValueError as e:stop(f'{f} is not valid JSON: {e}')
 E=html.escape;TODAY=datetime.date.today().isoformat()
 # ---------- settings ----------
-DEF=dict(site_name='',byline='',base_url='https://example.com',live=False,whatsapp='',email='',form_endpoint='',plausible_domain='',photo='',photo_small='',search_console='',privacy_reviewed=False,languages=['en'])
+DEF=dict(site_name='',byline='',base_url='https://example.com',live=False,whatsapp='',email='',form_endpoint='',plausible_domain='',plausible_script='',netlify_host='',photo='',photo_small='',search_console='',privacy_reviewed=False,languages=['en'])
 C={**DEF,**data('config.json')}
 def settings():
     p=[f'"{k}" is not a setting. Check the spelling' for k in C if k not in DEF]
@@ -81,6 +81,7 @@ def problems(s,m,every):
         for c in m['checks']:
             if c.get('result') not in('confirmed','market data','estimate'):p.append(f'unresolved check: {c.get("claim","?")}')
             elif c['result']!='estimate' and not c.get('source'):p.append(f'check without a source: {c["claim"]}')
+    if m.get('updated') and (not isdate(m['updated']) or m['updated']>TODAY):p.append('"updated" needs a real date, not in the future')
     if st=='published':
         if not isdate(m.get('published')) or m['published']>TODAY:p.append('"published" needs a real date. Use the publish command')
         if not m.get('approved_by'):p.append('"approved_by" is missing. Use the publish command')
@@ -107,6 +108,15 @@ if cmd=='publish':
 if C['live']:
     todo=[w for ok,w in[('example.com' not in C['base_url'],'set base_url to your domain'),(C['privacy_reviewed'],'read the privacy notice yourself, then set privacy_reviewed to true'),(any(m['status']=='published' for m in A.values()),'publish at least one article')] if not ok]
     if todo:stop('not ready to go live. '+'; '.join(todo))
+# analytics and search settings: refuse half-finished values instead of failing silently in the browser
+HOST=C['base_url'].split('://')[-1].strip('/')
+if C['plausible_domain'] or C['plausible_script']:
+    if C['plausible_domain']!=HOST:stop(f'config.json: plausible_domain must be exactly "{HOST}", as added in Plausible')
+    if not re.fullmatch(r'https://plausible\.io/js/pa-[A-Za-z0-9_-]+\.js',C['plausible_script']):stop('config.json: plausible_script must be the address in your own Plausible snippet, like https://plausible.io/js/pa-XXXXX.js. See README, "Turn on visitor statistics"')
+if re.search(r'X{5}',C['plausible_script']):stop('config.json: plausible_script still has the example XXXXX in it. Use the address from your own Plausible account')
+if C['search_console'] and not re.fullmatch(r'[A-Za-z0-9_-]{20,100}',C['search_console']):stop('config.json: search_console takes only the code inside content="...", not the whole tag and not "google-site-verification="')
+if C['netlify_host'] and not re.fullmatch(r'[a-z0-9-]+\.netlify\.app',C['netlify_host']):stop('config.json: netlify_host must look like name.netlify.app')
+STATS=bool(C['live'] and C['plausible_script'])
 DRAFT=lambda s:'' if C['live'] else f'<p class="flag">{s}</p>'
 
 # ---------- budget figures: one source for the calculator, homepage and articles ----------
@@ -222,6 +232,7 @@ def article(s,pub,lang='en'):
     def hid(m):heads.append((f'{s}-{len(heads)+1}',re.sub('<[^>]+>','',m[1])));return f'<h2 id="{heads[-1][0]}">{m[1]}</h2>'
     body=wide(re.sub(r'<h2>(.*?)</h2>',hid,fill(a['body'])));q,w=ASK[a['topic']];q,w=a.get('ask_heading') or q,a.get('ask_prompt') or w
     pubd=f'{T["published"]} {D(a["published"])}' if a['status']=='published' else T['not_published']
+    if a['status']=='published' and (a.get('updated') or '')>a['published']:pubd+=f'</span> <span>{T["updated"]} {D(a["updated"])}'
     chk=f'{T["checked"]} {D(a["reviewed"])}' if a['status']!='draft' else ''
     also=''.join(f'<li><a href="@{x}">{ti(x)}</a><p>{E(A[x]["description"])}</p></li>' for x in rel)
     nxt=f'<section class="nx"><h2>{T["read_next"]}</h2><p class="big"><a href="@{nx}">{ti(nx)}</a></p><p>{why}</p>'+(f'<h3>{T["also"]}</h3><ul>{also}</ul>' if also else '')+'</section>' if nx else ''
@@ -331,8 +342,8 @@ def pages(pub):
 <noscript><p class="flag">This form needs JavaScript. You can email <a href="mailto:{C["email"]}">{C["email"]}</a> instead.</p></noscript><button class="btn alt" id="e-go">{"Send enquiry" if api else "Prepare email"}</button><p id="enq-out" class="out" tabindex="-1" role="status" hidden></p><div id="enq-copy" hidden><p>Nothing opened? Copy your enquiry and email it to <b>{C["email"]}</b>.</p><textarea id="enq-text" rows="7" readonly aria-label="Your enquiry"></textarea><button class="btn alt" type="button" id="enq-cp">Copy enquiry</button></div></form>
 <aside><section><h2>What happens next</h2><p>I'll read your message and reply. You don't have to carry on after that. <a href="@help">How I can help</a></p></section><section><h2>Please don't send</h2><p>NRIC, FIN or passport numbers, payslips or other documents in your first message.</p></section></aside></div></div></div>''')
     flow="When you send the form, your name, contact details, topic and message go to the form service this site uses, and then to me." if api else "The form doesn't send or save anything by itself. It puts your answers into an email on your own device. I only receive them if you press Send in your email app."
-    meas="This site uses Plausible to count page visits, how people found the site, clicks on WhatsApp and use of the tools. It doesn't use cookies or record who you are or what you type." if C['plausible_domain'] else "This site doesn't currently use analytics or count visits."
-    P['privacy']=('Privacy notice',f'What {SITE} does with your information when you read a guide, use a tool, send an enquiry or message Marcus on WhatsApp.',f'''<div class="band page"><div class="in prose">{crumb("Privacy notice")}<h1>Privacy notice</h1>{"" if C["privacy_reviewed"] else DRAFT("Draft. Marcus to read before the site goes live.")}<h2>WhatsApp</h2><p>If you message me on WhatsApp, I receive your number, your profile name and what you write. WhatsApp's own privacy policy also applies.</p><h2>Contact form</h2><p>{flow}</p><h2>Budget and checklist tools</h2><p>Your answers stay in your browser until you close the tab. They aren't sent to me unless you choose to send a message.</p><h2>How I use your details</h2><p>I use them to reply to your enquiry. I won't pass them to SRP or anyone else for another service unless you agree first.</p>{"<p>My email address is a Singapore Residency Partners account. Emails you send me are stored on the company's system, and the company may be able to read them.</p>" if C["email"].endswith("@singaporeresidency.com") else ""}<h2>Measurement</h2><p>{meas}</p><h2>Outside services</h2><p>Netlify hosts this site and receives your IP address when you open a page. Fonts come from this site, not from Google.</p><h2>Your choices</h2><p>You can ask to see, correct or delete what I hold about you, or tell me to stop contacting you. Email {C["email"]}.</p></div></div>''')
+    meas="This site uses Plausible, a visitor statistics service, to see which pages are useful. Plausible counts the pages you open, the site or link you came from, how far you scroll and how long you stay, your browser and type of device, and your country, region and city. It uses your IP address and browser details to do this, but says it doesn't store them as they are. It keeps the statistics in the EU and doesn't use cookies.</p><p>I also count when someone taps a WhatsApp button, uses the salary box, calculator or checklist for the first time, or prepares an enquiry email. With each one I record the page, the button or tool, the first page and the last guide opened in that tab and, for an email, the topic chosen from the list. To do that, your browser remembers those two pages until you close the tab. A tap doesn't tell me whether you sent anything.</p><p>None of this includes your name, contact details, messages, salary, budget or checklist answers." if STATS else "This site doesn't currently use analytics or count visits."
+    P['privacy']=('Privacy notice',f'What {SITE} does with your information when you read a guide, use a tool, send an enquiry or message Marcus on WhatsApp.',f'''<div class="band page"><div class="in prose">{crumb("Privacy notice")}<h1>Privacy notice</h1>{"" if C["privacy_reviewed"] else DRAFT("Draft. Marcus to read before the site goes live.")}<h2>WhatsApp</h2><p>If you message me on WhatsApp, I receive your number, your profile name and what you write. WhatsApp's own privacy policy also applies.</p><h2>Contact form</h2><p>{flow}</p><h2>Budget and checklist tools</h2><p>Your answers stay in your browser until you close the tab. They aren't sent to me unless you choose to send a message.</p><h2>How I use your details</h2><p>I use them to reply to your enquiry. I won't pass them to SRP or anyone else for another service unless you agree first.</p>{"<p>My email address is a Singapore Residency Partners account. Emails you send me are stored on the company's system, and the company may be able to read them.</p>" if C["email"].endswith("@singaporeresidency.com") else ""}<h2>Measurement</h2><p>{meas}</p><h2>Outside services</h2><p>Netlify hosts this site and receives your IP address when you open a page.{' So does Plausible, for the statistics described above.' if STATS else ''} Fonts come from this site, not from Google.</p><h2>Your choices</h2><p>You can ask to see, correct or delete what I hold about you, or tell me to stop contacting you. Email {C["email"]}.</p></div></div>''')
     return P
 def shell(k,main,msg=HELLO):
     mob='' if k in('contact','help','food') or (k in A and A[k]['topic']=='food') else f'<div class="mob float off">{wa(msg,(A[k].get("cta") if k in A else None) or "Ask Marcus on WhatsApp",place="phone button")}</div><noscript><style>.mob.off{{visibility:visible;transform:none}}</style></noscript>'
@@ -347,7 +358,9 @@ PRE=lambda up:''.join(f'<link rel="preload" href="{up}assets/{n}.woff2" as="font
 css=open('site.css').read();js=open('site.js').read()
 def site(pub,U):
     idx=[dict(t=A[s]['title'],d=A[s]['description'],k=A[s]['keywords'],u=U(s)) for s in pub]+[dict(t='PR document checklist',d='Starting list of documents for a PR application',k='pr papers list',u=U('checklist'))]
-    return 'window.SITE='+json.dumps(dict(name=SITE,wa=C['whatsapp'],form=C['form_endpoint'],email=C['email'],budget=BUD,index=idx),ensure_ascii=False).replace('<','\\u003c')+';'
+    return 'window.SITE='+json.dumps(dict(name=SITE,wa=C['whatsapp'],form=C['form_endpoint'],email=C['email'],budget=BUD,index=idx,**({'stats':{'host':HOST,'src':C['plausible_script']}} if STATS else {})),ensure_ascii=False).replace('<','\\u003c')+';'
+# the last real change: publishing, a fact check or new content. Never earlier than the publish date
+changed=lambda a:max(a.get('published') or '',a['reviewed'],a.get('updated') or '')
 def link(h,L,allow):
     # links to an article that isn't in this build become plain text
     h=re.sub(r'<a (?:class="[^"]*" )?href="@([a-z0-9-]+)">(.*?)</a>',lambda m:m[0] if m[1] in allow else m[2],h,flags=re.S)
@@ -376,7 +389,7 @@ def write(k,lang,t,d,main):
     a=ALLA[lang].get(k);ttl=t if k=='home' or len(t)+len(SITE)>60 else f'{t} | {SITE}';ld=[]
     if a:
         o={'@context':'https://schema.org','@type':'Article','headline':t,'description':d,'inLanguage':lang,'author':{'@type':'Person','name':'Marcus Tay','url':B+'about/'},'mainEntityOfPage':B+pth}
-        if a['status']=='published':o.update(datePublished=a['published'],dateModified=max(a['published'],a['reviewed']))
+        if a['status']=='published':o.update(datePublished=a['published'],dateModified=changed(a))
         o['image']=B+'assets/og.png';ld=[o]
     me={'@type':'Person','name':'Marcus Tay','url':B+'about/',**({'image':B+'assets/'+os.path.basename(C['photo'])} if C['photo'] else {})}
     if k=='home':ld=[{'@context':'https://schema.org','@type':'WebSite','name':SITE,'url':B,'description':d,'inLanguage':lang,'publisher':me}]
@@ -386,7 +399,6 @@ def write(k,lang,t,d,main):
     vers=[l for l in LANGS if k in ALLA[l] and ALLA[l][k]['status'] in ok] if a else []
     alt=''.join(f'<link rel="alternate" hreflang="{l}" href="{B+path(k,l)}">' for l in vers) if len(vers)>1 else ''
     head=f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{E(ttl)}</title><meta name="description" content="{E(d)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{up}assets/icon.svg"><link rel="canonical" href="{B+pth}">{alt}{f'<meta name="google-site-verification" content="{E(C["search_console"])}">' if C["search_console"] else ""}{"" if C["live"] else "<meta name=robots content=noindex>"}<meta property="og:type" content="{"article" if a else "website"}"><meta property="og:site_name" content="{C["site_name"]}"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{B+pth}"><meta property="og:image" content="{B}assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(SITE)}"><meta name="twitter:card" content="summary_large_image">{PRE(up)}<link rel="stylesheet" href="{up}assets/site.css?v={VER}">'+''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False).replace('<','\\u003c')+'</script>' for x in ld)
-    if C['plausible_domain']:head+=f'<script defer data-domain="{C["plausible_domain"]}" src="https://plausible.io/js/script.js"></script>'
     os.makedirs('dist/'+pth,exist_ok=True)
     open('dist/'+pth+'index.html','w',encoding='utf-8').write(head+'</head><body>'+pics(link(shell(k,main,msgof(k)),L,allow),lambda f:f'{up}assets/{os.path.basename(f)}')+END(up));locs.append((pth,a))
 for k,(t,d,m) in pages(pub).items():write(k,'en',t,d,m)
@@ -395,13 +407,14 @@ for l in LANGS:
         for s,a in ALLA[l].items():
             if a['status'] in ok and s in pub:write(s,l,a['title'],a['description'],article(s,pub,l))
 R=lambda x:'/'+path(x)
-nf='<div class="band"><div class="in"><h1>Page not found</h1><p class="short">The address may be mistyped, or the page has moved. The full list of guides is one tap away.</p><a class="btn" href="@guides">See all guides</a></div></div>'
-open('dist/404.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page not found | {C["site_name"]}</title><meta name=robots content=noindex><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/site.css"></head><body>'+link(shell('404',nf),R,allow)+END('/'))
-open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{B+p}</loc>'+(f'<lastmod>{a["reviewed"]}</lastmod>' if a else '')+'</url>\n' for p,a in locs)+'</urlset>\n')
-open('dist/robots.txt','w').write(f'User-agent: *\n{"Allow: /" if C["live"] else "Disallow: /"}\nSitemap: {B}sitemap.xml\n')
-org=lambda u:'/'.join(u.split('/')[:3]);PL=' https://plausible.io' if C['plausible_domain'] else ''
+nf='<div class="band page"><div class="in"><h1>Page not found</h1><p class="short">The address may be mistyped, or the page has moved. The full list of guides is one tap away.</p><a class="btn" href="@guides">See all guides</a></div></div>'
+open('dist/404.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page not found | {C["site_name"]}</title><meta name=robots content=noindex><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/site.css?v={VER}"></head><body>'+link(shell('404',nf),R,allow)+END('/'))
+open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{B+p}</loc>'+(f'<lastmod>{changed(a)}</lastmod>' if a else '')+'</url>\n' for p,a in locs)+'</urlset>\n')
+open('dist/robots.txt','w').write(f'User-agent: *\nAllow: /\n'+(f'Sitemap: {B}sitemap.xml\n' if C['live'] else '# Staging. Every page and header says noindex, which only works if crawlers can read it.\n'))
+if C['live'] and C['netlify_host']:open('dist/_redirects','w').write(''.join(f'{s}://{C["netlify_host"]}/* {C["base_url"]}/:splat 301!\n' for s in('https','http')))
+org=lambda u:'/'.join(u.split('/')[:3]);PS=' '+C['plausible_script'] if STATS else '';PC=' https://plausible.io/api/event' if STATS else ''
 open('dist/_headers','w').write(f'''/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'{PL}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'{PL}{" "+org(C["form_endpoint"]) if C["form_endpoint"] else ""}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'{PS}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'{PC}{" "+org(C["form_endpoint"]) if C["form_endpoint"] else ""}; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

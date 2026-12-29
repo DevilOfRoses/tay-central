@@ -2,3 +2,10 @@
 [build]
   command = ""
   publish = "dist"
+
+# Previews of other branches and pull requests: same pages, plus a header that keeps them out of search engines.
+# Production (the main branch) never runs these.
+[context.branch-deploy]
+  command = "printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"
+[context.deploy-preview]
+  command = "printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> dist/_headers"

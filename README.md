@@ -58,7 +58,7 @@ In an article, `<table class="bars">` adds a bar under the last S$ figure in eac
 Mistakes in the settings, topics, budget or articles stop the build with a message that says what to fix.
 
 ## Automatic updates
-This folder lives in a private GitHub repository. Netlify is linked to it and serves `dist/` as it is (see `netlify.toml`), so every save to the `main` branch goes online. Always run `python3 build.py` and `python3 test.py` before saving, and include the new `dist/`.
+This folder lives in a public GitHub repository, so never save private files, client details or passwords here. Netlify is linked to it and serves `dist/` as it is (see `netlify.toml`), so every save to the `main` branch goes online. Always run `python3 build.py` and `python3 test.py` before saving, and include the new `dist/`.
 
 ## Design notes
 
@@ -77,5 +77,7 @@ This folder lives in a private GitHub repository. Netlify is linked to it and se
 ## Buttons, search and visitor statistics
 
 - `cta`, `ask_heading` and `ask_prompt` in an article change its WhatsApp button and the words above it.
-- `search_console` in `config.json` takes the code from Google Search Console's "HTML tag" method.
-- `plausible_domain` turns on visitor statistics. Events: `whatsapp_click` (page, place), `tool_used` (tool), `enquiry_prepared` (topic). A click is not an enquiry. Record real enquiries by hand in the enquiry tracker.
+- Visitor statistics and Search Console: see `MEASUREMENT.md`.
+- `python3 seo_check.py` checks the finished pages for search problems. Run it after every build.
+- `updated` in an article's details is the date you last added or changed something real in it. Leave it out for wording fixes. It sets the "Updated" date on the page and in the sitemap.
+- `netlify_host` sends the spare netlify.app address to the real domain.
