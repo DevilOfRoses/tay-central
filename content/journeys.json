@@ -3,7 +3,7 @@
   "name": "PR & citizenship",
   "nav": "PR & citizenship",
   "folder": "",
-  "line": "Applying, applying as a family, and what to do after a rejection.",
+  "line": "First applications, family applications and what to review after a rejection.",
   "short": "",
   "search_description": "",
   "home": [
@@ -14,7 +14,7 @@
   "topics": [
    "pr"
   ],
-  "question": "I'm thinking about PR. Where should I start?",
+  "question": "I found you through Tay Central. I'd like to arrange a free consultation about PR or citizenship.",
   "stages": [
    {
     "name": "Decide if it suits you",
@@ -44,7 +44,7 @@
    },
    {
     "name": "After a rejection",
-    "text": "What has changed matters more than how long you wait.",
+    "text": "What to go through before you appeal or apply again.",
     "guides": [
      "pr-rejected"
     ]
@@ -58,15 +58,15 @@
    },
    {
     "name": "Becoming a citizen",
-    "text": "",
+    "text": "The routes, the steps and the decision.",
     "guides": [
      "singapore-citizenship"
     ]
    }
   ],
-  "ask_heading": "Want to talk through your own case?",
-  "ask_prompt": "One line about where things stand is enough. We'll go through your situation and work out what to do next.",
-  "cta": "Discuss your PR plans",
+  "ask_heading": "Talk to me about your own situation",
+  "ask_prompt": "The guides cover the rules. Your job, your family and what you've applied for before decide what they mean for you.",
+  "cta": "Arrange a free consultation",
   "image": "dragon-playground",
   "contact": "service"
  },

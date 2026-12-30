@@ -8,7 +8,7 @@ Everything here is off until you add your own details to `config.json`. No accou
 2. In Plausible, open the site's settings, then General, then Site installation, then Review. Your snippet contains an address like `https://plausible.io/js/pa-XXXXX.js`. Copy only that address.
 3. In `config.json` set `"plausible_domain": "taycentral.com"` and `"plausible_script"` to that address. Do not paste the snippet into any page: the site's security policy blocks code written inside pages, and `site.js` already does that job.
 4. Run `python3 build.py`, `python3 seo_check.py` and `python3 test.py`. The build updates the security policy and the privacy notice by itself. Read the privacy notice before going live.
-5. In Plausible, go to Goals, Add goal, Custom event. Add these names exactly: `whatsapp_click`, `tool_used`, `enquiry_prepared`. Events stay hidden until their goal exists.
+5. In Plausible, go to Goals, Add goal, Custom event. Add these names exactly: `whatsapp_click`, `consultation_click`, `checklist_completed`, `checklist_whatsapp_click`, `service_page_click`, `tool_used`, `enquiry_prepared`. Events stay hidden until their goal exists.
 6. After going live, open the site on your phone and tap a WhatsApp button. Check that the visit and the goal appear in Plausible.
 
 The `page`, `landing`, `article`, `place`, `subject`, `tool` and `topic` details below are "custom properties". Plausible lists these as a Business plan feature. On a smaller plan you still get visits, sources and the number of each event. Check the plan before you pay.
@@ -29,7 +29,11 @@ Then submit `https://taycentral.com/sitemap.xml` under Sitemaps. A sitemap does 
 | Event | When | What it does not mean |
 | --- | --- | --- |
 | `whatsapp_click` | A WhatsApp button is tapped | That a message was sent |
-| `tool_used` | First use of the salary box, calculator or finished checklist, once per page | That they are a client |
+| `consultation_click` | An "Arrange a free consultation" button is tapped. The same tap is also in `whatsapp_click`, so don't add the two | That a consultation was agreed |
+| `service_page_click` | Someone opens How I can help from another page. `page` says which guide, `place` says which part of it | That they will enquire |
+| `checklist_completed` | All the checklist questions are answered, once per page | That they qualify, or will apply |
+| `checklist_whatsapp_click` | The button in the checklist result is tapped. Also in `whatsapp_click` | That a message was sent |
+| `tool_used` | First use of the salary box or calculator, once per page | That they are a client |
 | `enquiry_prepared` | The contact form filled in an email | That the email was sent |
 | `enquiry_accepted` | Only if a form service is added later and accepts the enquiry | That you have read it |
 
@@ -38,7 +42,7 @@ Then submit `https://taycentral.com/sitemap.xml` under Sitemaps. A sitemap does 
 | `page` | Where it happened |
 | `landing` | The first page opened in that browser tab |
 | `article` | The guide being read, or the last one read in that tab, or `none` |
-| `place` | `homepage top`, `homepage about`, `topic page`, `PR line`, `opening answer`, `beside guide`, `end of guide`, `phone button`, `service page top`, `service page side`, `help page`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
+| `place` | `homepage top`, `homepage about`, `topic page`, `topic page top`, `topic page citizenship`, `PR line`, `opening answer`, `decision point`, `beside guide`, `end of guide`, `phone button`, `service page top`, `service page side`, `service page situations`, `help page end`, `about page`, `contact page`, `PR checklist` or `contact form` |
 | `subject` | `PR or citizenship` on PR pages, the checklist and the quiet PR line on other guides, or `open` for buttons on the homepage, service, About and Contact pages. It describes the button, not the person |
 | `tool` | Which tool |
 | `topic` | The choice made in the contact form's list |
@@ -89,10 +93,21 @@ Change one thing at a time. With small numbers, read the messages themselves bef
 ## Accounts still to set up
 
 - **Plausible.** Create the account, then follow the steps at the top of this file. The site counts nothing until then.
-- **Three goals in Plausible:** `whatsapp_click`, `tool_used`, `enquiry_prepared`.
+- **Seven goals in Plausible:** the names in step 5 above.
 - **A Plausible plan with custom properties,** if you want taps split by `place` and `subject`. Without it you see only the total.
 - **Google Search Console.** Verify the domain and submit the sitemap.
 - **Your tracker.** Add the message kind and the step reached, if it doesn't have them.
+
+## From tap to client: keep four counts apart
+
+| Count | Where it comes from |
+| --- | --- |
+| 1. WhatsApp taps | Plausible, `whatsapp_click` |
+| 2. Messages received | Your WhatsApp and enquiry tracker |
+| 3. Consultations held | Your enquiry tracker |
+| 4. Agreements signed with SRP | Your enquiry tracker |
+
+A tap is never an enquiry, and an enquiry is never a client. The site can only count the first line. The prefilled messages no longer name the page. Which page and button a tap came from is in Plausible only (`page`, `place`), so it's known only once statistics are switched on.
 
 ## The first 30 days, day by day
 

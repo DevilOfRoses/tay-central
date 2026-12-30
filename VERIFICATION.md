@@ -339,6 +339,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Register at 16½, enlist from 18, no university deferment; main applicants under the PTS scheme exempted | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
 | Two years full-time | confirmed | https://www.cmpb.gov.sg/parents-guide/your-sons-ns-commitments/ | - |
 | Effect of giving up PR, including on family members | confirmed | https://www.ica.gov.sg/docs/default-source/renunciation-of-permanent-residence/mindef-acknowledgement-form.pdf | - |
+| National Service: PRs and citizens are liable unless exempted; work-pass main applicants are administratively exempted; former PRs and citizens are liable whatever the scheme | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | ICA answer read in search results 30 Dec 2026. ICA's application page, updated 25 Nov 2026, opened the same day |
 
 ## EP vs PR: what changes?
 
@@ -351,6 +352,8 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | PR households: 3 years before buying resale | confirmed | https://www.hdb.gov.sg/-/media/managing-my-home/selling-a-flat/process-for-selling-a-flat/option-to-purchase/OTP-Important-Notes.pdf | - |
 | School fee example | confirmed | https://www.moe.gov.sg/education-in-sg/our-schools/types-of-schools | - |
 | National Service for sponsored sons | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | - |
+| National Service: PRs and citizens are liable unless exempted; work-pass main applicants are administratively exempted; former PRs and citizens are liable whatever the scheme | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | ICA answer read in search results 30 Dec 2026. ICA's application page, updated 25 Nov 2026, opened the same day |
+| Re-Entry Permit: 180 days to apply for one when overseas without it; status lost if late or refused | confirmed | https://www.ica.gov.sg/PR/see-more/entry-permit-and-re-entry-permit-conditions-for-singapore-permanent-residents | ICA conditions page and ICA's answer read in search results 30 Dec 2026 |
 
 ## Singapore PR application: where should you start?
 
@@ -363,6 +366,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | Changes are made in the e-Service while the application is pending | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyq00i2dsotrrxx41ta | Page opened 29 Dec 2026 |
 | Nobody can be added to a draft | confirmed | https://ask.gov.sg/ica/questions/clxwhkixt0076dsotiyee4ol5 | Page opened 29 Dec 2026 |
 | Eligible applicants can add a spouse or child after submitting | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyi00f8dsot7lxpjzvp | Page opened 29 Dec 2026 |
+| No minimum years or PR salary stated; factors, fee and processing time unchanged | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | Page opened 30 Dec 2026, last updated 25 Nov 2026 |
 
 ## PR rejected before? What to review before applying again
 
@@ -370,11 +374,13 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 
 | Claim | Result | Source | Note |
 |---|---|---|---|
-| Appeal within 12 months of the rejection letter date | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyl00ggdsotfd0n92sl | - |
+| Appeal within 12 months of the rejection letter date | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyl00ggdsotfd0n92sl | Answer opened again 30 Dec 2026 |
 | Who submits, no fee, no appeal while pending | confirmed | https://www.ica.gov.sg/information-and-e-services/appeals/appeals-for-singapore-citizenship-permanent-residence-long-term-visit-pass | Page updated 25 Nov 2026 |
 | No limit on applications; apply after a substantial change; no waiting period stated | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyk00fydsotk1sggcm3 | - |
 | No new application while one is in process | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyl00gadsotzc2ruv82 | - |
 | ICA does not share reasons; volunteering and donations not mentioned | confirmed | https://ask.gov.sg/ica/questions/clxwhkiys00iudsotr7z4gndr | Earlier wording saying donations do not count was removed as unsupported |
+| No limit on applications; apply again after a substantial change | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyk00fydsotk1sggcm3 | Relied on for the section on several rejections. The questions in it are Claude's suggestions, not ICA's |
+| No appeal while another application for the same status is pending | confirmed | https://ask.gov.sg/ica/questions/cmrsifx5n001e4i01pwmybug8 | Answer opened 30 Dec 2026 |
 
 ## Can S Pass holders apply for Singapore PR?
 
@@ -384,6 +390,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 |---|---|---|---|
 | S Pass holders can apply without a sponsor | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application | - |
 | Documents | confirmed | https://www.ica.gov.sg/docs/ica/ica/ipses/pr-document-checklist.pdf | - |
+| National Service: PRs and citizens are liable unless exempted; work-pass main applicants are administratively exempted; former PRs and citizens are liable whatever the scheme | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | ICA answer read in search results 30 Dec 2026. ICA's application page, updated 25 Nov 2026, opened the same day |
 
 ## Applying for PR with your spouse and children
 
@@ -398,6 +405,7 @@ Status: published. Checked: 2026-12-26 by Claude, against the pages listed in ch
 | CPF of 5%, 15% and 20% from pay in years one, two and three | confirmed | https://www.cpf.gov.sg/employer/infohub/news/cpf-related-announcements/new-contribution-rates | Rates for age 55 and below, checked 29 Dec 2026 |
 | Nobody can be added to a draft; delete it and start again | confirmed | https://ask.gov.sg/ica/questions/clxwhkixt0076dsotiyee4ol5 | Page opened 29 Dec 2026 |
 | Family members who stay need another pass once the main holder becomes a PR | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyn00h0dsot8bttuqef | Answer opened 29 Dec 2026 |
+| National Service: PRs and citizens are liable unless exempted; work-pass main applicants are administratively exempted; former PRs and citizens are liable whatever the scheme | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | ICA answer read in search results 30 Dec 2026. ICA's application page, updated 25 Nov 2026, opened the same day |
 
 ## PR approved? What to do next
 
@@ -415,6 +423,7 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 | Dependant's Passes and Long-Term Visit Passes from MOM aren't cancelled automatically, and family who stay need another pass | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyn00h0dsot8bttuqef | Answer opened 29 Dec 2026 |
 | MOM says family passes end when a work pass is cancelled | confirmed | https://www.mom.gov.sg/passes-and-permits/dependants-pass/cancel-a-pass | Read 29 Dec 2026. The guide says the two agencies describe the timing differently |
 | ICA's page lists no medical examination | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/completion-of-formalities-for-permanent-residence | Opened in full 29 Dec 2026. The guide makes no claim about one and points to the reader's own letter |
+| National Service: PRs and citizens are liable unless exempted; work-pass main applicants are administratively exempted; former PRs and citizens are liable whatever the scheme | confirmed | https://ask.gov.sg/ica/questions/clxwhkiyp00hsdsoty0spmyv2 | ICA answer read in search results 30 Dec 2026. ICA's application page, updated 25 Nov 2026, opened the same day |
 
 ## How CPF changes your take-home pay after PR
 
@@ -447,3 +456,4 @@ Status: published. Checked: 2026-12-29 by Claude, against the pages listed in ch
 | Two months to complete the Citizenship Journey | confirmed | https://ask.gov.sg/ica/questions/clxwhkixn004mdsotite0jqtq | Answer opened 29 Dec 2026. ICA's roadmap gives the same time |
 | Online course, visit and community session | confirmed | https://ica.gov.sg/docs/default-source/ica/files/esc-roadmap.pdf | Read 29 Dec 2026 |
 | S$18 for children born overseas to a citizen, no certificate fee, one month | confirmed | https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/citizenship/singapore-citizenship-application | Fees table opened 29 Dec 2026. Page last updated 25 Nov 2026 |
+| SRP's citizenship service: readiness and timing, document checklist, e-Service guidance | confirmed | https://singaporeresidency.com/services/singapore-citizenship-application | SRP's own page, opened 30 Dec 2026. It describes a service, not an ICA rule |
